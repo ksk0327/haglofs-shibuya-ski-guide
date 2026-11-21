@@ -1661,10 +1661,12 @@ PRODUCTS = [
     ),
 ]
 
-def products_in(category_slug, gender=None):
+def products_in(category_slug, gender=None, exclude_ski=False):
     out = [p for p in PRODUCTS if p["category"] == category_slug]
     if gender:
         out = [p for p in out if p["gender"] == gender]
+    if exclude_ski:
+        out = [p for p in out if "Ski" not in (p.get("activity_tags") or [])]
     return out
 
 def ski_products_in(garment_category, gender=None):
@@ -1907,7 +1909,14 @@ def compare_table_html(cat_slug, products):
     <p class="size-note">Figures above are men's size L / women's size M unless noted. Reference prices and specs — please confirm final price and stock with a staff member.</p>'''
 
 def gender_panel_html(cat_slug, gender, label):
-    products = products_in(cat_slug, gender)
+    # Ski items live only under the "Ski" category page now (see
+    # ski_gender_panel_html) — the generic Jackets/Pants/etc. category pages
+    # only show non-ski items, and will read as "Coming soon" until
+    # non-ski jackets/pants are added. A product's own "Compare with
+    # other ___ in this category" section on its product page is separate
+    # (built via related_html + an unfiltered products_in call) and is
+    # intentionally unaffected by this.
+    products = products_in(cat_slug, gender, exclude_ski=True)
     if not products:
         return f'    <p class="category-empty-note">{label} items are not yet available on this guide — ask staff in store, or check back soon.</p>'
     rows = '\n'.join(radar_row_html(p, path_prefix="../") for p in products)
@@ -2030,7 +2039,7 @@ def build_ski_category_page(cat):
 # index.html category-grid block
 # ---------------------------------------------------------------
 def category_tile_html(cat):
-    count = ski_tile_count() if cat["slug"] == "ski" else len(products_in(cat["slug"]))
+    count = ski_tile_count() if cat["slug"] == "ski" else len(products_in(cat["slug"], exclude_ski=True))
     if count == 0:
         return f'''      <div class="category-tile category-tile-soon">
         <div class="category-tile-label">{cat['label']}</div>

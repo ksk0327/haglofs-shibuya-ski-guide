@@ -449,13 +449,10 @@ provided. Status as of the latest update:
       quick-compare table — same Men's/Women's tab pattern as every other
       category page, just with two subsections stacked inside each tab instead of
       one flat list.
-    - **Jackets and Pants themselves are untouched and keep showing exactly what
-      they did before** — 建部さん specifically asked to keep them as general
-      garment-type categories, since she plans to add non-ski items to them later
-      (softshell, insulation, etc. for other activities). The new `ski_products_in()`
-      helper filters by `"Ski" in activity_tags` on top of the existing category
-      filter, so a future non-ski jacket added to the `jackets` category simply
-      won't show up on the Ski page — no further changes needed when that happens.
+    - Jackets and Pants stay as general garment-type categories for the future —
+      建部さん's plan is to add non-ski items to them later (softshell, insulation,
+      etc. for other activities). **(Superseded by item 29 below — see there for
+      how Jackets/Pants now actually behave.)**
     - The "Compare with other ___ in this category" section on individual product
       pages is unaffected — it's still scoped to the product's own `category`
       field (jackets or pants), not the new Ski grouping.
@@ -464,6 +461,44 @@ provided. Status as of the latest update:
       category/ski.html in both Men's and Women's tabs (Jackets section, its
       compare table, then Pants section, then its compare table — all 20 styles
       present, all images and compare-table links resolve correctly).
+
+29. **Jackets/Pants de-duplicated against Ski (2026-11-20).** After seeing item 28
+    live, 建部さん pointed out that the homepage now showed the same 20 products
+    twice — once under "Ski" (20 styles) and again split across "Jackets" (10
+    styles) and "Pants" (10 styles) — and asked for the overlap removed: ski items
+    should appear ONLY inside the Ski category's Jacket/Pants subsections, and the
+    top-level Jackets/Pants categories should go back to showing nothing (until
+    she adds actual non-ski jackets/pants to them later). The number of tiles on
+    the homepage stays the same (6: Ski, Jackets, Pants, Base Layers, Mid Layers,
+    Backpacks & Bags) — only what counts as "in" Jackets/Pants changed.
+    - `products_in()` gained an `exclude_ski=True` option that filters out any
+      product with `"Ski"` in its `activity_tags`.
+    - The generic category-page builder (`gender_panel_html`, used by every
+      category except Ski) and the homepage tile counter (`category_tile_html`)
+      now both call `products_in(..., exclude_ski=True)`. Since every current
+      jacket/pant is Ski-tagged, this makes Jackets and Pants both render as
+      empty — Jackets/Pants are back to the "Coming soon" tile on the homepage and
+      the "not yet available" message on their own category pages, exactly as
+      they'll look again whenever a future ski item is the only thing in them.
+      The moment a genuinely non-ski jacket or pant is added to `PRODUCTS`, it
+      will show up there automatically — no further code change needed.
+    - **Deliberately left unfiltered:** the "Compare with other ___ in this
+      category" section on each product's own page still uses the plain,
+      unfiltered `products_in(p["category"], gender=p["gender"])` — so e.g. the
+      Vassi GTX Pro II Jacket Men page still compares itself against the other 4
+      men's ski jackets, which is still the only useful comparison available
+      right now. Filtering ski out of that too would have left every current
+      product's compare section empty, which didn't seem to be what was being
+      asked for — only the top-level Jackets/Pants category-page listing and
+      homepage tile count were in scope. Worth flagging to 建部さん if that
+      assumption turns out wrong.
+    - Verified via a full rebuild + tag-balance check + a visual check of:
+      index.html (Jackets/Pants now show "Coming soon", Ski still shows "20
+      styles"), category/jackets.html (shows the "not yet available" message
+      for both Men's and Women's), and a sample product page
+      (products/vassi-gtx-pro-ii.html) to confirm its own "Compare with other
+      jackets in this category" section still lists the other 4 men's ski
+      jackets correctly, unaffected by the change.
 
 ## Adding real product photos
 
