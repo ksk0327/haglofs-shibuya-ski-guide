@@ -500,6 +500,48 @@ provided. Status as of the latest update:
       jackets in this category" section still lists the other 4 men's ski
       jackets correctly, unaffected by the change.
 
+30. **Ski category split into Jackets/Pants sub-pages (2026-11-24).** After seeing
+    item 29 live, 建部さん pointed out that `category/ski.html` still stacked both
+    "Jackets" and "Pants" sections (with their own compare tables) one after the
+    other on a single page per gender tab, and asked for Ski itself to work like a
+    mini category picker instead — a Jackets choice and a Pants choice, each with
+    its own dedicated page, for both Men's and Women's.
+    - `category/ski.html` is now a hub page: just the "Ski" heading/blurb and two
+      tiles — "Jackets" (10 styles) and "Pants" (10 styles) — reusing the same
+      `.category-grid` / `.category-tile` styling as the homepage grid, so it
+      looks and behaves like one more level of the same pattern rather than a new
+      concept.
+    - Two new pages do the actual listing: `category/ski-jackets.html` and
+      `category/ski-pants.html`, each with the usual Men's/Women's tab toggle,
+      scoped to just that garment type's ski-tagged products (radar rows +
+      quick-compare table), via the existing `ski_products_in()` helper.
+    - New builder functions: `build_ski_hub_page()` (writes `ski.html`),
+      `ski_subtile_html()` (the two tiles), `build_ski_subpage()` +
+      `ski_subpage_panel_html()` (write `ski-jackets.html` / `ski-pants.html`).
+      The old single-page `ski_gender_panel_html()` / `ski_garment_section_html()`
+      / `build_ski_category_page()` functions were removed, replaced by this
+      hub + sub-page pair. `SKI_SUBCATEGORIES` is the 2-item list (jackets/pants)
+      that drives both the hub tiles and which sub-pages get built.
+    - **Related fix, not separately requested:** every ski product's "&larr; back"
+      link on its own product page used to point at `../category/jackets.html` or
+      `../category/pants.html` — which, since item 29, show nothing but "Coming
+      soon" for ski items. That was a dead end. `build_product_page()` now checks
+      `"Ski" in activity_tags` and points ski products' back-link at
+      `../category/ski-jackets.html` / `ski-pants.html` instead (label "Ski
+      jackets" / "Ski pants"); non-ski products are unaffected and still point at
+      their plain garment-type category page.
+    - The homepage Ski tile is unaffected (`ski_tile_count()` still sums both
+      garment types for the "20 styles" count), and the "Compare with other ___ in
+      this category" section on product pages is unaffected (still the unfiltered
+      `products_in()` call from item 29).
+    - Verified via a full rebuild + tag-balance check + image-existence check +
+      an internal-link check across every page in `category/`, plus Playwright
+      screenshots of `category/ski.html` (two tiles, 10 styles each),
+      `category/ski-jackets.html` (Men's tab: all 5 men's ski jackets + compare
+      table; confirmed Women's tab switches correctly), `category/ski-pants.html`,
+      and `products/vassi-gtx-pro-ii.html` (back-link now reads "&larr; Ski
+      jackets" and points at `ski-jackets.html`).
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious

@@ -1821,6 +1821,17 @@ def build_product_page(p):
     sizes_html = chips_html(p["sizes"])
     related = related_html(products_in(p["category"], gender=p["gender"]), slug)
 
+    # Ski-tagged products now live only under the Ski > Jackets/Pants
+    # sub-pages (the generic Jackets/Pants category pages exclude them —
+    # see exclude_ski on products_in), so their "back" link should return
+    # there instead of to the now-empty generic category page.
+    if "Ski" in (p.get("activity_tags") or []):
+        back_href = f"../category/ski-{cat['slug']}.html"
+        back_label = f"Ski {cat['label'].lower()}"
+    else:
+        back_href = f"../category/{cat['slug']}.html"
+        back_label = f"All {cat['label'].lower()}"
+
     html = TEMPLATE.format(
         slug=slug, name_en=p["name_en"], model_number=p["model_number"],
         price=p["price"], price_note=p["price_note"], meta_desc=p["meta_desc"],
@@ -1828,8 +1839,8 @@ def build_product_page(p):
         features=feat_list, specs=specs, size_section=size_section,
         colors=colors_html, sizes=sizes_html, related=related,
         best_for=p["best_for"],
-        back_href=f"../category/{cat['slug']}.html",
-        back_label=f"All {cat['label'].lower()}",
+        back_href=back_href,
+        back_label=back_label,
         activity_pills=activity_pills_html(p.get("activity_tags")),
         axes_str=" / ".join(axes),
         related_heading=f"Compare with other {cat['label'].lower()} in this category",
@@ -1994,43 +2005,178 @@ def build_category_page(cat):
     print("wrote", out_path)
 
 # ---------------------------------------------------------------
-# "Ski" category page — a cross-cutting activity view on top of the
+# "Ski" category — a cross-cutting activity view on top of the
 # Jackets/Pants garment-type categories (added 2026-11-13). Those two
 # categories keep listing everything they always have (and will keep
-# growing with non-ski items later); this page just pulls out whichever
-# of their products are tagged "Ski" and groups them by garment type,
-# under the same Men's/Women's tab pattern as every other category page.
+# growing with non-ski items later); the Ski section just pulls out
+# whichever of their products are tagged "Ski" and groups them by
+# garment type.
+#
+# Structure (updated 2026-11-24): "Ski" is now a hub page
+# (category/ski.html) with two tiles — "Jackets" and "Pants" — each
+# linking to its own dedicated sub-page (category/ski-jackets.html,
+# category/ski-pants.html) instead of stacking both garment types on
+# one page. Each sub-page keeps the usual Men's/Women's tab pattern,
+# scoped to just that garment type's ski products.
 # ---------------------------------------------------------------
-def ski_garment_section_html(garment_category, heading, gender, label):
+SKI_SUBCATEGORIES = [
+    {"garment": "jackets", "slug": "ski-jackets", "heading": "Jackets",
+     "blurb": "Ski jackets for resort, backcountry and touring."},
+    {"garment": "pants", "slug": "ski-pants", "heading": "Pants",
+     "blurb": "Ski pants for resort, backcountry and touring."},
+]
+
+def ski_subpage_panel_html(garment_category, heading, gender, label):
     products = ski_products_in(garment_category, gender)
     if not products:
-        return f'    <h2 style="margin-top:0;">{heading}</h2>\n    <p class="category-empty-note">{label} {heading.lower()} are not yet available on this guide — ask staff in store, or check back soon.</p>'
+        return f'    <p class="category-empty-note">{label} {heading.lower()} are not yet available on this guide — ask staff in store, or check back soon.</p>'
     rows = '\n'.join(radar_row_html(p, path_prefix="../") for p in products)
     compare = compare_table_html(garment_category, products)
-    out = f'    <h2 style="margin-top:0;">{heading}</h2>\n    <div class="radar-list">\n{rows}\n    </div>'
+    out = f'    <div class="radar-list">\n{rows}\n    </div>'
     if compare:
         out += "\n" + compare
     return out
-
-def ski_gender_panel_html(gender, label):
-    jackets_section = ski_garment_section_html("jackets", "Jackets", gender, label)
-    pants_section = ski_garment_section_html("pants", "Pants", gender, label)
-    return f"{jackets_section}\n\n    <div style=\"margin-top:32px;\"></div>\n\n{pants_section}"
 
 def ski_tile_count():
     return len(ski_products_in("jackets")) + len(ski_products_in("pants"))
 
 SKI_CATEGORY_TEMPLATE = CATEGORY_TEMPLATE
 
-def build_ski_category_page(cat):
-    mens_panel = ski_gender_panel_html("mens", "Men's")
-    womens_panel = ski_gender_panel_html("womens", "Women's")
-    html = SKI_CATEGORY_TEMPLATE.format(
-        slug=cat["slug"], label=cat["label"], blurb=cat["blurb"],
+SKI_HUB_TEMPLATE = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{label} — Haglöfs Shibuya</title>
+<meta name="description" content="{meta_desc}">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
+    <nav><a href="../index.html">All items</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; All categories</a>
+
+  <section class="section-block" style="border-top:none; padding-top:0;">
+    <h1>{label}</h1>
+    <p class="radar-note">{blurb}</p>
+
+    <div class="category-grid">
+{subtiles}
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Haglöfs Shibuya · RCT Japan</span>
+    <span>Ask any staff member if you'd like help in English.</span>
+  </div>
+</footer>
+
+</body>
+</html>
+'''
+
+def ski_subtile_html(sub):
+    count = len(ski_products_in(sub["garment"]))
+    if count == 0:
+        return f'''      <div class="category-tile category-tile-soon">
+        <div class="category-tile-label">{sub['heading']}</div>
+        <div class="category-tile-count">Coming soon</div>
+        <p class="category-tile-blurb">{sub['blurb']}</p>
+      </div>'''
+    style_word = "style" if count == 1 else "styles"
+    return f'''      <a class="category-tile" href="{sub['slug']}.html">
+        <div class="category-tile-label">{sub['heading']}</div>
+        <div class="category-tile-count">{count} {style_word}</div>
+        <p class="category-tile-blurb">{sub['blurb']}</p>
+      </a>'''
+
+def build_ski_hub_page(cat):
+    subtiles = '\n'.join(ski_subtile_html(sub) for sub in SKI_SUBCATEGORIES)
+    html = SKI_HUB_TEMPLATE.format(
+        label=cat["label"], blurb=cat["blurb"],
         meta_desc=f"{cat['label']} gear available at Haglöfs Shibuya — jackets and pants for resort, backcountry and touring, specs and sizing for international customers.",
-        mens_panel=mens_panel, womens_panel=womens_panel,
+        subtiles=subtiles,
     )
     out_path = os.path.join(CATEGORY_DIR, f"{cat['slug']}.html")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("wrote", out_path)
+
+SKI_SUBPAGE_TEMPLATE = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{label} — Haglöfs Shibuya</title>
+<meta name="description" content="{meta_desc}">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
+    <nav><a href="../index.html">All items</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <a class="back-link" href="ski.html">&larr; Ski</a>
+
+  <section class="section-block" style="border-top:none; padding-top:0;">
+    <h1>{label}</h1>
+    <p class="radar-note">{blurb}</p>
+
+    <div class="gender-tabs">
+      <input type="radio" name="gender-{slug}" id="gender-{slug}-mens" checked>
+      <label for="gender-{slug}-mens">Men's</label>
+      <input type="radio" name="gender-{slug}" id="gender-{slug}-womens">
+      <label for="gender-{slug}-womens">Women's</label>
+
+      <div class="gender-panel">
+{mens_panel}
+      </div>
+      <div class="gender-panel">
+{womens_panel}
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Haglöfs Shibuya · RCT Japan</span>
+    <span>Ask any staff member if you'd like help in English.</span>
+  </div>
+</footer>
+
+</body>
+</html>
+'''
+
+def build_ski_subpage(sub):
+    mens_panel = ski_subpage_panel_html(sub["garment"], sub["heading"], "mens", "Men's")
+    womens_panel = ski_subpage_panel_html(sub["garment"], sub["heading"], "womens", "Women's")
+    label = f"Ski {sub['heading']}"
+    html = SKI_SUBPAGE_TEMPLATE.format(
+        slug=sub["slug"], label=label, blurb=sub["blurb"],
+        meta_desc=f"{label} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
+        mens_panel=mens_panel, womens_panel=womens_panel,
+    )
+    out_path = os.path.join(CATEGORY_DIR, f"{sub['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", out_path)
@@ -2083,7 +2229,9 @@ for product in PRODUCTS:
 
 for category in CATEGORIES:
     if category["slug"] == "ski":
-        build_ski_category_page(category)
+        build_ski_hub_page(category)
+        for sub in SKI_SUBCATEGORIES:
+            build_ski_subpage(sub)
     else:
         build_category_page(category)
 
