@@ -136,6 +136,7 @@ a { color: inherit; }
   align-items: start;
 }
 .radar-row-thumb {
+  position: relative;
   width: 118px;
   aspect-ratio: 4 / 5;
   background: var(--sand);
@@ -150,6 +151,24 @@ a { color: inherit; }
   border: 1px dashed var(--line);
 }
 .radar-row-thumb-placeholder svg { width: 38%; opacity: 0.3; }
+/* Small corner label distinguishing fill type (e.g. Down vs Synthetic)
+   within a room that mixes both — added for Jackets > Insulation. Reuses
+   each product's existing card_tag, so it only shows where that tag is
+   already meaningful as a fill-type distinction. */
+.fill-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  background: rgba(26, 26, 26, 0.82);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
 .radar-row-info { min-width: 0; }
 .radar-row-info .card-tag {
   font-size: 10px;
@@ -333,6 +352,7 @@ table.compare td a { color: var(--accent); text-decoration: none; font-weight: 7
   padding-right: 20px;
 }
 .gallery .slide {
+  position: relative;
   flex: 0 0 82%;
   scroll-snap-align: start;
   aspect-ratio: 4/5;

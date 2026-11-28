@@ -542,6 +542,197 @@ provided. Status as of the latest update:
       and `products/vassi-gtx-pro-ii.html` (back-link now reads "&larr; Ski
       jackets" and points at `ski-jackets.html`).
 
+31. **First non-ski products added — Jackets gets an "Insulation" room (2026-11-28).**
+    建部さん started on non-ski items, beginning with down/insulated jackets, and
+    asked for them to live in a new sub-room inside Jackets (same hub pattern as
+    Ski) rather than a flat list on the Jackets page itself.
+    - **Hub/sub-page code generalized.** The Ski-specific hub/sub-page builder
+      from item 30 (`SKI_HUB_TEMPLATE`, `SKI_SUBPAGE_TEMPLATE`,
+      `build_ski_hub_page`, `build_ski_subpage`) was generalized into
+      `HUB_TEMPLATE` / `SUBPAGE_TEMPLATE` / `build_hub_page(cat, subcats, meta_desc)`
+      / `build_subpage(sub, hub_back_href, hub_back_label)`, driven by a list of
+      subcategory dicts (`slug`, `heading`, `blurb`, `page_label`,
+      `compare_category`, `products_fn(gender=None)`). `SKI_SUBCATEGORIES` was
+      rewritten onto this shape; `build_ski_hub_page`/`build_ski_subpage` are now
+      one-line wrappers around the generic functions. This is what let the new
+      Jackets hub reuse the same code instead of duplicating it.
+    - **Jackets is now a hub page too** (`category/jackets.html`), currently
+      showing one tile — "Insulation" — linking to
+      `category/jackets-insulation.html` (Men's/Women's tabs, same pattern as
+      every other category/sub-page). `JACKET_SUBCATEGORIES` is the list this
+      reads from, so a future room (e.g. "Shell" for non-ski shell jackets) is
+      one more entry plus products tagged with that `subcategory` value — no
+      template changes needed. The Jackets homepage tile count is unaffected
+      (still the existing `products_in("jackets", exclude_ski=True)` count,
+      which now correctly includes these new non-ski products).
+    - **New axis set for non-ski insulated jackets.** The Jackets category's
+      existing fit-chart axes (Resort/Powder/Off-piste/Touring/Cold) are
+      ski-specific and don't fit an everyday down/synthetic jacket. Added
+      `NONSKI_AXIS_OVERRIDES`, keyed by `(category, subcategory)` and only
+      applied when the product is NOT Ski-tagged — so the existing Latnja GTX
+      Insulated jackets (also `subcategory="insulated"`, but Ski-tagged) keep
+      their original ski axes, while the new down/synthetic jackets get
+      Warmth / Packability / Breathability / Wind resistance / Versatility.
+    - **Back-link and "Compare with other ___" scoping extended.** Following the
+      same logic as the Ski fix in item 30, a product now resolves its back-link
+      and its related/compare pool by room: Ski-tagged → scoped to
+      `ski_products_in()` (unchanged from item 30); non-ski jacket in a
+      `JACKET_SUBCATEGORIES` room → scoped to that room's `products_fn()`
+      (so a down jacket only compares against other Insulation-room jackets,
+      never against ski shells); everything else → the original unfiltered
+      category list. Without this, the new down jackets' "Compare with other
+      jackets in this category" section would have mixed in all 10 ski jackets,
+      which made no sense once two different kinds of "jackets" coexisted.
+    - **4 new products**, specs drafted from Haglöfs' Japanese retailer
+      (uplnd.com) listings — no in-store photos sent yet, so these currently use
+      placeholder gallery slots like every product's very first draft did:
+      - **ROC Flash Down Jacket Men** (¥41,800, style 607462) — 700 fill-power
+        hydrophobic down, PERTEX QUANTUM shell, no hood, 407g.
+      - **ROC Flash Down Jacket Women** (¥41,800, style 607465) — same down/shell,
+        helmet-compatible hood, 341g. Only "True Black" was listed online;
+        worth confirming other colors in store.
+      - **L.I.M Mimic Barrier Hood Men** (¥39,600, style 607964) — synthetic
+        Mimic insulation (stretch sheet, not down), packs into its own chest
+        pocket, 332g.
+      - **L.I.M Mimic Barrier Hood Women** (¥39,600, style 607967) — same
+        construction, 267g. The source page showed a conflicting 332g figure
+        elsewhere on the same listing — flagged in its specs row to check
+        in store.
+      - All four: `category="jackets"`, `subcategory="insulated"`, no `"Ski"`
+        in `activity_tags` (tagged `["Down"]` or `["Insulated"]` instead), so
+        they're automatically picked up by `products_in(..., exclude_ski=True)`
+        and never appear under the Ski category.
+      - Pricing, breathability (no RET rating published) and a couple of specs
+        are flagged inline as needing an in-store check — same "draft first,
+        correct with real info" approach used for every product so far.
+    - Verified via a full rebuild + tag-balance check + image-existence check +
+      internal-link check + Playwright screenshots of `category/jackets.html`
+      (hub, one "Insulation" tile, "4 styles"), `category/jackets-insulation.html`
+      (Men's tab: both products + compare table with the new axis-appropriate
+      columns; Women's tab switches correctly), and
+      `products/roc-flash-down.html` (back-link reads "&larr; Insulation" and
+      points at `jackets-insulation.html`; its "Compare with other jackets"
+      section lists only the L.I.M Mimic Barrier Hood, not any ski jacket).
+
+32. **Down vs. Synthetic corner badge on Insulation-room photos (2026-12).**
+    建部さん pointed out that the Insulation room mixes down jackets (ROC Flash)
+    and synthetic-insulated jackets (L.I.M Mimic Barrier Hood), and asked how to
+    tell them apart at a glance — a text label in the corner of each photo, or
+    splitting into separate rooms. Recommended the label for now (the room only
+    has 4 products today; a 3-level hub would add an extra tap for very little
+    payoff at this size, and the room-based structure from item 31 means we can
+    switch to separate Down/Synthetic rooms later with no rework if the catalog
+    grows). She agreed.
+    - Renamed the L.I.M Mimic Barrier Hood products' `card_tag` from
+      `"Insulated"` to `"Synthetic"` (its existing small red label above the
+      product name was already "Down" vs. "Insulated" — just not specific
+      enough for this ask). The ski Latnja GTX Insulated jackets keep
+      `card_tag="Insulated"` unchanged — that's a different label in a
+      different (unmixed) room, not part of this distinction.
+    - New `fill_type_badge(p)` helper: returns `p["card_tag"]` only when
+      `category=="jackets"`, `subcategory=="insulated"`, and the product is NOT
+      Ski-tagged (i.e. only for products actually inside the mixed Insulation
+      room) — `None` everywhere else, so no badge appears on ski jackets, pants,
+      or any other category.
+    - New `fill_badge_html()` renders a small dark pill (`.fill-badge` in
+      `assets/style.css`) absolutely positioned in the top-right corner. Wired
+      into both `radar_row_html()` (the thumbnail on `category/jackets-insulation.html`)
+      and `gallery_html()` / `gallery_images_html()` (every photo slide on the
+      product's own page — placeholder or real photo alike), so the badge
+      follows the product onto its detail page too, not just the category list.
+    - Verified via rebuild + a grep across every `category/*.html` and
+      `products/*.html` confirming `fill-badge` appears on exactly the 4
+      Insulation-room pages (2 category-page thumbnails, 2 product-page photo
+      slots each) and nowhere else (0 occurrences on `ski-jackets.html`,
+      `pants.html`, etc.), plus Playwright screenshots of
+      `category/jackets-insulation.html` ("DOWN" / "SYNTHETIC" labels on the
+      two thumbnails) and `products/roc-flash-down.html` ("DOWN" label on the
+      placeholder photo slot).
+
+33. **Full Down vs. Synthetic education content, on every product page (2026-12).**
+    建部さん asked for real educational content explaining the benefits of each
+    insulation type and the "why" behind them (not just the corner badge from
+    item 32) — specifically: synthetic's machine-washability, warmth-when-wet,
+    and no-shedding-over-time benefits; down's light weight, comfort, packability,
+    and warmth-for-weight benefits; plus Haglöfs' own grade tiers (Gold, Platinum,
+    etc.) and the physical reason behind design choices like hydrophobic-treated
+    down (her own example: wet down clusters clump and lose their trapped air
+    layer, so hydrophobic treatment keeps each cluster from taking on water in
+    the first place).
+    - First proposed a 2-tier split where the full explanation lived only on the
+      category page and each product page got a one-line callout. 建部さん
+      explicitly corrected this: in-store QR codes are placed on each product's
+      own shelf tag and link straight to that product's own page, not the
+      category list — so most customers would never see a category-page-only
+      explanation. Revised to: **every relevant product page carries the full
+      explanation**, and the category page additionally gets a short
+      side-by-side comparison table for browsing. This is why the content below
+      is intentionally repeated in full across all 4 product pages rather than
+      centralized — do not "deduplicate" it later without checking with her
+      first, since that was a deliberate, explicit design decision made for a
+      specific real-world reason (QR-code-to-product-page flow).
+    - Researched Haglöfs' actual insulation technology (haglofs.com/en/insulation2
+      and Haglöfs press releases) rather than inventing generic claims:
+      - **H DOWN Gold** — hydrophobic-treated natural down, withstands ~5,000
+        minutes of continuous wet exposure in the IDFB 18a industry shake test.
+      - **H DOWN Platinum** — top-tier hydrophobic treatment (with Nikwax),
+        ~10,000 minutes (about a week) of wet-exposure resistance.
+      - All Haglöfs down is Responsible Down Standard (RDS) certified (no
+        live-plucking or force-feeding), traceable via trackmydown.com.
+      - **Mimic Silver** (used in our L.I.M Mimic Barrier Hood products) —
+        recycled polyester fibers compressed into a durable sheet, naturally
+        hydrophobic, keeps its shape through many washes/compressions — this is
+        the construction that makes synthetic insulation machine-washable and
+        resistant to the "down shift" (loft loss) that loose-fill down can
+        experience over time.
+      - Mechanism: down only insulates by trapping still air between its
+        clusters; when wet, the clusters clump together, can no longer trap air,
+        and lose both loft and warmth. Hydrophobic treatment (water-based,
+        PFC-free) coats each individual cluster to delay this. Synthetic fibers
+        are structurally solid rather than loose fill, so they keep their shape
+        (and keep trapping air) even when damp.
+    - New constants: `DOWN_EXPLAINER_INTRO`, `DOWN_EXPLAINER_WHY`,
+      `SYNTHETIC_EXPLAINER_INTRO`, `SYNTHETIC_EXPLAINER_WHY` — the full prose,
+      written once and reused by every down or synthetic product respectively.
+    - New `insulation_section_html(p)`: returns `""` if the product has no
+      `insulation_kind` field; otherwise renders a `<section class="section-block">`
+      headed "Understanding this jacket's insulation: Down" or "...Synthetic",
+      the two prose paragraphs above, and (if the product has
+      `insulation_fact_rows`) a `<table class="specs">` of that product's own
+      grade/fill-power/water-resistance/sourcing facts — reusing the same
+      `.specs` table styling already used elsewhere on product pages, so no new
+      CSS was needed.
+    - Wired in via a new `{insulation_section}` placeholder in the product page
+      `TEMPLATE`, positioned between "About this item" and "Key features", and
+      `insulation_section=insulation_section_html(p)` added to
+      `build_product_page`'s template-fill call.
+    - All 4 Insulation-room products got `insulation_kind` (`"down"` or
+      `"synthetic"`) and `insulation_fact_rows` (their specific grade, fill
+      power/construction, water-resistance rating, and sourcing/care facts).
+      Every other product in the catalog has neither field, so
+      `insulation_section_html()` returns `""` for them automatically — no
+      per-category exclusion logic needed.
+    - New `DOWN_VS_SYNTHETIC_INTRO_HTML`: a shorter side-by-side comparison
+      block (reusing the existing `.compare` table CSS) covering warmth-to-weight,
+      behavior when wet, packability, care, long-term durability, and "best for"
+      — assigned to `JACKET_SUBCATEGORIES[0]["intro_html"]`.
+    - New `{intro_block}` placeholder added to `SUBPAGE_TEMPLATE`, right after
+      the category blurb and before the Men's/Women's gender-tabs div, passed
+      through `build_subpage()` as `intro_block=sub.get("intro_html", "")` — so
+      any sub-page can carry optional intro content, not just this one; it's
+      empty (and invisible) for every sub-page that doesn't set `intro_html`.
+    - Verified via rebuild + grep: `"Understanding this jacket's insulation"`
+      appears on exactly the 4 target product pages
+      (`roc-flash-down(-women).html`, `lim-mimic-barrier-hood(-women).html`)
+      and 0 times on the ski-tagged `vassi-gtx-pro-ii.html` and
+      `latnja-gtx-insulated.html`; `"Down vs. Synthetic"` appears only on
+      `category/jackets-insulation.html`. Tag-balance check and image-existence
+      check both passed clean. Playwright screenshots confirmed: the comparison
+      table on `category/jackets-insulation.html` renders correctly above the
+      Men's/Women's tabs, and the full explainer section + facts table on
+      `products/roc-flash-down.html` and `products/lim-mimic-barrier-hood.html`
+      render correctly between "About this item" and "Key features".
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious

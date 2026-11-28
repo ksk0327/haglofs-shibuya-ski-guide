@@ -87,6 +87,16 @@ AXIS_SETS = {
     "backpacks": ["Capacity", "Load comfort", "Durability", "Weight", "Organization"],
 }
 
+# Non-ski jackets filed under a Jackets sub-room (e.g. "Insulation") use their
+# own axes instead of the Resort/Powder/Off-piste/Touring/Cold set above,
+# which is ski-specific and doesn't fit an everyday down/synthetic jacket.
+# Keyed by (category, subcategory); only applied when the product is NOT
+# Ski-tagged, so existing ski-insulated products (e.g. Latnja GTX Insulated,
+# subcategory="insulated" but activity_tags=["Ski"]) keep the ski axes.
+NONSKI_AXIS_OVERRIDES = {
+    ("jackets", "insulated"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
+}
+
 # Quick-compare table column headers per category. Only categories listed
 # here get a compare table on their category page; a category with no
 # entry here (or with no products) simply skips that section.
@@ -158,18 +168,24 @@ def write_radar_svg(slug, values, axes):
 
 PLACEHOLDER_ICON = '''<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg>'''
 
-def gallery_html(labels):
+def fill_badge_html(badge):
+    return f'<div class="fill-badge">{badge}</div>' if badge else ''
+
+def gallery_html(labels, badge=None):
     slides = []
+    badge_html = fill_badge_html(badge)
     for label in labels:
-        slides.append(f'''      <div class="slide"><div class="slide-inner">{PLACEHOLDER_ICON}<div class="ph-label">Photo placeholder<br>{label}</div></div></div>''')
+        slides.append(f'''      <div class="slide">{badge_html}<div class="slide-inner">{PLACEHOLDER_ICON}<div class="ph-label">Photo placeholder<br>{label}</div></div></div>''')
     return '\n'.join(slides)
 
-def gallery_images_html(images):
+def gallery_images_html(images, badge=None):
     """images: list of dicts with keys src, alt, caption."""
     slides = []
+    badge_html = fill_badge_html(badge)
     for img in images:
         slides.append(
             '      <div class="slide slide-photo">'
+            f'{badge_html}'
             f'<img src="{img["src"]}" alt="{img["alt"]}">'
             f'<div class="slide-caption">{img["caption"]}</div>'
             '</div>'
@@ -224,6 +240,8 @@ COLOR_HEX = {
     "tarn blue": "#466a86",
     "turn blue": "#466a86",
     "northern blue": "#1f3a63",
+    "maroon trail": "#6e2f3a",
+    "yellow rise": "#d9a441",
 }
 
 def _swatch_color(token):
@@ -1659,6 +1677,271 @@ PRODUCTS = [
         compare=dict(shell_insulation="GORE-TEX 3L ripstop / Shell only", waterproof="28,000mm (assumed)",
                      breathability="13 (assumed)", weight="394g (assumed)", best_for_short="Ski touring, lightest option"),
     ),
+
+    # -----------------------------------------------------------
+    # Non-ski "Insulation" jackets (added 2026-11-28) — the first products
+    # filed under Jackets > Insulation rather than Ski. No "Ski" in
+    # activity_tags, so they're automatically excluded from the Ski
+    # category and picked up by the generic Jackets category (exclude_ski)
+    # and its new Insulation sub-room. Specs drafted from Haglöfs' Japanese
+    # retailer (uplnd.com) listings — no in-store photos yet, so these use
+    # placeholder gallery slots like the very first draft of every other
+    # product did; colors/specs should be checked against actual in-store
+    # stock before relying on them.
+    # -----------------------------------------------------------
+    dict(
+        slug="roc-flash-down",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Gold"),
+            ("Fill power", "700 fill power (CUIN)"),
+            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="ROC Flash Down Jacket Men",
+        model_number="607462",
+        price="¥41,800",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs ROC Flash Down Jacket — packable 700 fill-power down jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Worn, packed down into own pocket"],
+        kf_items=[
+            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
+            ("Weight (L)", "407g"),
+            ("Pockets", "2 zippered hand pockets"),
+            ("Hood", "No (hooded version sold separately)"),
+        ],
+        about=("A lightweight, packable down jacket built for mountaineering and trekking, equally at home as a "
+               "stand-alone layer around town or packed into a backpack as insurance against a cold summit or a long "
+               "lift line. 700 fill-power hydrophobic down is paired with a windproof PERTEX QUANTUM shell, with a "
+               "synthetic Mimic SILVER panel at the shoulders so backpack straps don't crush the down where it's "
+               "compressed most."),
+        features=[
+            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
+            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
+            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
+            "Offset baffle construction — reduces cold spots and keeps down from shifting",
+            "2 zippered hand pockets",
+            "2-way front zip",
+            "Longer cut covering the waist",
+            "No hood (see ROC Flash Down Hood for a hooded version)",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
+            ("Lining", "100% recycled polyamide, 20D"),
+            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
+            ("Water repellency", "DWR only — not a waterproof jacket; down stays lofted through light rain/snow"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "407g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "114.0", "107.0", "76.0", "86.0"],
+            ["M", "120.0", "113.0", "77.0", "87.5"],
+            ["L", "126.0", "119.0", "78.0", "89.0"],
+            ["XL", "132.0", "125.0", "79.0", "90.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XXL also available; chart not published. Multiply by 0.39 for an approximate inch value.",
+        colors=["Northern Blue", "Tarn Blue", "True Black"],
+        sizes=["S", "M", "L", "XL", "XXL"],
+        best_for="Packable warmth for mountaineering & trekking — wear alone or packed as cold-weather insurance",
+        card_tag="Down",
+        card_name="ROC Flash Down Jacket",
+        mini_specs=["700 FP down", "407g", "No hood"],
+        radar_scores=[4, 5, 2, 4, 5],
+        radar_alt="ROC Flash Down Jacket fit chart: strongest for packability and versatility, lowest for breathability",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="407g", best_for_short="Packable down, mountaineering & trekking"),
+    ),
+    dict(
+        slug="roc-flash-down-women",
+        category="jackets", subcategory="insulated", gender="womens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Gold"),
+            ("Fill power", "700 fill power (CUIN)"),
+            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="ROC Flash Down Jacket Women",
+        model_number="607465",
+        price="¥41,800",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs ROC Flash Down Jacket Women — packable 700 fill-power down jacket with hood, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Worn, hood up"],
+        kf_items=[
+            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
+            ("Weight (M)", "341g"),
+            ("Pockets", "2 zippered hand pockets"),
+            ("Hood", "Yes, helmet-compatible"),
+        ],
+        about=("The women's ROC Flash Down Jacket, built for mountaineering and trekking and equally useful as an "
+               "everyday cold-weather layer. 700 fill-power hydrophobic down is paired with a windproof PERTEX "
+               "QUANTUM shell; unlike the men's version this one has a helmet-compatible hood built in, with a "
+               "synthetic Mimic SILVER panel at the shoulders so backpack straps don't crush the down underneath."),
+        features=[
+            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
+            "Helmet-compatible hood",
+            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
+            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
+            "Offset baffle construction — reduces cold spots and keeps down from shifting",
+            "2 zippered hand pockets",
+            "2-way front zip",
+            "Longer cut covering the waist",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
+            ("Lining", "100% recycled polyamide, 20D"),
+            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
+            ("Water repellency", "DWR only — not a waterproof jacket; water repellency rated at roughly 3.5 days of light exposure"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "341g (women's size M)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Shoulder width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["XS", "94.5", "91.5", "34.5", "70.5", "76.0"],
+            ["S", "100.5", "97.5", "36.5", "71.5", "77.5"],
+            ["M", "106.5", "103.5", "38.5", "72.5", "79.0"],
+            ["L", "112.5", "109.5", "40.5", "73.5", "80.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XS shown in chart; currently listed as purchasable in S–L only — please confirm with staff. Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black"],
+        sizes=["S", "M", "L"],
+        best_for="Packable warmth with a built-in hood — mountaineering, trekking & everyday cold",
+        card_tag="Down",
+        card_name="ROC Flash Down Jacket Women",
+        mini_specs=["700 FP down", "341g", "Hooded"],
+        radar_scores=[4, 5, 2, 4, 5],
+        radar_alt="ROC Flash Down Jacket Women fit chart: strongest for packability and versatility, lowest for breathability",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="341g", best_for_short="Packable down with hood, mountaineering & trekking"),
+    ),
+    dict(
+        slug="lim-mimic-barrier-hood",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver"),
+            ("Construction", "Recycled polyester fibers compressed into a durable, stretch sheet — not loose fill — so it keeps its shape through repeated washing and packing"),
+            ("Water resistance", "Naturally hydrophobic synthetic fibers — keeps insulating even if it gets damp, unlike untreated down"),
+            ("Care", "Machine washable at home (check the garment care label)"),
+        ],
+        name_en="L.I.M Mimic Barrier Hood Men",
+        model_number="607964",
+        price="¥39,600",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs L.I.M Mimic Barrier Hood — lightweight synthetic-insulated hoodie, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Packed into its own chest pocket"],
+        kf_items=[
+            ("Insulation", "25g/m² Mimic synthetic sheet, 4-way stretch"),
+            ("Weight (L)", "332g"),
+            ("Pockets", "1 zippered chest pocket, doubles as stuff sack"),
+            ("Hood", "Yes, adjustable"),
+        ],
+        about=("A lightweight synthetic-insulated hoodie from Haglöfs' L.I.M (Less Is More) fast-and-light range — "
+               "built to keep working, and breathing, even when you're moving hard in the cold. The stretch Mimic "
+               "insulation sheet moves with you far more than a down fill would, and the whole jacket packs into its "
+               "own chest pocket for trail running, fast hiking, or as a packable midlayer under a shell."),
+        features=[
+            "25g/m² Mimic synthetic insulation sheet, 4-way stretch, across front body, back body and sleeves",
+            "Packs into its own zippered chest pocket (doubles as a stuff sack)",
+            "Adjustable hood",
+            "Laser-cut ventilation at the side panels",
+            "Stretch cuffs",
+            "PFAS-free DWR shell finish",
+            "Reflective trim and logo",
+        ],
+        specs_rows=[
+            ("Shell & lining", "85% recycled polyamide / 15% polyurethane, 20D, PFAS-free DWR"),
+            ("Insulation", "25g/m² synthetic sheet (75% recycled polyester / 25% polyester), 4-way stretch"),
+            ("Water repellency", "PFAS-free DWR only — not a waterproof jacket"),
+            ("Breathability", "Not RET-rated (stretch synthetic insulation, designed for high-output use)"),
+            ("Weight", "332g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "111.5", "102.5", "74.0", "88.0"],
+            ["M", "117.5", "108.5", "75.0", "89.5"],
+            ["L", "123.5", "114.5", "76.0", "91.0"],
+            ["XL", "129.5", "120.5", "77.0", "92.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XXL also available; chart not published. Multiply by 0.39 for an approximate inch value.",
+        colors=["Maroon Trail", "Chlorophyll Green", "True Black"],
+        sizes=["S", "M", "L", "XL", "XXL"],
+        best_for="Fast-moving cold-weather activity — trail running, fast hiking, or a packable midlayer",
+        card_tag="Synthetic",
+        card_name="L.I.M Mimic Barrier Hood",
+        mini_specs=["Mimic synthetic", "332g", "Packs into pocket"],
+        radar_scores=[3, 3, 4, 3, 4],
+        radar_alt="L.I.M Mimic Barrier Hood fit chart: strongest for breathability and versatility, moderate elsewhere",
+        compare=dict(shell_insulation="Nylon shell / Mimic synthetic (25g/m², stretch)", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="332g", best_for_short="Fast & light, high-output cold activity"),
+    ),
+    dict(
+        slug="lim-mimic-barrier-hood-women",
+        category="jackets", subcategory="insulated", gender="womens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver"),
+            ("Construction", "Recycled polyester fibers compressed into a durable, stretch sheet — not loose fill — so it keeps its shape through repeated washing and packing"),
+            ("Water resistance", "Naturally hydrophobic synthetic fibers — keeps insulating even if it gets damp, unlike untreated down"),
+            ("Care", "Machine washable at home (check the garment care label)"),
+        ],
+        name_en="L.I.M Mimic Barrier Hood Women",
+        model_number="607967",
+        price="¥39,600",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs L.I.M Mimic Barrier Hood Women — lightweight synthetic-insulated hoodie, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Packed into its own chest pocket"],
+        kf_items=[
+            ("Insulation", "25g/m² Mimic synthetic sheet, 4-way stretch"),
+            ("Weight (M)", "267g"),
+            ("Pockets", "1 zippered chest pocket, doubles as stuff sack"),
+            ("Hood", "Yes, adjustable"),
+        ],
+        about=("The women's L.I.M Mimic Barrier Hood, from Haglöfs' fast-and-light L.I.M (Less Is More) range — built "
+               "to keep working, and breathing, even when you're moving hard in the cold. The stretch Mimic "
+               "insulation sheet moves with you far more than a down fill would, and the whole jacket packs into its "
+               "own chest pocket for trail running, fast hiking, or as a packable midlayer under a shell."),
+        features=[
+            "25g/m² Mimic synthetic insulation sheet, 4-way stretch, across front body, back body and sleeves",
+            "Packs into its own zippered chest pocket (doubles as a stuff sack)",
+            "Adjustable hood",
+            "Laser-cut ventilation at the side panels",
+            "Stretch cuffs",
+            "PFAS-free DWR shell finish",
+            "Reflective trim and logo",
+        ],
+        specs_rows=[
+            ("Shell & lining", "85% recycled polyamide / 15% polyurethane, 20D, PFAS-free DWR"),
+            ("Insulation", "25g/m² synthetic sheet (75% recycled polyester / 25% polyester), 4-way stretch"),
+            ("Water repellency", "PFAS-free DWR only — not a waterproof jacket"),
+            ("Breathability", "Not RET-rated (stretch synthetic insulation, designed for high-output use)"),
+            ("Weight", "267g (women's size M) — please confirm in store; online listing shows a conflicting 332g figure elsewhere on the same page"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["XS", "91.5", "83.5", "64.5", "75.0"],
+            ["S", "97.5", "89.5", "65.5", "77.0"],
+            ["M", "103.5", "95.5", "66.5", "78.5"],
+            ["L", "109.5", "101.5", "67.5", "80.0"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["Dew Green", "Yellow Rise", "True Black"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="Fast-moving cold-weather activity — trail running, fast hiking, or a packable midlayer",
+        card_tag="Synthetic",
+        card_name="L.I.M Mimic Barrier Hood Women",
+        mini_specs=["Mimic synthetic", "267g", "Packs into pocket"],
+        radar_scores=[3, 3, 4, 3, 4],
+        radar_alt="L.I.M Mimic Barrier Hood Women fit chart: strongest for breathability and versatility, moderate elsewhere",
+        compare=dict(shell_insulation="Nylon shell / Mimic synthetic (25g/m², stretch)", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="267g", best_for_short="Fast & light, high-output cold activity"),
+    ),
 ]
 
 def products_in(category_slug, gender=None, exclude_ski=False):
@@ -1729,6 +2012,7 @@ TEMPLATE = '''<!doctype html>
     <p>{about}</p>
   </section>
 
+{insulation_section}
   <section class="section-block">
     <h2>Key features</h2>
     <ul class="feature-list">
@@ -1793,9 +2077,13 @@ TEMPLATE = '''<!doctype html>
 def build_product_page(p):
     slug = p["slug"]
     cat = CATEGORY_BY_SLUG[p["category"]]
-    axes = AXIS_SETS[p["category"]]
+    if "Ski" not in (p.get("activity_tags") or []) and (p["category"], p.get("subcategory")) in NONSKI_AXIS_OVERRIDES:
+        axes = NONSKI_AXIS_OVERRIDES[(p["category"], p.get("subcategory"))]
+    else:
+        axes = AXIS_SETS[p["category"]]
 
-    gallery = gallery_images_html(p["images"]) if p.get("images") else gallery_html(p["gallery_labels"])
+    badge = fill_type_badge(p)
+    gallery = gallery_images_html(p["images"], badge=badge) if p.get("images") else gallery_html(p["gallery_labels"], badge=badge)
     key_features = kf_html(p["kf_items"])
     feat_list = feature_list_html(p["features"])
     specs = specs_table_html(p["specs_rows"])
@@ -1819,18 +2107,29 @@ def build_product_page(p):
 
     colors_html = color_chips_html(p["colors"])
     sizes_html = chips_html(p["sizes"])
-    related = related_html(products_in(p["category"], gender=p["gender"]), slug)
 
     # Ski-tagged products now live only under the Ski > Jackets/Pants
     # sub-pages (the generic Jackets/Pants category pages exclude them —
-    # see exclude_ski on products_in), so their "back" link should return
-    # there instead of to the now-empty generic category page.
+    # see exclude_ski on products_in), so their "back" link — and their
+    # "Compare with other ___" section — should scope to that room instead
+    # of the full category. Likewise, a non-ski jacket filed under a
+    # Jackets "room" (e.g. Insulation) should scope to that room, not the
+    # whole Jackets category (which would otherwise mix ski shells in with
+    # down/synthetic-insulated jackets in the same compare list).
+    jacket_sub = next((s for s in JACKET_SUBCATEGORIES if s.get("subcategory_value") == p.get("subcategory")), None)
     if "Ski" in (p.get("activity_tags") or []):
         back_href = f"../category/ski-{cat['slug']}.html"
         back_label = f"Ski {cat['label'].lower()}"
+        related_pool = ski_products_in(p["category"], p["gender"])
+    elif cat["slug"] == "jackets" and jacket_sub:
+        back_href = f"../category/{jacket_sub['slug']}.html"
+        back_label = jacket_sub["heading"]
+        related_pool = jacket_sub["products_fn"](p["gender"])
     else:
         back_href = f"../category/{cat['slug']}.html"
         back_label = f"All {cat['label'].lower()}"
+        related_pool = products_in(p["category"], gender=p["gender"])
+    related = related_html(related_pool, slug)
 
     html = TEMPLATE.format(
         slug=slug, name_en=p["name_en"], model_number=p["model_number"],
@@ -1844,6 +2143,7 @@ def build_product_page(p):
         activity_pills=activity_pills_html(p.get("activity_tags")),
         axes_str=" / ".join(axes),
         related_heading=f"Compare with other {cat['label'].lower()} in this category",
+        insulation_section=insulation_section_html(p),
     )
     out_path = os.path.join(OUT_DIR, f"{slug}.html")
     with open(out_path, "w", encoding="utf-8") as f:
@@ -1858,10 +2158,11 @@ def build_product_page(p):
 # ---------------------------------------------------------------
 def radar_row_html(p, path_prefix=""):
     tag_pills = activity_pills_html(p.get("activity_tags"))
+    badge_html = fill_badge_html(fill_type_badge(p))
     if p.get("images"):
-        thumb_html = f'<div class="radar-row-thumb"><img src="{path_prefix}{p["thumb_src"]}" alt="{p["thumb_alt"]}"></div>'
+        thumb_html = f'<div class="radar-row-thumb">{badge_html}<img src="{path_prefix}{p["thumb_src"]}" alt="{p["thumb_alt"]}"></div>'
     else:
-        thumb_html = f'<div class="radar-row-thumb radar-row-thumb-placeholder">{PLACEHOLDER_ICON}</div>'
+        thumb_html = f'<div class="radar-row-thumb radar-row-thumb-placeholder">{badge_html}{PLACEHOLDER_ICON}</div>'
     return f'''      <a class="radar-row" href="{path_prefix}products/{p['slug']}.html">
         <div class="radar-row-card">
           {thumb_html}
@@ -2018,31 +2319,33 @@ def build_category_page(cat):
 # category/ski-pants.html) instead of stacking both garment types on
 # one page. Each sub-page keeps the usual Men's/Women's tab pattern,
 # scoped to just that garment type's ski products.
+#
+# Generalized (2026-11-28): the hub/sub-page machinery below
+# (HUB_TEMPLATE, SUBPAGE_TEMPLATE, build_hub_page, build_subpage) is no
+# longer Ski-specific — it's reused by the new Jackets hub (see
+# "Jackets" section further down) to add a "room" for non-ski jacket
+# types (starting with "Insulation") without duplicating the templates.
+# Each subcategory entry is a dict with: slug, heading, blurb, page_label
+# (the sub-page's <h1>), compare_category (which COMPARE_HEADERS to use),
+# and products_fn(gender=None) returning that subcategory's product list.
 # ---------------------------------------------------------------
 SKI_SUBCATEGORIES = [
-    {"garment": "jackets", "slug": "ski-jackets", "heading": "Jackets",
-     "blurb": "Ski jackets for resort, backcountry and touring."},
-    {"garment": "pants", "slug": "ski-pants", "heading": "Pants",
-     "blurb": "Ski pants for resort, backcountry and touring."},
+    {"slug": "ski-jackets", "heading": "Jackets",
+     "blurb": "Ski jackets for resort, backcountry and touring.",
+     "page_label": "Ski Jackets", "compare_category": "jackets",
+     "products_fn": lambda gender=None: ski_products_in("jackets", gender)},
+    {"slug": "ski-pants", "heading": "Pants",
+     "blurb": "Ski pants for resort, backcountry and touring.",
+     "page_label": "Ski Pants", "compare_category": "pants",
+     "products_fn": lambda gender=None: ski_products_in("pants", gender)},
 ]
-
-def ski_subpage_panel_html(garment_category, heading, gender, label):
-    products = ski_products_in(garment_category, gender)
-    if not products:
-        return f'    <p class="category-empty-note">{label} {heading.lower()} are not yet available on this guide — ask staff in store, or check back soon.</p>'
-    rows = '\n'.join(radar_row_html(p, path_prefix="../") for p in products)
-    compare = compare_table_html(garment_category, products)
-    out = f'    <div class="radar-list">\n{rows}\n    </div>'
-    if compare:
-        out += "\n" + compare
-    return out
 
 def ski_tile_count():
     return len(ski_products_in("jackets")) + len(ski_products_in("pants"))
 
 SKI_CATEGORY_TEMPLATE = CATEGORY_TEMPLATE
 
-SKI_HUB_TEMPLATE = '''<!doctype html>
+HUB_TEMPLATE = '''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2086,8 +2389,8 @@ SKI_HUB_TEMPLATE = '''<!doctype html>
 </html>
 '''
 
-def ski_subtile_html(sub):
-    count = len(ski_products_in(sub["garment"]))
+def hub_subtile_html(sub):
+    count = len(sub["products_fn"]())
     if count == 0:
         return f'''      <div class="category-tile category-tile-soon">
         <div class="category-tile-label">{sub['heading']}</div>
@@ -2101,19 +2404,23 @@ def ski_subtile_html(sub):
         <p class="category-tile-blurb">{sub['blurb']}</p>
       </a>'''
 
-def build_ski_hub_page(cat):
-    subtiles = '\n'.join(ski_subtile_html(sub) for sub in SKI_SUBCATEGORIES)
-    html = SKI_HUB_TEMPLATE.format(
-        label=cat["label"], blurb=cat["blurb"],
-        meta_desc=f"{cat['label']} gear available at Haglöfs Shibuya — jackets and pants for resort, backcountry and touring, specs and sizing for international customers.",
-        subtiles=subtiles,
+def build_hub_page(cat, subcats, meta_desc):
+    subtiles = '\n'.join(hub_subtile_html(sub) for sub in subcats)
+    html = HUB_TEMPLATE.format(
+        label=cat["label"], blurb=cat["blurb"], meta_desc=meta_desc, subtiles=subtiles,
     )
     out_path = os.path.join(CATEGORY_DIR, f"{cat['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", out_path)
 
-SKI_SUBPAGE_TEMPLATE = '''<!doctype html>
+def build_ski_hub_page(cat):
+    build_hub_page(
+        cat, SKI_SUBCATEGORIES,
+        f"{cat['label']} gear available at Haglöfs Shibuya — jackets and pants for resort, backcountry and touring, specs and sizing for international customers.",
+    )
+
+SUBPAGE_TEMPLATE = '''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2133,12 +2440,12 @@ SKI_SUBPAGE_TEMPLATE = '''<!doctype html>
 
 <div class="wrap">
 
-  <a class="back-link" href="ski.html">&larr; Ski</a>
+  <a class="back-link" href="{hub_back_href}">&larr; {hub_back_label}</a>
 
   <section class="section-block" style="border-top:none; padding-top:0;">
     <h1>{label}</h1>
     <p class="radar-note">{blurb}</p>
-
+{intro_block}
     <div class="gender-tabs">
       <input type="radio" name="gender-{slug}" id="gender-{slug}-mens" checked>
       <label for="gender-{slug}-mens">Men's</label>
@@ -2167,19 +2474,156 @@ SKI_SUBPAGE_TEMPLATE = '''<!doctype html>
 </html>
 '''
 
-def build_ski_subpage(sub):
-    mens_panel = ski_subpage_panel_html(sub["garment"], sub["heading"], "mens", "Men's")
-    womens_panel = ski_subpage_panel_html(sub["garment"], sub["heading"], "womens", "Women's")
-    label = f"Ski {sub['heading']}"
-    html = SKI_SUBPAGE_TEMPLATE.format(
-        slug=sub["slug"], label=label, blurb=sub["blurb"],
-        meta_desc=f"{label} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
+def subpage_panel_html(sub, gender, label):
+    products = sub["products_fn"](gender)
+    if not products:
+        return f'    <p class="category-empty-note">{label} {sub["heading"].lower()} are not yet available on this guide — ask staff in store, or check back soon.</p>'
+    rows = '\n'.join(radar_row_html(p, path_prefix="../") for p in products)
+    compare = compare_table_html(sub["compare_category"], products)
+    out = f'    <div class="radar-list">\n{rows}\n    </div>'
+    if compare:
+        out += "\n" + compare
+    return out
+
+def build_subpage(sub, hub_back_href, hub_back_label):
+    mens_panel = subpage_panel_html(sub, "mens", "Men's")
+    womens_panel = subpage_panel_html(sub, "womens", "Women's")
+    html = SUBPAGE_TEMPLATE.format(
+        slug=sub["slug"], label=sub["page_label"], blurb=sub["blurb"],
+        meta_desc=f"{sub['page_label']} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
         mens_panel=mens_panel, womens_panel=womens_panel,
+        hub_back_href=hub_back_href, hub_back_label=hub_back_label,
+        intro_block=sub.get("intro_html", ""),
     )
     out_path = os.path.join(CATEGORY_DIR, f"{sub['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", out_path)
+
+def build_ski_subpage(sub):
+    build_subpage(sub, hub_back_href="ski.html", hub_back_label="Ski")
+
+# ---------------------------------------------------------------
+# "Jackets" hub (added 2026-11-28) — same hub + sub-page pattern as Ski,
+# for non-ski jacket "rooms" within the Jackets category. The generic
+# Jackets category page already excludes ski-tagged items (exclude_ski,
+# see gender_panel_html/category_tile_html above); this hub is what a
+# non-ski jacket actually lands on once it's added to PRODUCTS. Starts
+# with just one room, "Insulation" (down + synthetic-insulated jackets);
+# adding another (e.g. "Shell") later is one more entry in
+# JACKET_SUBCATEGORIES plus products tagged with that subcategory.
+# ---------------------------------------------------------------
+def jackets_subcategory_products(subcategory_value, gender=None):
+    return [p for p in products_in("jackets", gender, exclude_ski=True) if p.get("subcategory") == subcategory_value]
+
+def fill_type_badge(p):
+    """The small corner-of-photo label distinguishing fill type (added
+    2026-12) — currently only Jackets > Insulation mixes "Down" and
+    "Synthetic" products in one room, so this reuses each product's
+    existing card_tag there and returns None everywhere else (no badge on
+    ski jackets, pants, etc., where card_tag means something else)."""
+    if p["category"] == "jackets" and p.get("subcategory") == "insulated" and "Ski" not in (p.get("activity_tags") or []):
+        return p.get("card_tag")
+    return None
+
+# ---------------------------------------------------------------
+# Down vs. Synthetic education content (added 2026-12). 建部さん asked for
+# this because in-store QR codes point straight at a product's own page
+# (not the category list), so each Down or Synthetic product needs its own
+# full explanation — not just a one-liner pointing elsewhere. A product
+# opts in by setting insulation_kind ("down" or "synthetic") plus
+# insulation_fact_rows (a small specs-style table of that product's own
+# grade facts); insulation_section_html(p) renders the shared intro/why
+# text for that kind plus those product-specific facts. Products that
+# don't set insulation_kind get an empty section (see TEMPLATE's
+# {insulation_section} placeholder) — this never appears on ski jackets,
+# pants, etc. The shorter side-by-side comparison on the Jackets >
+# Insulation category page (JACKET_SUBCATEGORIES' intro_html below) is
+# the browsing-level version of the same information.
+# ---------------------------------------------------------------
+DOWN_EXPLAINER_INTRO = (
+    "Down is prized for the best warmth-to-weight ratio of any insulation: natural down clusters trap a deep "
+    "layer of still air, which your body heat then warms, so you get serious warmth without serious weight. "
+    "It's also noticeably more comfortable to wear — down moves and drapes with your body rather than feeling "
+    "stiff — and it compresses down to a fraction of its size, so it's easy to pack away once you don't need it."
+)
+DOWN_EXPLAINER_WHY = (
+    "Down's one weakness is water. Each down cluster only insulates by trapping air, and when it gets wet the "
+    "clusters stick together and collapse, so they can no longer trap that air — the jacket loses its loft and "
+    "most of its warmth, and picks up weight and loses breathability in the process. Haglöfs treats every single "
+    "filament of its H DOWN with a water-based, PFC-free hydrophobic coating to delay that collapse, so the down "
+    "keeps its loft — and its warmth — far longer in damp or snowy conditions than untreated down would."
+)
+SYNTHETIC_EXPLAINER_INTRO = (
+    "Synthetic insulation trades a little of down's warmth-to-weight advantage for three practical wins: it keeps "
+    "insulating even when it's wet, it's machine washable at home rather than needing specialist down-cleaning, "
+    "and it holds its shape through years of washing and compression — none of the \"down shift\" where loose "
+    "fill migrates and clumps after repeated use."
+)
+SYNTHETIC_EXPLAINER_WHY = (
+    "The reason comes down to structure. Down only insulates by trapping air between its clusters, and those "
+    "clusters collapse when wet; synthetic fibers are solid and hold their shape — or, like Haglöfs' Mimic Silver, "
+    "are compressed into a stable sheet rather than loose fill — so they keep trapping air and warming you even "
+    "when damp, instead of matting down the way wet down does. That same solid structure is also what lets you "
+    "machine-wash it without the insulation shifting or losing loft."
+)
+
+def insulation_section_html(p):
+    kind = p.get("insulation_kind")
+    if not kind:
+        return ""
+    if kind == "down":
+        heading, intro, why = "Understanding this jacket's insulation: Down", DOWN_EXPLAINER_INTRO, DOWN_EXPLAINER_WHY
+    else:
+        heading, intro, why = "Understanding this jacket's insulation: Synthetic", SYNTHETIC_EXPLAINER_INTRO, SYNTHETIC_EXPLAINER_WHY
+    rows = '\n'.join(f'      <tr><th>{label}</th><td>{value}</td></tr>' for label, value in p.get("insulation_fact_rows", []))
+    table = f'    <table class="specs">\n{rows}\n    </table>\n' if rows else ''
+    return f'''  <section class="section-block">
+    <h2>{heading}</h2>
+    <p>{intro}</p>
+    <p>{why}</p>
+{table}  </section>
+'''
+
+DOWN_VS_SYNTHETIC_INTRO_HTML = '''
+    <div class="section-block" style="border-top:none; padding-top:0; padding-bottom:0;">
+      <h2 style="margin-top:0;">Down vs. Synthetic — which is right for you?</h2>
+      <p>This room mixes two different kinds of insulation. In short: down packs smaller and warms more per gram,
+      synthetic keeps working when it's wet and is easier to live with day to day. Each product's own page goes
+      into why, in full — this is just the quick version for comparing before you pick one.</p>
+      <table class="compare">
+        <thead>
+          <tr><th class="row-label">&nbsp;</th><th>Down</th><th>Synthetic (Mimic)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th class="row-label">Warmth-to-weight</th><td>Best in class — warmest for the lightest weight</td><td>Good, but heavier for the same warmth</td></tr>
+          <tr><th class="row-label">When it's wet</th><td>Loses loft and warmth unless hydrophobic-treated (Haglöfs H DOWN is)</td><td>Keeps insulating even when damp</td></tr>
+          <tr><th class="row-label">Packability</th><td>Compresses down to a fraction of its size</td><td>Bulkier to pack down</td></tr>
+          <tr><th class="row-label">Care</th><td>Needs specialist down-wash care</td><td>Machine washable at home</td></tr>
+          <tr><th class="row-label">Durability over time</th><td>Can lose loft ("down shift") with heavy long-term use</td><td>Keeps its shape even after many washes/compressions</td></tr>
+          <tr><th class="row-label">Best for</th><td>Minimizing weight &amp; bulk — alpine, travel, everyday cold</td><td>Frequent wear, wet climates, easy care</td></tr>
+        </tbody>
+      </table>
+    </div>
+'''
+
+JACKET_SUBCATEGORIES = [
+    {"slug": "jackets-insulation", "heading": "Insulation",
+     "blurb": "Down and synthetic-insulated jackets for warmth off the hill.",
+     "page_label": "Jackets · Insulation", "compare_category": "jackets",
+     "subcategory_value": "insulated",
+     "products_fn": lambda gender=None: jackets_subcategory_products("insulated", gender),
+     "intro_html": DOWN_VS_SYNTHETIC_INTRO_HTML},
+]
+
+def build_jackets_hub_page(cat):
+    build_hub_page(
+        cat, JACKET_SUBCATEGORIES,
+        f"{cat['label']} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
+    )
+
+def build_jacket_subpage(sub):
+    build_subpage(sub, hub_back_href="jackets.html", hub_back_label="Jackets")
 
 # ---------------------------------------------------------------
 # index.html category-grid block
@@ -2232,6 +2676,10 @@ for category in CATEGORIES:
         build_ski_hub_page(category)
         for sub in SKI_SUBCATEGORIES:
             build_ski_subpage(sub)
+    elif category["slug"] == "jackets":
+        build_jackets_hub_page(category)
+        for sub in JACKET_SUBCATEGORIES:
+            build_jacket_subpage(sub)
     else:
         build_category_page(category)
 
