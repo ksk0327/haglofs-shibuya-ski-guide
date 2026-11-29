@@ -733,6 +733,102 @@ provided. Status as of the latest update:
       `products/roc-flash-down.html` and `products/lim-mimic-barrier-hood.html`
       render correctly between "About this item" and "Key features".
 
+34. **10 new products from 11 in-store photos; two new Jackets rooms — Vests & Layers, Parkas (2026-11-29).**
+    建部さん sent 11 real product photos (all True Black) with no further
+    detail beyond "こちらの11種類です" (these are the 11 types) and asked
+    whether I could identify and judge the products from the photos myself.
+    The filenames encoded a style number + color code + image index (e.g.
+    `6074452C5_01_1440x.webp`); decomposed that as a 6-digit style number
+    plus a 3-character color code, confirmed `2C5` = True Black by
+    cross-checking several already-known products' haglofs.com URLs. Used a
+    research subagent to identify all 11 style numbers against haglofs.com,
+    outnorth.com, alpinetrek.co.uk, bergfreunde.eu, sportsshoes.com and
+    altitude-sports.com — one (607462) was already in the catalog (ROC Flash
+    Down Jacket Men) and matched exactly, which cross-validated the whole
+    identification approach. The other 10:
+    - **Spitz Down Hood Men** (607459) — hooded, H DOWN Platinum, 800 FP,
+      Haglöfs' top wet-weather down grade (~10,000 min shake-test rating,
+      vs. H DOWN Gold's ~5,000 min).
+    - **ROC Flash Down Hood Men** (607463) — the hooded sibling of the
+      already-cataloged ROC Flash Down Jacket; same H DOWN Gold 700 FP +
+      Mimic SILVER shoulders.
+    - **ROC Flash Down Vest Men** (607461) — sleeveless version, same fill.
+    - **Fram Mimic Jacket Men** (608481) — a snap-button (no zip, no hood)
+      synthetic liner meant to be worn under a shell, not alone.
+    - **Mimic Alert Hood Men** (607444), **Mimic Alert Jacket Men** (607446),
+      **Mimic Alert Vest Men** (607445, confirmed first via direct web
+      search before the subagent ran) — a casual, everyday Mimic Silver
+      synthetic line (hooded / hoodless / sleeveless).
+    - **Nallo Touring Down Hood Men** (608341) — expedition-grade, 800 FP
+      ExpeDRY down, heaviest-duty piece added.
+    - **Rosson Down Hood Men** (607460) — oversized, relaxed-fit 600 FP down
+      with Mimic SILVER panels at the hood/shoulders.
+    - **Salix Proof Mimic Parka Men** (608241) — the one genuinely
+      waterproof piece added (Haglöfs PROOF 2L membrane, 10,000mm
+      hydrostatic head), with zoned Mimic Silver insulation underneath.
+    - Several facts could not be confirmed online and are flagged inline
+      rather than invented: Fram Mimic Jacket's and Mimic Alert Jacket's
+      and Rosson Down Hood's JPY prices (shown as "Price not listed in JPY
+      online for this style" with a reference foreign-currency price in
+      `price_note`); several weights (Spitz, ROC Flash Down Hood, Fram
+      Mimic — shown as "Not listed online — ask staff"); Rosson Down
+      Hood's weight (retailer listings disagreed, ~420–440g range shown
+      with a note to confirm in store). None of the 10 have a real size
+      chart yet either (not fetched/confirmed) — `size_headers`/`size_rows`
+      are empty and `size_note` reads "Size chart not available online for
+      this style yet — ask any staff member for a fitting guide or to try
+      it on in store" instead of showing a fabricated table.
+    - **Site structure**: asked 建部さん where to put the 3 parkas and the
+      2 vests + 1 liner (none fit the existing single "Insulation" room).
+      She said: parkas together on one page, vests+liner together on one
+      page — so added two new rooms to the existing `JACKET_SUBCATEGORIES`
+      hub/subpage framework (no new top-level categories, no new code
+      patterns): **Vests & Layers** (`jackets-vests-layers.html`: ROC Flash
+      Down Vest, Mimic Alert Vest, Fram Mimic Jacket) and **Parkas**
+      (`jackets-parkas.html`: Nallo Touring Down Hood, Rosson Down Hood,
+      Salix Proof Mimic Parka). The existing **Insulation** room grew from
+      2 to 6 products (added Spitz Down Hood, ROC Flash Down Hood, Mimic
+      Alert Hood, Mimic Alert Jacket — all hooded/non-hooded jacket-shaped
+      pieces, as opposed to vests/liners/parkas). The Jackets hub
+      (`category/jackets.html`) now shows 3 tiles instead of 1.
+    - New product field values: `subcategory="vest-layer"` and
+      `subcategory="parka"` (alongside the existing `"insulated"`), each
+      with its own `NONSKI_AXIS_OVERRIDES` entry (reusing the same 5 axes:
+      Warmth/Packability/Breathability/Wind resistance/Versatility) and its
+      own `JACKET_SUBCATEGORIES` entry — the existing hub/subpage/back-link/
+      related-pool machinery (from item 31) picked both up with no changes
+      needed beyond adding the entries.
+    - `fill_type_badge()` generalized from checking `subcategory=="insulated"`
+      only to checking membership in a new
+      `INSULATION_BADGE_SUBCATEGORIES = {"insulated", "vest-layer", "parka"}`
+      set, so the DOWN/SYNTHETIC corner badge (item 32) now also appears on
+      the new rooms' thumbnails and product photos.
+    - Refactored `DOWN_VS_SYNTHETIC_INTRO_HTML` (item 33) from a single
+      hardcoded constant into `down_vs_synthetic_compare_html(extra_note=None)`,
+      so all three rooms share the same comparison table without
+      tripling the HTML — Vests & Layers' intro adds a short note about
+      the Fram Mimic Jacket being a liner, not a standalone piece; Parkas'
+      intro adds a note about the Salix parka being the only fully
+      waterproof item in that room. `insulation_section_html()` itself
+      (the full per-product explainer) needed no changes — it already
+      keys off `insulation_kind`/`insulation_fact_rows` regardless of
+      category or subcategory, so the 10 new products just needed those
+      two fields set, same as the original 4.
+    - Verified via rebuild (no errors) + tag-balance check (clean) +
+      image/internal-link existence check (clean) + grep: the Jackets hub
+      shows exactly 3 tiles (8/3/3 styles); `jackets-insulation.html` lists
+      exactly 6 products (2 original + 4 new); `jackets-vests-layers.html`
+      and `jackets-parkas.html` each list exactly their 3 products;
+      `fill-badge` appears on exactly 14 product pages (4 original +
+      10 new) and 3 category pages, nowhere else; each new product's
+      back-link and "Compare with other jackets" section points at its own
+      room, not the other two. Playwright screenshots of the Jackets hub,
+      both new room pages, and two individual product pages (Fram Mimic
+      Jacket — showing the "Price not listed" / "Not listed online" /
+      "Size chart not available" honest-gap treatment; Salix Proof Mimic
+      Parka — showing its waterproofing specs and the "Stone Brick" color
+      swatch) all confirmed clean rendering.
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious

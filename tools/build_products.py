@@ -95,6 +95,8 @@ AXIS_SETS = {
 # subcategory="insulated" but activity_tags=["Ski"]) keep the ski axes.
 NONSKI_AXIS_OVERRIDES = {
     ("jackets", "insulated"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
+    ("jackets", "vest-layer"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
+    ("jackets", "parka"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
 }
 
 # Quick-compare table column headers per category. Only categories listed
@@ -242,6 +244,7 @@ COLOR_HEX = {
     "northern blue": "#1f3a63",
     "maroon trail": "#6e2f3a",
     "yellow rise": "#d9a441",
+    "stone brick": "#9c6b56",
 }
 
 def _swatch_color(token):
@@ -1942,6 +1945,579 @@ PRODUCTS = [
         compare=dict(shell_insulation="Nylon shell / Mimic synthetic (25g/m², stretch)", waterproof="— (DWR only, not waterproof)",
                      breathability="— (not rated)", weight="267g", best_for_short="Fast & light, high-output cold activity"),
     ),
+    # -----------------------------------------------------------
+    # Jackets > Insulation / Vests & Layers / Parkas — 10 products added
+    # 2026-11-29 from 11 real in-store photos (all True Black colorway;
+    # style numbers identified and cross-confirmed via haglofs.com and
+    # retailer listings — see README item 34 for the full research notes
+    # and what's still unconfirmed, e.g. a few prices/weights not found
+    # online, flagged inline below rather than invented).
+    # -----------------------------------------------------------
+    dict(
+        slug="spitz-down-hood",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Platinum"),
+            ("Fill power", "800 fill power (90/10 down/feather)"),
+            ("Water resistance", "Haglöfs' top hydrophobic treatment, developed with Nikwax — rated to withstand roughly 10,000 minutes (about a week) of continuous wet exposure in industry shake testing, roughly double the H DOWN Gold used elsewhere in this room"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="Spitz Down Hood Men",
+        model_number="607459",
+        price="Price not listed in JPY online for this style",
+        price_note=" — ask staff for current pricing and stock (reference: approx. €335–420 at EU retailers)",
+        meta_desc="Haglöfs Spitz Down Hood — top-tier 800 fill-power H DOWN Platinum hooded jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Fill", "800 fill-power H DOWN Platinum, hydrophobic"),
+            ("Weight", "Not listed online — ask staff"),
+            ("Pockets", "Zippered hand pockets"),
+            ("Hood", "Yes, adjustable, helmet-compatible"),
+        ],
+        about=("Haglöfs' warmest packable hood, built around 800 fill-power H DOWN Platinum — the brand's top "
+               "insulation grade, treated with its most durable hydrophobic finish for conditions where ROC "
+               "Flash's H DOWN Gold wouldn't be enough. A helmet-compatible hood and a windproof recycled-"
+               "polyester shell make this a jacket for genuinely cold, exposed days — belaying, high-altitude "
+               "trekking, or simply the coldest mornings of the season."),
+        features=[
+            "800 fill-power H DOWN Platinum, Haglöfs' warmest and most water-resistant down grade",
+            "Adjustable, helmet-compatible hood",
+            "100% recycled polyester 30D shell, PFC-free DWR finish",
+            "Regular, straight fit with room to layer underneath",
+            "Elastic cuffs seal in warmth",
+            "Zippered hand pockets",
+            "bluesign-approved fabric",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyester, 30D, PFC-free DWR"),
+            ("Insulation", "800 fill-power H DOWN Platinum (hydrophobic)"),
+            ("Water repellency", "DWR only — not a waterproof jacket; the down treatment delays wetting out far longer than untreated down"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "Not listed online for this style — ask staff"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["Northern Blue", "Tarn Blue", "True Black", "Dew Green"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Haglöfs' warmest packable hood — belaying, high-altitude trekking, or the coldest days of the season",
+        card_tag="Down",
+        card_name="Spitz Down Hood",
+        mini_specs=["800 FP down (Platinum)", "Hooded", "Warmest in this room"],
+        radar_scores=[5, 4, 2, 4, 4],
+        radar_alt="Spitz Down Hood fit chart: strongest for warmth, lowest for breathability",
+        compare=dict(shell_insulation="Recycled polyester / Down (800 FP, H DOWN Platinum)", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="Not listed — ask staff", best_for_short="Warmest option — extreme cold, high altitude"),
+    ),
+    dict(
+        slug="roc-flash-down-hood",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Gold"),
+            ("Fill power", "700 fill power (85/15 down/feather)"),
+            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="ROC Flash Down Hood Men",
+        model_number="607463",
+        price="¥46,200",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs ROC Flash Down Hood — hooded version of the 700 fill-power ROC Flash Down Jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
+            ("Weight", "Not listed online for this style — expect slightly more than the hoodless ROC Flash Down Jacket (407g)"),
+            ("Pockets", "2 zippered hand pockets"),
+            ("Hood", "Yes, adjustable, helmet-compatible"),
+        ],
+        about=("The hooded version of the ROC Flash Down Jacket — same 700 fill-power hydrophobic down, the same "
+               "windproof PERTEX QUANTUM shell and Mimic SILVER shoulder panels, with an adjustable, "
+               "helmet-compatible hood added for days when the non-hooded version isn't quite enough. Built for "
+               "mountaineering and trekking, and equally useful as a packable, cold-weather layer around town."),
+        features=[
+            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
+            "Adjustable, helmet-compatible hood",
+            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
+            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
+            "Offset baffle construction — reduces cold spots and keeps down from shifting",
+            "2 zippered hand pockets",
+            "2-way front zip",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
+            ("Lining", "100% recycled polyamide, 20D"),
+            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
+            ("Water repellency", "DWR only — not a waterproof jacket; down stays lofted through light rain/snow"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "Not listed online for this style — ask staff (the hoodless version is 407g, men's size L)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Tarn Blue", "Stone Brick", "Chlorophyll Green"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Packable warmth with a hood for mountaineering, trekking & everyday cold",
+        card_tag="Down",
+        card_name="ROC Flash Down Hood",
+        mini_specs=["700 FP down", "Hooded", "Helmet-compatible"],
+        radar_scores=[4, 5, 2, 4, 5],
+        radar_alt="ROC Flash Down Hood fit chart: strongest for packability and versatility, lowest for breathability",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="Not listed — ask staff", best_for_short="Packable hooded down, mountaineering & trekking"),
+    ),
+    dict(
+        slug="roc-flash-down-vest",
+        category="jackets", subcategory="vest-layer", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Gold"),
+            ("Fill power", "700 fill power (85/15 down/feather)"),
+            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="ROC Flash Down Vest Men",
+        model_number="607461",
+        price="¥31,900",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs ROC Flash Down Vest — sleeveless 700 fill-power down vest, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back"],
+        kf_items=[
+            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
+            ("Weight", "299g"),
+            ("Pockets", "Zippered hand pockets"),
+            ("Hood", "No (stand-up collar)"),
+        ],
+        about=("The sleeveless version of the ROC Flash Down Jacket — same 700 fill-power hydrophobic down and "
+               "Mimic SILVER shoulder panels, without the sleeves, so it layers under a shell without adding bulk "
+               "at the arms. A good core-warmth layer for cold mornings on the lift line, or as extra warmth "
+               "packed into a bag for later."),
+        features=[
+            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
+            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
+            "Mimic SILVER synthetic insulation at the shoulders",
+            "High stand-up collar",
+            "Zippered hand pockets",
+            "2-way front zip",
+            "Packs down small — layers easily under a shell jacket",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
+            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
+            ("Water repellency", "DWR only — not a waterproof vest"),
+            ("Breathability", "Not RET-rated (down insulation — breathability is low by design)"),
+            ("Weight", "299g (men's size L)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Chlorophyll Green"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Core warmth without bulk — layer it under a shell, or wear alone on milder days",
+        card_tag="Down",
+        card_name="ROC Flash Down Vest",
+        mini_specs=["700 FP down", "299g", "No sleeves"],
+        radar_scores=[3, 5, 3, 3, 5],
+        radar_alt="ROC Flash Down Vest fit chart: strongest for packability and versatility, lowest for warmth and wind resistance relative to a full jacket",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="299g", best_for_short="Core warmth to layer under a shell"),
+    ),
+    dict(
+        slug="fram-mimic-jacket",
+        category="jackets", subcategory="vest-layer", gender="mens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver"),
+            ("Fill weight", "60g/m² synthetic insulation"),
+            ("Water resistance", "Naturally hydrophobic synthetic fibers — keeps insulating even if it gets damp"),
+            ("Construction", "Snap-button front closure, not a zip — designed as a simple mid-layer worn under a shell rather than as a standalone outer jacket"),
+        ],
+        name_en="Fram Mimic Jacket Men",
+        model_number="608481",
+        price="Price not listed in JPY online for this style",
+        price_note=" — ask staff for current pricing and stock (reference: approx. C$224–280 at North American retailers)",
+        meta_desc="Haglöfs Fram Mimic Jacket — snap-button synthetic liner jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back"],
+        kf_items=[
+            ("Insulation", "60g/m² Mimic Silver synthetic sheet"),
+            ("Weight", "Not listed online — ask staff"),
+            ("Pockets", "2 snap-flap hand pockets + 1 interior stash pocket"),
+            ("Closure", "Snap buttons, no zip"),
+        ],
+        about=("A simple, quilted mid-layer meant to be worn under a shell rather than alone — the Fram Mimic "
+               "Jacket trades a zip for snap buttons and skips the hood entirely, keeping it low-bulk enough to "
+               "wear under a hardshell or softshell on the coldest days. Mimic Silver synthetic fill keeps "
+               "insulating even if a little moisture gets through the outer layer, and it packs flat in a bag "
+               "when it isn't needed."),
+        features=[
+            "60g/m² Mimic Silver synthetic insulation",
+            "Snap-button front closure (no zip) — minimal bulk under a shell",
+            "Collarless, hoodless design for easy layering",
+            "2 snap-flap hand pockets",
+            "Interior stash pocket (sized for a phone or earbuds case)",
+            "Machine washable at home",
+        ],
+        specs_rows=[
+            ("Shell & lining", "Recycled polyester — exact fabric weight not listed online"),
+            ("Insulation", "60g/m² Mimic Silver synthetic sheet"),
+            ("Water repellency", "Naturally hydrophobic synthetic fill — not a waterproof jacket"),
+            ("Breathability", "Not RET-rated (mid-layer, intended to be worn under a shell)"),
+            ("Weight", "Not listed online for this style — ask staff"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="A low-bulk mid-layer to wear under a shell on the coldest days",
+        card_tag="Synthetic",
+        card_name="Fram Mimic Jacket",
+        mini_specs=["Mimic synthetic", "Liner — wear under a shell", "Snap buttons"],
+        radar_scores=[3, 4, 3, 2, 5],
+        radar_alt="Fram Mimic Jacket fit chart: strongest for packability and versatility, lowest for wind resistance — it's a liner, not an outer shell",
+        compare=dict(shell_insulation="Recycled polyester / Mimic synthetic (60g/m²)", waterproof="— (not a shell; worn under one)",
+                     breathability="— (not rated)", weight="Not listed — ask staff", best_for_short="Mid-layer to wear under a shell"),
+    ),
+    dict(
+        slug="mimic-alert-hood",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver"),
+            ("Construction", "Synthetic sheet insulation (not loose fill) — keeps its shape through washing and packing"),
+            ("Water resistance", "Naturally hydrophobic synthetic fibers — keeps insulating even if it gets damp, unlike untreated down"),
+            ("Care", "Machine washable at home (check the garment care label)"),
+        ],
+        name_en="Mimic Alert Hood Men",
+        model_number="607444",
+        price="¥36,300",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Mimic Alert Hood — hooded synthetic-insulated jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Insulation", "Mimic Silver synthetic sheet"),
+            ("Weight", "451g (size S)"),
+            ("Pockets", "2 hand pockets + 1 chest pocket"),
+            ("Hood", "Yes, adjustable, with soft chin guard"),
+        ],
+        about=("A hooded, everyday synthetic-insulated jacket from Haglöfs' casual Alert line — built for city "
+               "cold and commuting rather than alpine performance, with a soft brushed chin guard where the zip "
+               "meets the chin and a high collar for extra warmth at the neck. Mimic Silver insulation keeps "
+               "working even caught in the rain, and the whole jacket is machine washable at home."),
+        features=[
+            "Mimic Silver synthetic sheet insulation",
+            "Adjustable hood with a soft, brushed chin guard",
+            "High collar for added neck warmth",
+            "2 recycled-polyester shell hand pockets + 1 chest pocket",
+            "PFC-free DWR finish",
+            "Machine washable at home",
+        ],
+        specs_rows=[
+            ("Shell", "75% / 25% recycled polyester blend, 30D, PFC-free DWR"),
+            ("Insulation", "Mimic Silver synthetic sheet"),
+            ("Water repellency", "PFC-free DWR only — not a waterproof jacket"),
+            ("Breathability", "Not RET-rated (everyday insulated jacket, not designed for high-output use)"),
+            ("Weight", "451g (size S)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Tarn Blue", "Maroon Trail"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Everyday cold-weather warmth around town — commuting, dog walks, casual wear",
+        card_tag="Synthetic",
+        card_name="Mimic Alert Hood",
+        mini_specs=["Mimic synthetic", "451g", "Hooded"],
+        radar_scores=[4, 3, 3, 3, 4],
+        radar_alt="Mimic Alert Hood fit chart: balanced across warmth, breathability, wind resistance and versatility; moderate packability",
+        compare=dict(shell_insulation="Recycled polyester / Mimic synthetic sheet", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="451g (size S)", best_for_short="Everyday hooded warmth around town"),
+    ),
+    dict(
+        slug="mimic-alert-jacket",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver"),
+            ("Construction", "Synthetic sheet insulation (not loose fill) — keeps its shape through washing and packing"),
+            ("Water resistance", "Naturally hydrophobic synthetic fibers — keeps insulating even if it gets damp, unlike untreated down"),
+            ("Care", "Machine washable at home (check the garment care label)"),
+        ],
+        name_en="Mimic Alert Jacket Men",
+        model_number="607446",
+        price="Price not listed in JPY online for this style",
+        price_note=" — ask staff for current pricing and stock (reference: approx. £171–190 / €167 at EU/UK retailers)",
+        meta_desc="Haglöfs Mimic Alert Jacket — stand-collar synthetic-insulated jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back"],
+        kf_items=[
+            ("Insulation", "Mimic Silver synthetic sheet"),
+            ("Weight", "394g"),
+            ("Pockets", "Zippered hand pockets + 1 interior chest pocket"),
+            ("Hood", "No (high stand-up collar)"),
+        ],
+        about=("The hoodless version of the Mimic Alert Hood — same Mimic Silver synthetic insulation and high "
+               "stand-up collar, without the hood, for a cleaner look that still layers easily under a shell. An "
+               "easy-care, everyday jacket for city cold rather than alpine performance."),
+        features=[
+            "Mimic Silver synthetic sheet insulation",
+            "High stand-up collar with soft chin guard",
+            "Zippered hand pockets + interior chest pocket",
+            "PFC-free DWR finish",
+            "Machine washable at home",
+        ],
+        specs_rows=[
+            ("Shell", "75% / 25% recycled polyester blend, 30D, PFC-free DWR"),
+            ("Insulation", "Mimic Silver synthetic sheet"),
+            ("Water repellency", "PFC-free DWR only — not a waterproof jacket"),
+            ("Breathability", "Not RET-rated (everyday insulated jacket, not designed for high-output use)"),
+            ("Weight", "394g"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Tarn Blue", "Maroon Trail"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Everyday cold-weather warmth around town, with a cleaner hoodless look",
+        card_tag="Synthetic",
+        card_name="Mimic Alert Jacket",
+        mini_specs=["Mimic synthetic", "394g", "No hood"],
+        radar_scores=[4, 3, 3, 3, 4],
+        radar_alt="Mimic Alert Jacket fit chart: balanced across warmth, breathability, wind resistance and versatility; moderate packability",
+        compare=dict(shell_insulation="Recycled polyester / Mimic synthetic sheet", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="394g", best_for_short="Everyday warmth around town, no hood"),
+    ),
+    dict(
+        slug="mimic-alert-vest",
+        category="jackets", subcategory="vest-layer", gender="mens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver"),
+            ("Construction", "Synthetic sheet insulation (not loose fill) — keeps its shape through washing and packing"),
+            ("Water resistance", "Naturally hydrophobic synthetic fibers — keeps insulating even if it gets damp, unlike untreated down"),
+            ("Care", "Machine washable at home (check the garment care label)"),
+        ],
+        name_en="Mimic Alert Vest Men",
+        model_number="607445",
+        price="¥26,400",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Mimic Alert Vest — stand-collar synthetic-insulated vest, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back"],
+        kf_items=[
+            ("Insulation", "Mimic Silver synthetic sheet"),
+            ("Weight", "277g (size S)"),
+            ("Pockets", "3 zippered pockets"),
+            ("Hood", "No (stand collar with soft chin guard)"),
+        ],
+        about=("The sleeveless version of the Mimic Alert line — same Mimic Silver synthetic insulation and "
+               "brushed chin guard at the collar, without the sleeves, for core warmth that layers easily under a "
+               "shell or over a base layer on milder days. An easy-care, everyday piece rather than an "
+               "alpine-performance one."),
+        features=[
+            "Mimic Silver synthetic sheet insulation",
+            "Stand collar with soft, brushed chin guard",
+            "3 zippered pockets",
+            "PFC-free DWR finish",
+            "Machine washable at home",
+        ],
+        specs_rows=[
+            ("Shell", "75% / 25% recycled polyester blend, 30D, PFC-free DWR"),
+            ("Insulation", "Mimic Silver synthetic sheet"),
+            ("Water repellency", "PFC-free DWR only — not a waterproof vest"),
+            ("Breathability", "Not RET-rated (everyday insulated vest, not designed for high-output use)"),
+            ("Weight", "277g (size S)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Tarn Blue"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Core warmth around town — layer it under a shell or wear alone on milder days",
+        card_tag="Synthetic",
+        card_name="Mimic Alert Vest",
+        mini_specs=["Mimic synthetic", "277g", "No sleeves"],
+        radar_scores=[3, 4, 3, 2, 4],
+        radar_alt="Mimic Alert Vest fit chart: best for packability, lowest for wind resistance relative to a full jacket",
+        compare=dict(shell_insulation="Recycled polyester / Mimic synthetic sheet", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="277g (size S)", best_for_short="Core warmth to layer, everyday use"),
+    ),
+    dict(
+        slug="nallo-touring-down-hood",
+        category="jackets", subcategory="parka", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs ExpeDRY down"),
+            ("Fill power", "800 fill power (90/10 down/feather)"),
+            ("Water resistance", "ExpeDRY hydrophobic treatment — developed for sustained exposure on multi-day expeditions"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+            ("Certification", "bluesign-approved fabric"),
+        ],
+        name_en="Nallo Touring Down Hood Men",
+        model_number="608341",
+        price="¥99,000",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Nallo Touring Down Hood — expedition-grade 800 fill-power down jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Fill", "800 fill-power ExpeDRY down, hydrophobic"),
+            ("Weight", "759g (size L)"),
+            ("Pockets", "Zippered hand pockets + insulated zip flap"),
+            ("Hood", "Yes, adjustable, helmet-compatible, brushed-fleece chin guard"),
+        ],
+        about=("Haglöfs' heaviest-duty down piece in this room — built for multi-day ski touring and alpine "
+               "expeditions rather than everyday wear. 800 fill-power ExpeDRY down is paired with a tough PERTEX "
+               "QUANTUM shell and a 2-way front zip with an insulated flap behind it to block drafts. This is the "
+               "jacket for belaying in a storm or standing around at altitude, not for commuting."),
+        features=[
+            "800 fill-power ExpeDRY down, hydrophobic treatment for sustained expedition use",
+            "Adjustable, helmet-compatible hood with a brushed-fleece chin guard",
+            "2-way front zip with an insulated zip flap to block drafts",
+            "PERTEX QUANTUM 10D/20D recycled-polyamide shell",
+            "Zippered hand pockets",
+            "bluesign-approved fabric; Responsible Down Standard certified",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 10D/20D"),
+            ("Insulation", "800 fill-power ExpeDRY down (hydrophobic)"),
+            ("Water repellency", "DWR only — not a waterproof jacket; the down treatment is built for sustained cold/dry exposure, not rain"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "759g (size L)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Chlorophyll Green"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Multi-day ski touring and alpine expeditions — maximum warmth, belaying in a storm",
+        card_tag="Down",
+        card_name="Nallo Touring Down Hood",
+        mini_specs=["800 FP down", "759g", "Expedition-grade"],
+        radar_scores=[5, 3, 2, 4, 3],
+        radar_alt="Nallo Touring Down Hood fit chart: strongest for warmth, lowest for breathability and packability relative to lighter pieces in this room",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (800 FP, ExpeDRY)", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="759g (size L)", best_for_short="Expedition warmth — multi-day touring, belaying"),
+    ),
+    dict(
+        slug="rosson-down-hood",
+        category="jackets", subcategory="parka", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Natural down + Mimic Silver (hood & shoulders)"),
+            ("Fill power", "600 fill power (80/20 down/feather)"),
+            ("Water resistance", "DWR-treated shell; Mimic Silver panels at the hood and shoulders keep insulating even where moisture is most likely to get in"),
+            ("Fit", "Oversized, relaxed fit with raglan sleeves — roomier than the other down pieces in this room"),
+        ],
+        name_en="Rosson Down Hood Men",
+        model_number="607460",
+        price="Price not listed in JPY online for this style",
+        price_note=" — ask staff for current pricing and stock (reference: approx. €235–240 at EU retailers)",
+        meta_desc="Haglöfs Rosson Down Hood — oversized, relaxed-fit down jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Fill", "600 fill-power down + Mimic Silver at hood/shoulders"),
+            ("Weight", "Figures vary by retailer, roughly 420–440g — please confirm with staff"),
+            ("Pockets", "Zippered hand pockets"),
+            ("Hood", "Yes, oversized, raglan-sleeve fit"),
+        ],
+        about=("A relaxed, oversized take on the down hoodie — roomier and more casual than the performance-fit "
+               "ROC Flash line, with raglan sleeves for easy layering over a sweater. 600 fill-power down is "
+               "reinforced with Mimic Silver synthetic panels at the hood and shoulders, the areas most exposed "
+               "to rain and snow, so it keeps insulating exactly where a standard down jacket would be most "
+               "likely to wet out."),
+        features=[
+            "600 fill-power down insulation",
+            "Mimic Silver synthetic panels at the hood and shoulders for extra wet-weather resilience",
+            "Oversized, relaxed fit with raglan sleeves",
+            "Adjustable hood",
+            "Zippered hand pockets",
+            "PFC-free DWR finish",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyester, PERTEX QUANTUM ripstop, PFC-free DWR"),
+            ("Insulation", "600 fill-power down + Mimic Silver synthetic at hood/shoulders"),
+            ("Water repellency", "DWR only — not a waterproof jacket"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "Retailer listings vary (roughly 420–440g); please confirm exact weight with staff"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Tarn Blue", "Chalk Beige", "Seaweed Green"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="A roomier, casual down hoodie for everyday cold — layer it over a sweater",
+        card_tag="Down",
+        card_name="Rosson Down Hood",
+        mini_specs=["600 FP down", "Oversized fit", "Mimic Silver at hood/shoulders"],
+        radar_scores=[4, 2, 2, 3, 3],
+        radar_alt="Rosson Down Hood fit chart: good warmth, lower packability due to its oversized cut",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (600 FP) + Mimic SILVER at hood/shoulders", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="~420–440g (confirm with staff)", best_for_short="Relaxed, oversized everyday down hoodie"),
+    ),
+    dict(
+        slug="salix-proof-mimic-parka",
+        category="jackets", subcategory="parka", gender="mens",
+        activity_tags=["Insulated"],
+        insulation_kind="synthetic",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs Mimic Silver, zoned 100–170g/m²"),
+            ("Shell", "Haglöfs PROOF 2L — fully waterproof membrane, not just DWR"),
+            ("Waterproofing", "10,000mm hydrostatic head / 10,000g breathability rating"),
+            ("Water resistance (insulation)", "Naturally hydrophobic synthetic fibers keep insulating even if moisture reaches the fill"),
+        ],
+        name_en="Salix Proof Mimic Parka Men",
+        model_number="608241",
+        price="¥46,200",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Salix Proof Mimic Parka — waterproof PROOF 2L shell parka with zoned synthetic insulation, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "PROOF 2L — fully waterproof, 10,000mm/10,000g"),
+            ("Insulation", "Mimic Silver, zoned 100–170g/m²"),
+            ("Weight", "880–954g depending on size"),
+            ("Hood", "Yes, adjustable"),
+        ],
+        about=("The one genuinely waterproof piece in this room — unlike the down and Mimic jackets here, which "
+               "rely on DWR and stay dry only in light rain or snow, the Salix Proof Mimic Parka is built on "
+               "Haglöfs' own PROOF 2L membrane, rated to a true 10,000mm hydrostatic head. Zoned Mimic Silver "
+               "synthetic insulation (heavier where you need it most, lighter where you need to move) keeps it "
+               "warm without the bulk of a down parka, and it keeps insulating even if moisture does get through."),
+        features=[
+            "Haglöfs PROOF 2L fully waterproof membrane — 10,000mm hydrostatic head, 10,000g breathability",
+            "Zoned Mimic Silver synthetic insulation, 100–170g/m² depending on body zone",
+            "Adjustable hood",
+            "Multiple zippered pockets",
+            "Taped seams throughout",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyester 75D, PROOF 2L waterproof membrane"),
+            ("Insulation", "Mimic Silver synthetic, zoned 100–170g/m²"),
+            ("Waterproofing", "10,000mm hydrostatic head / 10,000g/m²/24h breathability — fully taped seams"),
+            ("Breathability", "Rated 10,000g — moderate for a waterproof insulated parka"),
+            ("Weight", "880–954g depending on size"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        colors=["True Black", "Tarn Blue", "Stone Brick"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="The only fully waterproof piece in this room — wet-weather commuting or standing around in rain/wet snow",
+        card_tag="Synthetic",
+        card_name="Salix Proof Mimic Parka",
+        mini_specs=["Mimic synthetic", "Fully waterproof (PROOF 2L)", "880–954g"],
+        radar_scores=[3, 2, 3, 5, 4],
+        radar_alt="Salix Proof Mimic Parka fit chart: strongest for wind/weather resistance, lowest for packability",
+        compare=dict(shell_insulation="PROOF 2L shell / Mimic synthetic (zoned 100–170g/m²)", waterproof="Yes — PROOF 2L, 10,000mm",
+                     breathability="10,000g (moderate)", weight="880–954g", best_for_short="Fully waterproof — wet-weather use"),
+    ),
 ]
 
 def products_in(category_slug, gender=None, exclude_ski=False):
@@ -2516,13 +3092,16 @@ def build_ski_subpage(sub):
 def jackets_subcategory_products(subcategory_value, gender=None):
     return [p for p in products_in("jackets", gender, exclude_ski=True) if p.get("subcategory") == subcategory_value]
 
+INSULATION_BADGE_SUBCATEGORIES = {"insulated", "vest-layer", "parka"}
+
 def fill_type_badge(p):
     """The small corner-of-photo label distinguishing fill type (added
-    2026-12) — currently only Jackets > Insulation mixes "Down" and
-    "Synthetic" products in one room, so this reuses each product's
-    existing card_tag there and returns None everywhere else (no badge on
-    ski jackets, pants, etc., where card_tag means something else)."""
-    if p["category"] == "jackets" and p.get("subcategory") == "insulated" and "Ski" not in (p.get("activity_tags") or []):
+    2026-12, extended 2026-11-29 to the new Vests & Layers and Parkas
+    rooms) — these are the Jackets rooms that mix "Down" and "Synthetic"
+    products together, so this reuses each product's existing card_tag
+    there and returns None everywhere else (no badge on ski jackets,
+    pants, etc., where card_tag means something else)."""
+    if p["category"] == "jackets" and p.get("subcategory") in INSULATION_BADGE_SUBCATEGORIES and "Ski" not in (p.get("activity_tags") or []):
         return p.get("card_tag")
     return None
 
@@ -2585,13 +3164,20 @@ def insulation_section_html(p):
 {table}  </section>
 '''
 
-DOWN_VS_SYNTHETIC_INTRO_HTML = '''
+def down_vs_synthetic_compare_html(extra_note=None):
+    """Shared short comparison table used as the intro_html for every
+    Jackets room that mixes down and synthetic products (Insulation,
+    Vests & Layers, Parkas — added 2026-11-29). extra_note lets a room add
+    one room-specific caveat (e.g. Parkas' waterproof-shell note) without
+    duplicating the whole table three times."""
+    extra_html = f'<p>{extra_note}</p>\n      ' if extra_note else ''
+    return f'''
     <div class="section-block" style="border-top:none; padding-top:0; padding-bottom:0;">
       <h2 style="margin-top:0;">Down vs. Synthetic — which is right for you?</h2>
       <p>This room mixes two different kinds of insulation. In short: down packs smaller and warms more per gram,
       synthetic keeps working when it's wet and is easier to live with day to day. Each product's own page goes
       into why, in full — this is just the quick version for comparing before you pick one.</p>
-      <table class="compare">
+      {extra_html}<table class="compare">
         <thead>
           <tr><th class="row-label">&nbsp;</th><th>Down</th><th>Synthetic (Mimic)</th></tr>
         </thead>
@@ -2607,6 +3193,17 @@ DOWN_VS_SYNTHETIC_INTRO_HTML = '''
     </div>
 '''
 
+DOWN_VS_SYNTHETIC_INTRO_HTML = down_vs_synthetic_compare_html()
+VESTS_LAYERS_INTRO_HTML = down_vs_synthetic_compare_html(
+    "This room also includes the Fram Mimic Jacket, a snap-button synthetic liner meant to be worn under a shell "
+    "rather than alone — see its own product page for how a liner differs from a standalone vest or jacket."
+)
+PARKAS_INTRO_HTML = down_vs_synthetic_compare_html(
+    "The Salix Proof Mimic Parka adds a third consideration beyond insulation type: its PROOF 2L shell is fully "
+    "waterproof, not just DWR-treated, which the two down parkas here are not — see each product's own page for "
+    "the full picture."
+)
+
 JACKET_SUBCATEGORIES = [
     {"slug": "jackets-insulation", "heading": "Insulation",
      "blurb": "Down and synthetic-insulated jackets for warmth off the hill.",
@@ -2614,6 +3211,18 @@ JACKET_SUBCATEGORIES = [
      "subcategory_value": "insulated",
      "products_fn": lambda gender=None: jackets_subcategory_products("insulated", gender),
      "intro_html": DOWN_VS_SYNTHETIC_INTRO_HTML},
+    {"slug": "jackets-vests-layers", "heading": "Vests & Layers",
+     "blurb": "Down and synthetic vests, plus a packable synthetic liner jacket for wearing under a shell.",
+     "page_label": "Jackets · Vests & Layers", "compare_category": "jackets",
+     "subcategory_value": "vest-layer",
+     "products_fn": lambda gender=None: jackets_subcategory_products("vest-layer", gender),
+     "intro_html": VESTS_LAYERS_INTRO_HTML},
+    {"slug": "jackets-parkas", "heading": "Parkas",
+     "blurb": "Long, warm down and synthetic parkas for the coldest days.",
+     "page_label": "Jackets · Parkas", "compare_category": "jackets",
+     "subcategory_value": "parka",
+     "products_fn": lambda gender=None: jackets_subcategory_products("parka", gender),
+     "intro_html": PARKAS_INTRO_HTML},
 ]
 
 def build_jackets_hub_page(cat):
