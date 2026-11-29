@@ -881,6 +881,49 @@ provided. Status as of the latest update:
       galleries, and the Insulation/Jackets hubs rendering with no trace of
       the removed Mimic Barrier Hood.
 
+36. **Insulation-room ordering, a fit-chart correction, and site-wide size
+    standardization (2026-11-29).** Three follow-up requests from 建部さん
+    after reviewing item 35's screenshots:
+    - **Insulation room reordered**: Spitz Down Hood now comes first
+      (previously ROC Flash Down Jacket → Spitz → ROC Flash Down Hood; now
+      Spitz → ROC Flash Down Jacket → ROC Flash Down Hood). Done by moving
+      the `spitz-down-hood` product dict earlier in the `PRODUCTS` list — no
+      other code changes needed, since every hub/compare page's order
+      follows list order directly.
+    - **Fram Mimic Jacket's fit chart corrected**: 建部さん pointed out it's
+      genuinely packable, so its Packability score went from 4 to 5 (now
+      tied with Versatility as its strongest axis) — `radar_scores` changed
+      from `[3, 4, 3, 2, 5]` to `[3, 5, 3, 2, 5]`.
+    - **Salix Proof Mimic Parka's waterproofing** — checked against the
+      screenshot 建部さん sent: it was already stated in four places (the
+      "Best for" banner, the key-features boxes, the materials & specs
+      table, and the "Fully waterproof (PROOF 2L)" mini-spec pill on its
+      card), matching the screenshot exactly, so no change was needed there.
+    - **Sizes standardized site-wide, men's S–XL / women's XS–L** — a
+      standing rule going forward, matching ski-wear sizing convention.
+      Previously every women's product's `sizes` pill list (10 of them)
+      showed the same `["S","M","L","XL"]` as the men's versions; these are
+      now `["XS","S","M","L"]`. The one existing outlier, the men's ROC
+      Flash Down Jacket (which additionally listed `XXL`), was trimmed to
+      the standard `["S","M","L","XL"]`. The women's ROC Flash Down Jacket's
+      size note, which previously read "currently listed as purchasable in
+      S–L only," was also updated — it no longer contradicts the now-XS-
+      inclusive size pills. The shared "Sizes shown above run S–XL…"
+      footnote on every product page is no longer a hardcoded string: it's
+      now `{size_note_range}`, filled in per-product from a new
+      `size_note_range` variable in `build_product_page()` (`"XS–L"` for
+      `gender="womens"`, `"S–XL"` otherwise), so it reads correctly on both
+      men's and women's pages without needing per-product edits. This rule
+      applies to every product added going forward, not just this round's.
+    - Verified via a full rebuild (no errors), the tag-balance and
+      image/internal-link checks (both clean), a grep confirming exactly 12
+      `sizes=` lines changed (all 10 women's products plus the two
+      outliers) and 0 unexpected changes, and Playwright screenshots of the
+      Insulation hub (confirming the new order), the Fram Mimic Jacket page
+      (confirming the updated fit chart), a women's product page (confirming
+      the XS–L pills and matching footnote), and the Salix page (confirming
+      its waterproofing claims were already complete).
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious

@@ -1069,7 +1069,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black / Chlorophyll Green", "Maroon Trail / Misty Mauve"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Freeride & backcountry skiing — deep snow, long days, technical terrain",
         images=[
             {"src": "../assets/img/vassi-gtx-pro-ii-women-true-black-chlorophyll-green-front.webp",
@@ -1135,7 +1135,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Dew Green", "Misty Mauve"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Freeride skiing & snowboarding — technical bib for deep snow and long days",
         images=[
             {"src": "../assets/img/vassi-gtx-pro-ii-bib-women-true-black-front.webp",
@@ -1203,7 +1203,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["Tarn Blue", "Dew Green", "Misty Mauve"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Everyday resort & freeride skiing — great all-round value",
         images=[
             {"src": "../assets/img/vassi-gtx-ii-women-tarn-blue-front.webp",
@@ -1270,7 +1270,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Tarn Blue", "Chalk Beige"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Everyday resort & freeride skiing — great all-round value",
         images=[
             {"src": "../assets/img/vassi-gtx-ii-pant-women-true-black-front.webp",
@@ -1340,7 +1340,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Teak Brown", "Dew Green / Chlorophyll Green", "Maroon Trail / Misty Mauve"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="All-mountain resort skiing — best value shell in this lineup",
         images=[
             {"src": "../assets/img/alper-proof-women-true-black-front.webp",
@@ -1400,7 +1400,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Tarn Blue", "Chlorophyll Green", "Maroon Trail"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="All-mountain resort skiing — best value shell in this lineup",
         images=[
             {"src": "../assets/img/alper-proof-pant-women-true-black-front.webp",
@@ -1464,7 +1464,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Tarn Blue", "Chalk Beige", "Chlorophyll Green"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Cold resort days — built-in insulation, no midlayer needed",
         images=[
             {"src": "../assets/img/latnja-gtx-insulated-women-true-black-front.webp",
@@ -1528,7 +1528,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Tarn Blue", "Chalk Beige", "Chlorophyll Green"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Cold resort days — built-in insulation, no midlayer needed",
         images=[
             {"src": "../assets/img/latnja-gtx-insulated-pant-women-true-black-front.webp",
@@ -1600,7 +1600,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["Chalk Beige", "Misty Mauve"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Ski touring & uphill travel — lightest option in this lineup",
         images=[
             {"src": "../assets/img/nallo-touring-gtx-women-chalk-beige-front.webp",
@@ -1660,7 +1660,7 @@ PRODUCTS = [
         size_rows=None,
         size_note="A full cm size chart for this item wasn't available from our reference source — ask staff in store for exact measurements.",
         colors=["True Black", "Chalk Beige"],
-        sizes=["S", "M", "L", "XL"],
+        sizes=["XS", "S", "M", "L"],
         best_for="Ski touring & uphill travel — lightest option in this lineup",
         images=[
             {"src": "../assets/img/nallo-touring-gtx-pant-women-true-black-front.webp",
@@ -1681,176 +1681,6 @@ PRODUCTS = [
                      breathability="13 (assumed)", weight="394g (assumed)", best_for_short="Ski touring, lightest option"),
     ),
 
-    # -----------------------------------------------------------
-    # Non-ski "Insulation" jackets (added 2026-11-28) — the first products
-    # filed under Jackets > Insulation rather than Ski. No "Ski" in
-    # activity_tags, so they're automatically excluded from the Ski
-    # category and picked up by the generic Jackets category (exclude_ski)
-    # and its new Insulation sub-room. Specs drafted from Haglöfs' Japanese
-    # retailer (uplnd.com) listings — no in-store photos yet, so these use
-    # placeholder gallery slots like the very first draft of every other
-    # product did; colors/specs should be checked against actual in-store
-    # stock before relying on them.
-    # -----------------------------------------------------------
-    dict(
-        slug="roc-flash-down",
-        category="jackets", subcategory="insulated", gender="mens",
-        activity_tags=["Down"],
-        insulation_kind="down",
-        insulation_fact_rows=[
-            ("Insulation grade", "Haglöfs H DOWN Gold"),
-            ("Fill power", "700 fill power (CUIN)"),
-            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
-            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
-        ],
-        name_en="ROC Flash Down Jacket Men",
-        model_number="607462",
-        price="¥41,800",
-        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
-        meta_desc="Haglöfs ROC Flash Down Jacket — packable 700 fill-power down jacket, specs and sizing for international customers.",
-        gallery_labels=["Front", "Back", "Worn, packed down into own pocket"],
-        kf_items=[
-            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
-            ("Weight (L)", "407g"),
-            ("Pockets", "2 zippered hand pockets"),
-            ("Hood", "No (hooded version sold separately)"),
-        ],
-        about=("A lightweight, packable down jacket built for mountaineering and trekking, equally at home as a "
-               "stand-alone layer around town or packed into a backpack as insurance against a cold summit or a long "
-               "lift line. 700 fill-power hydrophobic down is paired with a windproof PERTEX QUANTUM shell, with a "
-               "synthetic Mimic SILVER panel at the shoulders so backpack straps don't crush the down where it's "
-               "compressed most."),
-        features=[
-            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
-            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
-            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
-            "Offset baffle construction — reduces cold spots and keeps down from shifting",
-            "2 zippered hand pockets",
-            "2-way front zip",
-            "Longer cut covering the waist",
-            "No hood (see ROC Flash Down Hood for a hooded version)",
-        ],
-        specs_rows=[
-            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
-            ("Lining", "100% recycled polyamide, 20D"),
-            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
-            ("Water repellency", "DWR only — not a waterproof jacket; down stays lofted through light rain/snow"),
-            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
-            ("Weight", "407g (men's size L)"),
-        ],
-        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
-        size_rows=[
-            ["S", "114.0", "107.0", "76.0", "86.0"],
-            ["M", "120.0", "113.0", "77.0", "87.5"],
-            ["L", "126.0", "119.0", "78.0", "89.0"],
-            ["XL", "132.0", "125.0", "79.0", "90.5"],
-        ],
-        size_note="All measurements in cm, garment laid flat (external measurements). XXL also available; chart not published. Multiply by 0.39 for an approximate inch value.",
-        colors=["Northern Blue", "Tarn Blue", "True Black"],
-        sizes=["S", "M", "L", "XL", "XXL"],
-        best_for="Packable warmth for mountaineering & trekking — wear alone or packed as cold-weather insurance",
-        images=[
-            {"src": "../assets/img/roc-flash-down-northern-blue-front.webp",
-             "alt": "ROC Flash Down Jacket, Northern Blue colorway, front",
-             "caption": "Northern Blue — Front"},
-            {"src": "../assets/img/roc-flash-down-northern-blue-back.webp",
-             "alt": "ROC Flash Down Jacket, Northern Blue colorway, back",
-             "caption": "Northern Blue — Back"},
-            {"src": "../assets/img/roc-flash-down-tarn-blue-front.webp",
-             "alt": "ROC Flash Down Jacket, Tarn Blue colorway, front",
-             "caption": "Tarn Blue — Front"},
-            {"src": "../assets/img/roc-flash-down-tarn-blue-back.webp",
-             "alt": "ROC Flash Down Jacket, Tarn Blue colorway, back",
-             "caption": "Tarn Blue — Back"},
-            {"src": "../assets/img/roc-flash-down-true-black-front.webp",
-             "alt": "ROC Flash Down Jacket, True Black colorway, front",
-             "caption": "True Black — Front"},
-            {"src": "../assets/img/roc-flash-down-true-black-back.webp",
-             "alt": "ROC Flash Down Jacket, True Black colorway, back",
-             "caption": "True Black — Back"},
-        ],
-        card_tag="Down",
-        card_name="ROC Flash Down Jacket",
-        mini_specs=["700 FP down", "407g", "No hood"],
-        thumb_src="assets/img/roc-flash-down-northern-blue-front.webp",
-        thumb_alt="ROC Flash Down Jacket",
-        radar_scores=[4, 5, 2, 4, 5],
-        radar_alt="ROC Flash Down Jacket fit chart: strongest for packability and versatility, lowest for breathability",
-        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
-                     breathability="— (not rated)", weight="407g", best_for_short="Packable down, mountaineering & trekking"),
-    ),
-    dict(
-        slug="roc-flash-down-women",
-        category="jackets", subcategory="insulated", gender="womens",
-        activity_tags=["Down"],
-        insulation_kind="down",
-        insulation_fact_rows=[
-            ("Insulation grade", "Haglöfs H DOWN Gold"),
-            ("Fill power", "700 fill power (CUIN)"),
-            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
-            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
-        ],
-        name_en="ROC Flash Down Jacket Women",
-        model_number="607465",
-        price="¥41,800",
-        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
-        meta_desc="Haglöfs ROC Flash Down Jacket Women — packable 700 fill-power down jacket with hood, specs and sizing for international customers.",
-        gallery_labels=["Front", "Back", "Worn, hood up"],
-        kf_items=[
-            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
-            ("Weight (M)", "341g"),
-            ("Pockets", "2 zippered hand pockets"),
-            ("Hood", "Yes, helmet-compatible"),
-        ],
-        about=("The women's ROC Flash Down Jacket, built for mountaineering and trekking and equally useful as an "
-               "everyday cold-weather layer. 700 fill-power hydrophobic down is paired with a windproof PERTEX "
-               "QUANTUM shell; unlike the men's version this one has a helmet-compatible hood built in, with a "
-               "synthetic Mimic SILVER panel at the shoulders so backpack straps don't crush the down underneath."),
-        features=[
-            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
-            "Helmet-compatible hood",
-            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
-            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
-            "Offset baffle construction — reduces cold spots and keeps down from shifting",
-            "2 zippered hand pockets",
-            "2-way front zip",
-            "Longer cut covering the waist",
-        ],
-        specs_rows=[
-            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
-            ("Lining", "100% recycled polyamide, 20D"),
-            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
-            ("Water repellency", "DWR only — not a waterproof jacket; water repellency rated at roughly 3.5 days of light exposure"),
-            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
-            ("Weight", "341g (women's size M)"),
-        ],
-        size_headers=["Size", "Chest", "Waist width", "Shoulder width", "Body length", "Sleeve length"],
-        size_rows=[
-            ["XS", "94.5", "91.5", "34.5", "70.5", "76.0"],
-            ["S", "100.5", "97.5", "36.5", "71.5", "77.5"],
-            ["M", "106.5", "103.5", "38.5", "72.5", "79.0"],
-            ["L", "112.5", "109.5", "40.5", "73.5", "80.5"],
-        ],
-        size_note="All measurements in cm, garment laid flat (external measurements). XS shown in chart; currently listed as purchasable in S–L only — please confirm with staff. Multiply by 0.39 for an approximate inch value.",
-        colors=["True Black"],
-        sizes=["S", "M", "L"],
-        best_for="Packable warmth with a built-in hood — mountaineering, trekking & everyday cold",
-        card_tag="Down",
-        card_name="ROC Flash Down Jacket Women",
-        mini_specs=["700 FP down", "341g", "Hooded"],
-        radar_scores=[4, 5, 2, 4, 5],
-        radar_alt="ROC Flash Down Jacket Women fit chart: strongest for packability and versatility, lowest for breathability",
-        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
-                     breathability="— (not rated)", weight="341g", best_for_short="Packable down with hood, mountaineering & trekking"),
-    ),
-    # -----------------------------------------------------------
-    # Jackets > Insulation / Vests & Layers / Parkas — 10 products added
-    # 2026-11-29 from 11 real in-store photos (all True Black colorway;
-    # style numbers identified and cross-confirmed via haglofs.com and
-    # retailer listings — see README item 34 for the full research notes
-    # and what's still unconfirmed, e.g. a few prices/weights not found
-    # online, flagged inline below rather than invented).
-    # -----------------------------------------------------------
     dict(
         slug="spitz-down-hood",
         category="jackets", subcategory="insulated", gender="mens",
@@ -1937,6 +1767,176 @@ PRODUCTS = [
         compare=dict(shell_insulation="Recycled polyester / Down (800 FP, H DOWN Platinum)", waterproof="— (DWR only, not waterproof)",
                      breathability="— (not rated)", weight="Not listed — ask staff", best_for_short="Warmest option — extreme cold, high altitude"),
     ),
+    # -----------------------------------------------------------
+    # Non-ski "Insulation" jackets (added 2026-11-28) — the first products
+    # filed under Jackets > Insulation rather than Ski. No "Ski" in
+    # activity_tags, so they're automatically excluded from the Ski
+    # category and picked up by the generic Jackets category (exclude_ski)
+    # and its new Insulation sub-room. Specs drafted from Haglöfs' Japanese
+    # retailer (uplnd.com) listings — no in-store photos yet, so these use
+    # placeholder gallery slots like the very first draft of every other
+    # product did; colors/specs should be checked against actual in-store
+    # stock before relying on them.
+    # -----------------------------------------------------------
+    dict(
+        slug="roc-flash-down",
+        category="jackets", subcategory="insulated", gender="mens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Gold"),
+            ("Fill power", "700 fill power (CUIN)"),
+            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="ROC Flash Down Jacket Men",
+        model_number="607462",
+        price="¥41,800",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs ROC Flash Down Jacket — packable 700 fill-power down jacket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Worn, packed down into own pocket"],
+        kf_items=[
+            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
+            ("Weight (L)", "407g"),
+            ("Pockets", "2 zippered hand pockets"),
+            ("Hood", "No (hooded version sold separately)"),
+        ],
+        about=("A lightweight, packable down jacket built for mountaineering and trekking, equally at home as a "
+               "stand-alone layer around town or packed into a backpack as insurance against a cold summit or a long "
+               "lift line. 700 fill-power hydrophobic down is paired with a windproof PERTEX QUANTUM shell, with a "
+               "synthetic Mimic SILVER panel at the shoulders so backpack straps don't crush the down where it's "
+               "compressed most."),
+        features=[
+            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
+            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
+            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
+            "Offset baffle construction — reduces cold spots and keeps down from shifting",
+            "2 zippered hand pockets",
+            "2-way front zip",
+            "Longer cut covering the waist",
+            "No hood (see ROC Flash Down Hood for a hooded version)",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
+            ("Lining", "100% recycled polyamide, 20D"),
+            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
+            ("Water repellency", "DWR only — not a waterproof jacket; down stays lofted through light rain/snow"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "407g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "114.0", "107.0", "76.0", "86.0"],
+            ["M", "120.0", "113.0", "77.0", "87.5"],
+            ["L", "126.0", "119.0", "78.0", "89.0"],
+            ["XL", "132.0", "125.0", "79.0", "90.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XXL also available; chart not published. Multiply by 0.39 for an approximate inch value.",
+        colors=["Northern Blue", "Tarn Blue", "True Black"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Packable warmth for mountaineering & trekking — wear alone or packed as cold-weather insurance",
+        images=[
+            {"src": "../assets/img/roc-flash-down-northern-blue-front.webp",
+             "alt": "ROC Flash Down Jacket, Northern Blue colorway, front",
+             "caption": "Northern Blue — Front"},
+            {"src": "../assets/img/roc-flash-down-northern-blue-back.webp",
+             "alt": "ROC Flash Down Jacket, Northern Blue colorway, back",
+             "caption": "Northern Blue — Back"},
+            {"src": "../assets/img/roc-flash-down-tarn-blue-front.webp",
+             "alt": "ROC Flash Down Jacket, Tarn Blue colorway, front",
+             "caption": "Tarn Blue — Front"},
+            {"src": "../assets/img/roc-flash-down-tarn-blue-back.webp",
+             "alt": "ROC Flash Down Jacket, Tarn Blue colorway, back",
+             "caption": "Tarn Blue — Back"},
+            {"src": "../assets/img/roc-flash-down-true-black-front.webp",
+             "alt": "ROC Flash Down Jacket, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/roc-flash-down-true-black-back.webp",
+             "alt": "ROC Flash Down Jacket, True Black colorway, back",
+             "caption": "True Black — Back"},
+        ],
+        card_tag="Down",
+        card_name="ROC Flash Down Jacket",
+        mini_specs=["700 FP down", "407g", "No hood"],
+        thumb_src="assets/img/roc-flash-down-northern-blue-front.webp",
+        thumb_alt="ROC Flash Down Jacket",
+        radar_scores=[4, 5, 2, 4, 5],
+        radar_alt="ROC Flash Down Jacket fit chart: strongest for packability and versatility, lowest for breathability",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="407g", best_for_short="Packable down, mountaineering & trekking"),
+    ),
+    dict(
+        slug="roc-flash-down-women",
+        category="jackets", subcategory="insulated", gender="womens",
+        activity_tags=["Down"],
+        insulation_kind="down",
+        insulation_fact_rows=[
+            ("Insulation grade", "Haglöfs H DOWN Gold"),
+            ("Fill power", "700 fill power (CUIN)"),
+            ("Water resistance", "Hydrophobic-treated — rated to withstand roughly 5,000 minutes of continuous wet exposure in industry shake testing"),
+            ("Sourcing", "Responsible Down Standard (RDS) certified — traceable, no live-plucking or force-feeding"),
+        ],
+        name_en="ROC Flash Down Jacket Women",
+        model_number="607465",
+        price="¥41,800",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs ROC Flash Down Jacket Women — packable 700 fill-power down jacket with hood, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Worn, hood up"],
+        kf_items=[
+            ("Fill", "700 fill-power H DOWN Gold, hydrophobic"),
+            ("Weight (M)", "341g"),
+            ("Pockets", "2 zippered hand pockets"),
+            ("Hood", "Yes, helmet-compatible"),
+        ],
+        about=("The women's ROC Flash Down Jacket, built for mountaineering and trekking and equally useful as an "
+               "everyday cold-weather layer. 700 fill-power hydrophobic down is paired with a windproof PERTEX "
+               "QUANTUM shell; unlike the men's version this one has a helmet-compatible hood built in, with a "
+               "synthetic Mimic SILVER panel at the shoulders so backpack straps don't crush the down underneath."),
+        features=[
+            "700 fill-power H DOWN Gold, hydrophobic down (resists wetting out)",
+            "Helmet-compatible hood",
+            "PERTEX QUANTUM 30D recycled-polyamide shell, PFC-free DWR finish",
+            "Mimic SILVER synthetic insulation at the shoulders, where pack straps compress the down",
+            "Offset baffle construction — reduces cold spots and keeps down from shifting",
+            "2 zippered hand pockets",
+            "2-way front zip",
+            "Longer cut covering the waist",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, PERTEX QUANTUM 30D, PFC-free DWR"),
+            ("Lining", "100% recycled polyamide, 20D"),
+            ("Insulation", "700 fill-power H DOWN Gold (hydrophobic) + Mimic SILVER synthetic at shoulders"),
+            ("Water repellency", "DWR only — not a waterproof jacket; water repellency rated at roughly 3.5 days of light exposure"),
+            ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
+            ("Weight", "341g (women's size M)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Shoulder width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["XS", "94.5", "91.5", "34.5", "70.5", "76.0"],
+            ["S", "100.5", "97.5", "36.5", "71.5", "77.5"],
+            ["M", "106.5", "103.5", "38.5", "72.5", "79.0"],
+            ["L", "112.5", "109.5", "40.5", "73.5", "80.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="Packable warmth with a built-in hood — mountaineering, trekking & everyday cold",
+        card_tag="Down",
+        card_name="ROC Flash Down Jacket Women",
+        mini_specs=["700 FP down", "341g", "Hooded"],
+        radar_scores=[4, 5, 2, 4, 5],
+        radar_alt="ROC Flash Down Jacket Women fit chart: strongest for packability and versatility, lowest for breathability",
+        compare=dict(shell_insulation="PERTEX QUANTUM / Down (700 FP) + Mimic SILVER", waterproof="— (DWR only, not waterproof)",
+                     breathability="— (not rated)", weight="341g", best_for_short="Packable down with hood, mountaineering & trekking"),
+    ),
+    # -----------------------------------------------------------
+    # Jackets > Insulation / Vests & Layers / Parkas — 10 products added
+    # 2026-11-29 from 11 real in-store photos (all True Black colorway;
+    # style numbers identified and cross-confirmed via haglofs.com and
+    # retailer listings — see README item 34 for the full research notes
+    # and what's still unconfirmed, e.g. a few prices/weights not found
+    # online, flagged inline below rather than invented).
+    # -----------------------------------------------------------
     dict(
         slug="roc-flash-down-hood",
         category="jackets", subcategory="insulated", gender="mens",
@@ -2152,7 +2152,7 @@ PRODUCTS = [
         mini_specs=["Mimic synthetic", "Liner — wear under a shell", "Snap buttons"],
         thumb_src="assets/img/fram-mimic-jacket-true-black-front.webp",
         thumb_alt="Fram Mimic Jacket",
-        radar_scores=[3, 4, 3, 2, 5],
+        radar_scores=[3, 5, 3, 2, 5],
         radar_alt="Fram Mimic Jacket fit chart: strongest for packability and versatility, lowest for wind resistance — it's a liner, not an outer shell",
         compare=dict(shell_insulation="Recycled polyester / Mimic synthetic (60g/m²)", waterproof="— (not a shell; worn under one)",
                      breathability="— (not rated)", weight="Not listed — ask staff", best_for_short="Mid-layer to wear under a shell"),
@@ -2699,7 +2699,7 @@ TEMPLATE = '''<!doctype html>
     <div class="avail-grid">
 {sizes}
     </div>
-    <p class="stock-note">Sizes shown above run S–XL. Some items and colors may also be available in other sizes (e.g. XXL) depending on style — please ask staff to confirm what's currently in stock.</p>
+    <p class="stock-note">Sizes shown above run {size_note_range}. Some items and colors may also be available in other sizes depending on style — please ask staff to confirm what's currently in stock.</p>
   </section>
 
   <section class="section-block">
@@ -2765,6 +2765,7 @@ def build_product_page(p):
 
     colors_html = color_chips_html(p["colors"])
     sizes_html = chips_html(p["sizes"])
+    size_note_range = "XS–L" if p["gender"] == "womens" else "S–XL"
 
     # Ski-tagged products now live only under the Ski > Jackets/Pants
     # sub-pages (the generic Jackets/Pants category pages exclude them —
@@ -2794,7 +2795,7 @@ def build_product_page(p):
         price=p["price"], price_note=p["price_note"], meta_desc=p["meta_desc"],
         gallery=gallery, key_features=key_features, about=p["about"],
         features=feat_list, specs=specs, size_section=size_section,
-        colors=colors_html, sizes=sizes_html, related=related,
+        colors=colors_html, sizes=sizes_html, size_note_range=size_note_range, related=related,
         best_for=p["best_for"],
         back_href=back_href,
         back_label=back_label,
