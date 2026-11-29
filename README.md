@@ -829,6 +829,58 @@ provided. Status as of the latest update:
       Parka — showing its waterproofing specs and the "Stone Brick" color
       swatch) all confirmed clean rendering.
 
+35. **Real in-store colorway photos for all 11 products from item 34, plus
+    color-name corrections and an item removed (2026-11-29).** 建部さん sent
+    additional in-store photos — one product per message, waiting for a final
+    "完了" before anything was processed — covering every colorway actually on
+    the shelf for all 10 new products from item 34 plus the pre-existing ROC
+    Flash Down Jacket (which had never had real photos before). She then chose,
+    via a clarifying question, to both post the real photos and correct the
+    `colors` lists to match what's actually in stock.
+    - **Haglöfs color-code research**: photo filenames encoded a 3-character
+      color code per style (e.g. `3N5`, `6B7`). Confirmed 8 of 9 codes needed
+      directly against official haglofs.com product pages (fetched only URLs
+      already surfaced by a prior web search, never a guessed URL):
+      `2C5`=True Black, `3N5`=Tarn Blue, `6B7`=Northern Blue, `5YF`=Dew Green,
+      `5YG`=Maroon Trail, `4Q9`=Seaweed Green, `5S9`=Chalk Beige,
+      `5YE`=Chlorophyll Green. One code, `5YJ` (a plain grey on ROC Flash Down
+      Hood, Fram Mimic Jacket and Salix Proof Mimic Parka), could not be
+      matched to an official name despite multiple search/fetch attempts —
+      rather than guess a plausible-sounding name, it's labeled plainly as
+      "Grey" in the site's color lists, image captions and alt text. If
+      建部さん knows the name from the garment tag, it's a one-line fix.
+    - **`colors` lists corrected** to match actual in-store stock (narrower
+      than the full online catalog in several cases) for 6 of the 11
+      products: ROC Flash Down Hood (→ True Black, Grey, Northern Blue),
+      ROC Flash Down Vest (→ True Black only), Fram Mimic Jacket (→ True
+      Black, Grey), Mimic Alert Vest (→ True Black only), Rosson Down Hood
+      (→ True Black, Seaweed Green, Chalk Beige), Salix Proof Mimic Parka
+      (→ True Black, Grey). The other 5 (Spitz Down Hood, Mimic Alert Hood,
+      Mimic Alert Jacket, Nallo Touring Down Hood, and the original ROC Flash
+      Down Jacket) already matched what was photographed.
+    - **Real photos added** to all 11 products (54 image files total, front +
+      back per colorway, `assets/img/<slug>-<color-slug>-front.webp` /
+      `-back.webp`, 1440×1557 WEBP), replacing the dashed gallery placeholders
+      from item 34 and giving the pre-existing ROC Flash Down Jacket its
+      first-ever real photos. Each product also got a `thumb_src`/`thumb_alt`
+      pair so its hub/category-page card thumbnail shows the real photo
+      instead of a placeholder icon.
+    - **L.I.M Mimic Barrier Hood removed** (men's style 607964 and women's
+      style 607967), per 建部さん's explicit instruction that it isn't a
+      current-season (this fall/winter) item — both product dict entries
+      deleted from `tools/build_products.py`, plus their stale generated
+      `products/*.html` pages and `radar-*.svg` fit-chart files. No other
+      code changes were needed: `products_in()` filters dynamically by
+      category/subcategory rather than off a hardcoded product list, so every
+      hub/category page picked up the removal automatically.
+    - Verified via a full rebuild (no errors) + tag-balance check (clean) +
+      image/internal-link existence check (clean) + a per-product grep
+      sanity check (all 11 showed exactly the expected colors and image
+      counts) + Playwright screenshots of 4 individual product pages and 2
+      category hubs, all confirmed clean: correct color swatches, real photo
+      galleries, and the Insulation/Jackets hubs rendering with no trace of
+      the removed Mimic Barrier Hood.
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious
