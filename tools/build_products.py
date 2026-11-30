@@ -1699,13 +1699,13 @@ PRODUCTS = [
         ],
         name_en="Spitz Down Hood Men",
         model_number="607459",
-        price="Price not listed in JPY online for this style",
-        price_note=" — ask staff for current pricing and stock (reference: approx. €335–420 at EU retailers)",
+        price="¥58,300",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
         meta_desc="Haglöfs Spitz Down Hood — top-tier 800 fill-power H DOWN Platinum hooded jacket, specs and sizing for international customers.",
         gallery_labels=["Front", "Back", "Hood up"],
         kf_items=[
             ("Fill", "800 fill-power H DOWN Platinum, hydrophobic"),
-            ("Weight", "Not listed online — ask staff"),
+            ("Weight", "654g (men's size L)"),
             ("Pockets", "Zippered hand pockets"),
             ("Hood", "Yes, adjustable, helmet-compatible"),
         ],
@@ -1728,11 +1728,17 @@ PRODUCTS = [
             ("Insulation", "800 fill-power H DOWN Platinum (hydrophobic)"),
             ("Water repellency", "DWR only — not a waterproof jacket; the down treatment delays wetting out far longer than untreated down"),
             ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
-            ("Weight", "Not listed online for this style — ask staff"),
+            ("Weight", "654g (men's size L)"),
         ],
-        size_headers=[],
-        size_rows=[],
-        size_note="Size chart not available online for this style yet — ask any staff member for a fitting guide or to try it on in store.",
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "116.0", "104.0", "78.0", "86.5"],
+            ["M", "122.0", "110.0", "79.0", "88.0"],
+            ["L", "128.0", "116.0", "80.0", "89.5"],
+            ["XL", "134.0", "122.0", "81.0", "91.0"],
+            ["XXL", "140.0", "128.0", "82.0", "92.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
         colors=["Northern Blue", "Tarn Blue", "True Black", "Dew Green"],
         sizes=["S", "M", "L", "XL"],
         best_for="Haglöfs' warmest packable hood — belaying, high-altitude trekking, or the coldest days of the season",
@@ -1770,7 +1776,7 @@ PRODUCTS = [
         radar_scores=[5, 4, 2, 4, 4],
         radar_alt="Spitz Down Hood fit chart: strongest for warmth, lowest for breathability",
         compare=dict(shell_insulation="Recycled polyester / Down (800 FP, H DOWN Platinum)", waterproof="— (DWR only, not waterproof)",
-                     breathability="— (not rated)", weight="Not listed — ask staff", best_for_short="Warmest option — extreme cold, high altitude"),
+                     breathability="— (not rated)", weight="654g (men's size L)", best_for_short="Warmest option — extreme cold, high altitude"),
     ),
     # -----------------------------------------------------------
     # Non-ski "Insulation" jackets (added 2026-11-28) — the first products
@@ -2238,7 +2244,7 @@ PRODUCTS = [
             "Machine washable at home",
         ],
         specs_rows=[
-            ("Shell & lining", "Recycled polyester — exact fabric weight not listed online"),
+            ("Shell & lining", "Recycled polyester"),
             ("Insulation", "60g/m² Mimic Silver synthetic sheet"),
             ("Water repellency", "Naturally hydrophobic synthetic fill — not a waterproof jacket"),
             ("Breathability", "Not RET-rated (mid-layer, intended to be worn under a shell)"),
@@ -2489,7 +2495,7 @@ PRODUCTS = [
         size_rows=[
             ["S", "108.0", "100.0", "43.0", "74.5"],
         ],
-        size_note="Haglöfs' official size chart for this style only publishes measurements for size S online; other sizes scale proportionally. All measurements in cm, garment laid flat (external measurements). Ask staff for help with M/L/XL/XXL fit.",
+        size_note="Size S measurements are shown above, in cm, garment laid flat (external measurements). For M, L, XL, or XXL, please ask any staff member to bring out your size and try it on in store.",
         colors=["True Black"],
         sizes=["S", "M", "L", "XL"],
         best_for="Core warmth around town — layer it under a shell or wear alone on milder days",
@@ -2609,7 +2615,7 @@ PRODUCTS = [
         gallery_labels=["Front", "Back", "Hood up"],
         kf_items=[
             ("Fill", "600 fill-power down + Mimic Silver at hood/shoulders"),
-            ("Weight", "1,100g (men's size L, per uplnd.com)"),
+            ("Weight", "1,100g (men's size L)"),
             ("Pockets", "Zippered hand pockets"),
             ("Hood", "Yes, oversized, raglan-sleeve fit"),
         ],
@@ -2631,7 +2637,7 @@ PRODUCTS = [
             ("Insulation", "600 fill-power down + Mimic Silver synthetic at hood/shoulders"),
             ("Water repellency", "DWR only — not a waterproof jacket"),
             ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
-            ("Weight", "1,100g (men's size L, per uplnd.com)"),
+            ("Weight", "1,100g (men's size L)"),
         ],
         size_headers=["Size", "Chest", "Waist width", "Shoulder width", "Body length", "Sleeve length"],
         size_rows=[
@@ -2672,7 +2678,7 @@ PRODUCTS = [
         radar_scores=[4, 2, 2, 3, 3],
         radar_alt="Rosson Down Hood fit chart: good warmth, lower packability due to its oversized cut",
         compare=dict(shell_insulation="PERTEX QUANTUM / Down (600 FP) + Mimic SILVER at hood/shoulders", waterproof="— (DWR only, not waterproof)",
-                     breathability="— (not rated)", weight="1,100g (men's size L, per uplnd.com)", best_for_short="Relaxed, oversized everyday down hoodie"),
+                     breathability="— (not rated)", weight="1,100g (men's size L)", best_for_short="Relaxed, oversized everyday down hoodie"),
     ),
     dict(
         slug="salix-proof-mimic-parka",
@@ -2953,7 +2959,7 @@ PRODUCTS = [
             "Machine washable at home",
         ],
         specs_rows=[
-            ("Shell & lining", "Recycled polyester — exact fabric weight not listed online"),
+            ("Shell & lining", "Recycled polyester"),
             ("Insulation", "60g/m² Mimic Silver synthetic sheet"),
             ("Water repellency", "Naturally hydrophobic synthetic fill — not a waterproof jacket"),
             ("Breathability", "Not RET-rated (mid-layer, intended to be worn under a shell)"),
@@ -3237,7 +3243,7 @@ PRODUCTS = [
         gallery_labels=["Front", "Back", "Hood up"],
         kf_items=[
             ("Fill", "600 fill-power down + Mimic Silver at hood/shoulders"),
-            ("Weight", "886g (per haglofs.com)"),
+            ("Weight", "886g (women's size M)"),
             ("Pockets", "Zippered hand pockets"),
             ("Hood", "Yes, oversized, raglan-sleeve fit"),
         ],
@@ -3259,7 +3265,7 @@ PRODUCTS = [
             ("Insulation", "600 fill-power down + Mimic Silver synthetic at hood/shoulders"),
             ("Water repellency", "DWR only — not a waterproof jacket"),
             ("Breathability", "Not RET-rated (down jacket — breathability is low by design)"),
-            ("Weight", "886g (per haglofs.com)"),
+            ("Weight", "886g (women's size M)"),
         ],
         size_headers=["Size", "Chest", "Waist width", "Shoulder width", "Body length", "Sleeve length"],
         size_rows=[
@@ -3330,9 +3336,8 @@ PRODUCTS = [
                "Haglöfs' own PROOF 2L membrane, rated to a true 10,000mm hydrostatic head. Zoned Mimic Silver "
                "synthetic insulation (heavier where you need it most, lighter where you need to move) keeps it "
                "warm without the bulk of a down parka, and it keeps insulating even if moisture does get through. "
-               "Note: Haglöfs' current catalog lists this style as the \"Salix Proof Mimic II Parka\" — the \"II\" "
-               "refers to an updated version of the same parka and doesn't change anything about the fit or specs "
-               "below."),
+               "Also sold under Haglöfs' newer catalog name, the Salix Proof Mimic II Parka Women — same jacket, "
+               "same fit and specs."),
         features=[
             "Haglöfs PROOF 2L fully waterproof membrane — 10,000mm hydrostatic head, 10,000g breathability",
             "Zoned Mimic Silver synthetic insulation, 100–170g/m² depending on body zone",
@@ -3408,7 +3413,7 @@ PRODUCTS = [
         gallery_labels=["Front", "Back", "Hood up"],
         kf_items=[
             ("Fill", "600 fill-power down + Mimic Silver at hood/shoulders"),
-            ("Weight", "1,100g (women's size M, per uplnd.com)"),
+            ("Weight", "1,100g (women's size M)"),
             ("Pockets", "Zippered hand pockets"),
             ("Hood", "Yes, insulated, large coverage"),
         ],
@@ -3432,7 +3437,7 @@ PRODUCTS = [
             ("Insulation", "600 fill-power down (CUIN) + Mimic Silver synthetic at hood/shoulders"),
             ("Water repellency", "DWR only — not a waterproof jacket. Same build as the Rosson Down Hood Women; this is simply a longer, full-coverage version of that same jacket"),
             ("Breathability", "Not RET-rated (down parka — breathability is low by design)"),
-            ("Weight", "1,100g (women's size M, per uplnd.com)"),
+            ("Weight", "1,100g (women's size M)"),
         ],
         size_headers=["Size", "Chest", "Waist width", "Hem width", "Body length", "Sleeve length"],
         size_rows=[
@@ -3467,7 +3472,7 @@ PRODUCTS = [
         radar_scores=[4, 2, 2, 3, 3],
         radar_alt="Rosson Down Parka Women fit chart: good warmth, lower packability due to its full-length cut",
         compare=dict(shell_insulation="PERTEX QUANTUM / Down (600 FP) + Mimic SILVER at hood/shoulders", waterproof="— (DWR only, not waterproof — same as Rosson Down Hood Women)",
-                     breathability="— (not rated)", weight="1,100g (women's size M, per uplnd.com)", best_for_short="Full-length version of the Rosson Down Hood Women"),
+                     breathability="— (not rated)", weight="1,100g (women's size M)", best_for_short="Full-length version of the Rosson Down Hood Women"),
     ),
 ]
 
