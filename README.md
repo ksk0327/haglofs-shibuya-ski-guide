@@ -924,6 +924,172 @@ provided. Status as of the latest update:
       the XS–L pills and matching footnote), and the Salix page (confirming
       its waterproofing claims were already complete).
 
+37. **Women's lineup: 9 new products, 1 new-to-us product, and real photos for
+    ROC Flash Down Jacket Women (2026-11-29).** 建部さん sent women's photos in
+    11 batches ("次はレディースです"), one per chat message. Result:
+    - **9 new products added**, following the exact dict schema used
+      site-wide (men's equivalents already existed for all of these):
+      Spitz Down Hood Women, ROC Flash Down Hood Women, ROC Flash Down Vest
+      Women, Fram Mimic Jacket Women, Mimic Alert Hood Women, Mimic Alert
+      Vest Women, Nallo Touring Down Hood Women, Rosson Down Hood Women, and
+      Salix Proof Mimic Parka Women. Each got real front/back photos per
+      colorway actually photographed — colors vary product-to-product and in
+      a few cases differ from the men's version simply because a different
+      color was what was sent (e.g. Nallo and Rosson Down Hood women's photos
+      were Maroon Trail / Chalk Beige / Purple Fog rather than the men's
+      Chlorophyll Green / Seaweed Green).
+    - **ROC Flash Down Jacket Women got its first real photos** (True Black,
+      front + back), replacing its item-34-era placeholder gallery. Its
+      `gallery_labels` field was left in the dict (harmless — the page's
+      `images` list takes priority over it whenever both are present, so
+      nothing needed to be deleted, just added).
+    - **One brand-new product discovered, not just a women's mirror of an
+      existing one: Rosson Down Parka Women** (Haglöfs style 608124).
+      Confirmed via haglofs.com (FR listing) that this is a genuinely
+      separate style from Rosson Down Hood Women (style 607468) — same
+      construction (600 FP down + Mimic Silver at hood/shoulders, Pertex
+      Quantum ripstop shell, PFC-free DWR), just a longer, full-coverage
+      parka-length cut rather than a hip-length hoodie. Weight 1,125g,
+      reference price €399. Per 建部さん's instruction (2026-11-29), its
+      water-repellency spec and compare-table row were updated to match the
+      Rosson Down Hood Women's exactly ("DWR only — not a waterproof
+      jacket") rather than the initial "not specified online" wording, since
+      functionally it's the same jacket, just longer.
+    - **Rosson Down Hood Women's weight was actually listed online** —
+      建部さん caught that the site said "Not listed online for this style"
+      when haglofs.com (NL listing) does list it: 886g. Updated the kf_items,
+      specs_rows, and compare-table weight fields from "Not listed — ask
+      staff" to "886g (per haglofs.com)".
+    - **Rosson Down Hood Women's size chart and JPY price were also
+      available** — 建部さん sent screenshots of the uplnd.com JP product
+      page (style 607468, Purple Fog), which had both a 素材／実寸 (materials
+      / actual measurements) tab with a full garment size chart and a listed
+      price. Added the size chart (XS/S/M/L — Chest, Waist width, Shoulder
+      width, Body length, Sleeve length, in cm, same format as every other
+      product on the site) and updated the price from "Price not listed in
+      JPY online" to the confirmed ¥45,100 (tax included, per uplnd.com JP).
+    - **Sizes**: all 10 products use the standing site-wide rule from item 36
+      — `["XS","S","M","L"]`.
+    - **Color-code research — 4 codes newly confirmed** via haglofs.com
+      color-selector pages, previously unresolved: `5YH` = Misty Mauve,
+      `6B9` = Dusty Rose, `5YK` = Purple Fog, `5SA` = Oak Brown. Also
+      reconfirmed `5YJ` = Stone Brick (two independent haglofs.com listings).
+      Note: a few *existing* men's products (ROC Flash Down Hood, Fram Mimic
+      Jacket, Salix Proof Mimic Parka) still show a plain, unconfirmed "Grey"
+      label that may be this same `5YJ` code — left as-is since it wasn't
+      part of this round's scope, flagging here in case 建部さん wants it
+      corrected later.
+    - **Naming finding, not changed on-site**: Haglöfs' current catalog
+      lists Salix Proof Mimic Parka Women's official name with a "II" —
+      "Salix Proof Mimic II Parka Women" — referring to an updated version of
+      the same parka, not a different product. Kept the site's existing
+      "Salix Proof Mimic Parka Women" name for consistency with the men's
+      product's name; the product's "About this item" text notes the
+      official catalog naming for anyone who looks it up.
+    - **Insulation room reordered for the Women's tab too** (Spitz → ROC
+      Flash Down Jacket → ROC Flash Down Hood → Mimic Alert Hood), mirroring
+      item 36's men's-room reordering for Men's/Women's tab consistency. This
+      wasn't explicitly requested for the women's round — it was done to keep
+      the two tabs' ordering logic consistent — flagging it here rather than
+      presenting it as something 建部さん asked for.
+    - 46 new photo files added under `assets/img/` (file count 190 → 236),
+      front + back per colorway, following the established
+      `<slug>-<color-slug>-front/back.webp` naming convention.
+    - Verified via a full rebuild (no errors), the tag-balance and
+      image/internal-link checks (0 errors across 54 HTML files / 778
+      references, both before and after the reordering fix), a byte-length
+      equality check confirming the reordering was a pure cut-paste with no
+      content lost, and Playwright screenshots of all three Women's-tab
+      jacket-category rooms (Insulation, Vests & Layers, Parkas) plus
+      individual pages for Spitz Women, Rosson Down Parka Women, and the
+      updated ROC Flash Down Jacket Women — all confirmed correct: right
+      product order, right thumbnails/colors/fit-charts, right compare
+      tables (including the honest "ask staff" waterproof note on Rosson Down
+      Parka Women), and real photos displaying on the updated ROC Flash Down
+      Jacket Women page.
+
+38. **Size charts, confirmed JPY prices and real weights for 19 products
+    sitewide, plus an Insulation/Casual room restructure (2026-11-30).**
+    建部さん pointed out that uplnd.com (the JP retailer used for pricing
+    elsewhere on this site) publishes a real garment size chart for every
+    style under its product page's "素材／実寸" (materials/measurements) tab —
+    it just doesn't appear in a plain fetch because the tab is static HTML
+    that happens to sit after a long product-description block, not because
+    it needs JavaScript. Went through all 19 remaining products on the site
+    that still had the dashed "Size chart not available online" placeholder
+    (10 of this round's new women's products, their 9 men's equivalents, and
+    the ski-category Vassi GTX Pro II Jacket Women) and pulled each one's
+    real chart, confirmed JPY price, and confirmed weight from
+    `uplnd.com/products/<model number>`:
+    - Every one of the 19 got a real cm size chart (Chest/Waist
+      width/Shoulder width or Hem width/Body length/Sleeve length — the
+      exact column set varies by style, matching what uplnd.com actually
+      publishes for that product rather than forcing a one-size-fits-all
+      template). One exception: Mimic Alert Vest (men's) only has a size-S
+      row published online for some reason — the site now shows that one row
+      honestly with a note that other sizes aren't published, rather than
+      inventing M/L/XL/XXL figures.
+    - 12 products that previously showed "Price not listed in JPY online"
+      got a confirmed ¥ price from uplnd.com: Spitz Down Hood Women
+      (¥58,300), Fram Mimic Jacket men's/women's (¥39,600), Mimic Alert
+      Jacket men's (¥33,000), Mimic Alert Hood/Vest Women (¥36,300/¥26,400),
+      ROC Flash Down Hood/Vest Women (¥46,200/¥31,900), Nallo Touring Down
+      Hood Women (¥99,000), Salix Proof Mimic Parka Women (¥46,200), Rosson
+      Down Hood men's (¥45,100), and Rosson Down Parka Women (¥59,400 — this
+      one previously only had a €399 EU reference price from haglofs.com;
+      switched to the JP figure for consistency with how every other product
+      on the site is priced).
+    - Real weights replaced several placeholders and one likely-wrong
+      estimate: most notably, men's Rosson Down Hood previously showed
+      "roughly 420–440g" sourced from a retailer listing — cross-checking
+      uplnd.com this round found that figure almost certainly came from the
+      jacket's *down fill* weight (uplnd.com separately lists "422g" and
+      "442g (size L)" as down-fill amounts, oddly inconsistent with each
+      other but clearly labeled as fill, not garment weight), not the actual
+      garment weight, which uplnd.com's feature list gives as 1,100g
+      (men's L). Women's Rosson Down Hood, Rosson Down Parka Women, and
+      Salix Proof Mimic Parka Women also got confirmed weights (886g/1,100g/
+      906g respectively — the Parka Women's uplnd.com figure of 1,100g sits
+      close to, not identical to, the 1,125g haglofs.com EU figure used
+      earlier; kept the JP figure for consistency with the rest of the
+      site's sourcing).
+    - Every fetched size-chart/price/weight figure was cross-checked with a
+      second, independent fetch pass before being entered, after the first
+      pass's auto-summarized tail (pages run 40,000+ characters) produced a
+      couple of wrong values for Mimic Alert Hood/Jacket men's — the
+      corrected, verbatim-confirmed figures are what's in the site now.
+    - **Insulation/Casual room restructure, at 建部さん's request**: Nallo
+      Touring Down Hood (men's and women's) moved from the "Parkas" room
+      into "Insulation" — it's fundamentally an 800 FP down hooded jacket
+      like Spitz and the two ROC Flash pieces, just the heaviest-duty one,
+      so it fits that room better than sitting alongside the more casual
+      Rosson/Salix pieces. The room it left (now just Rosson Down Hood,
+      Salix Proof Mimic Parka, and — women's only — Rosson Down Parka) was
+      renamed from "Parkas" to "Casual" with a new description reflecting
+      that it's now relaxed everyday wear rather than cold-weather parkas.
+      Moving Nallo into Insulation created a wording conflict — Spitz Down
+      Hood's card previously said "Warmest in this room," which stopped
+      being true once Nallo (an equally warm, if bulkier, 800 FP piece)
+      joined the same room — so that mini-spec was changed to "Most packable
+      800 FP" on both the men's and women's Spitz pages, which better
+      reflects Spitz's actual differentiator (most packable/versatile 800 FP
+      option) versus Nallo's (heaviest-duty, expedition-only). The
+      `subcategory_value` used internally for radar-chart axes and URLs
+      wasn't touched — both rooms already shared the same axis set, so this
+      was a safe, low-risk change limited to display labels and one product
+      field (`subcategory`).
+    - Verified via a full rebuild (no errors), the tag-balance and
+      image/internal-link checks (0 errors across 54 HTML files / 786
+      references — the reference count went up because every newly-added
+      size chart is itself more content, not because anything broke), and
+      Playwright screenshots of the Jackets hub (confirming "Insulation 11
+      styles" / "Casual 5 styles"), both Casual-room tabs, the Insulation
+      room's Women's tab (confirming Nallo now appears there with a correct
+      compare-table row), and four individual product pages across different
+      column layouts (Rosson Down Hood men's, Mimic Alert Vest men's — the
+      single-row exception, Spitz Down Hood Women, Nallo Touring Down Hood
+      men's) — all confirmed correct.
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious
