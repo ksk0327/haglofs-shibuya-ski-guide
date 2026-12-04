@@ -244,6 +244,84 @@ photographed in store, not the full online catalog:
   Price (¥110,000, carried over from men's) is still unconfirmed for this
   specific SKU — the only item still open from this round.
 
+**2026-12-04 — flattened the Insulation side of Jackets back to 1 room.**
+While preparing in-store shelf QR codes (one QR per section, pointing at a
+page that compares that section's whole lineup), 建部さん noticed the
+3-tile intermediate hub added on 2026-11-30 (Insulation / Vests & Layers /
+Casual) broke that idea: there was no longer one single page that compared
+the whole Insulation lineup, only 3 separate ones. Her original plan never
+called for that extra tier at all, so instead of patching around it with a
+4th "compare all" page, the 3-room hub was removed and Insulation became
+one flat room — exactly like Shell — showing all 22 products (down/
+synthetic jackets, vests, layers and casual pieces) together with one
+Men's/Women's-tabbed quick-compare table.
+
+What changed in `build_products.py`:
+- `JACKET_SUBCATEGORIES` (3 entries) + `JACKETS_SHELL_SUBCATEGORIES` (1
+  entry) + the separate inner-hub machinery are gone, replaced by one list,
+  `ALL_JACKET_ROOM_SUBCATEGORIES` (2 entries: Insulation, Shell), each a
+  flat room one click under the Jackets hub. `JACKETS_TOP_LEVEL` (the
+  Jackets hub's 2 tiles) now links "Insulation" straight to
+  `jackets-insulation.html` — no more `jackets-insulation-hub.html`.
+- A room's `subcategory_value` (one string) became `subcategory_values` (a
+  set) so Insulation's entry can match all 3 of its products' underlying
+  `insulated`/`vest-layer`/`parka` subcategory tags — individual product
+  dicts were NOT renamed, only the room-lookup logic in
+  `build_product_page()` changed (membership test, not equality).
+- `build_jacket_subpage()` / `build_jackets_shell_subpage()` merged into
+  one `build_jacket_room_subpage()` (both rooms now sit at the same depth,
+  so both use the same back-link: `jackets.html` / "Jackets").
+- The 3 old intro-comparison blurbs (`DOWN_VS_SYNTHETIC_INTRO_HTML` /
+  `VESTS_LAYERS_INTRO_HTML` / `PARKAS_INTRO_HTML`) became one
+  `INSULATION_ROOM_INTRO_HTML`, folding both rooms' extra notes (Fram
+  Mimic Jacket being a liner, Salix Proof Mimic Parka being fully
+  waterproof) into a single paragraph.
+- Stale generated files from the previous round
+  (`category/jackets-insulation-hub.html`, `category/jackets-vests-
+  layers.html`, `category/jackets-parkas.html`) were deleted — the script
+  doesn't clean up files it no longer generates on its own.
+- Verified via `ast.parse`, a full rebuild (63 HTML files, down from 66 —
+  3 stale room/hub pages gone), the tag-balance + link checker (0 errors),
+  and Playwright screenshots of the Jackets hub (now 2 tiles: Insulation
+  22 styles / Shell 10 styles), the flattened Insulation room (all 11
+  men's products + 1 compare table on one page), and a product page
+  (Spitz Down Hood) confirming its back-link and "compare with" section
+  correctly span all 22 Insulation-room products, not just its old
+  sub-room.
+- Also confirmed live on GitHub Pages (via the browser, once 建部さん's
+  computer was linked) that the previous round's Shell category push was
+  live and correct before starting this change.
+
+**2026-12-04, same day — generated the in-store QR POP cards.**
+13 printable cards, as 2 kinds (per 建部さん: tag QRs go on each product's
+price tag with the product name printed for clarity; shelf QRs go on the
+shelf and link to that section's full compare page):
+- **10 tag cards** (70mm × 100mm), one per Shell product (Airak GTX,
+  Airak 2.5L, Astral, Breeze, Spitz GTX Pro II — Men's + Women's each),
+  each showing the product name, style number, price, and a QR code to
+  that product's own page (`products/<slug>.html`).
+- **3 shelf cards** (100mm × 150mm): Ski · Jackets (→
+  `category/ski-jackets.html`, 10 styles), Ski · Pants (→
+  `category/ski-pants.html`, 10 styles), and Jackets · Insulation (→
+  `category/jackets-insulation.html`, 22 styles — the flattened room from
+  earlier today). Shell's shelf card is intentionally not made yet —
+  建部さん asked to hold off on it for now.
+
+Built with a one-off script (`qrcode` + `PIL`), not part of
+`build_products.py` since these are print assets, not site pages.
+Delivered as a single combined PDF (one card per page, ready to print)
+plus a zip of the individual PNGs. Every QR code was decoded back
+programmatically (OpenCV) to confirm it resolves to the exact intended
+URL before delivery — all 13 matched.
+
+**Depends on the 2026-12-04 flattening push above being live:** the
+Insulation shelf card's QR points at `jackets-insulation.html` (the new
+flat room). If that round's zip hasn't been extracted/committed/pushed
+to GitHub yet, that URL isn't live on GitHub Pages yet — confirm it's
+been pushed before printing/placing that card.
+
+**Still to do:** Shell's shelf QR card, once 建部さん asks for it.
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious

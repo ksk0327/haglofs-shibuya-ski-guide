@@ -4381,7 +4381,7 @@ def build_product_page(p):
     # Jackets "room" (e.g. Insulation) should scope to that room, not the
     # whole Jackets category (which would otherwise mix ski shells in with
     # down/synthetic-insulated jackets in the same compare list).
-    jacket_sub = next((s for s in ALL_JACKET_ROOM_SUBCATEGORIES if s.get("subcategory_value") == p.get("subcategory")), None)
+    jacket_sub = next((s for s in ALL_JACKET_ROOM_SUBCATEGORIES if p.get("subcategory") in s.get("subcategory_values", ())), None)
     if "Ski" in (p.get("activity_tags") or []):
         back_href = f"../category/ski-{cat['slug']}.html"
         back_label = f"Ski {cat['label'].lower()}"
@@ -4774,10 +4774,9 @@ def build_ski_subpage(sub):
 # for non-ski jacket "rooms" within the Jackets category. The generic
 # Jackets category page already excludes ski-tagged items (exclude_ski,
 # see gender_panel_html/category_tile_html above); this hub is what a
-# non-ski jacket actually lands on once it's added to PRODUCTS. Starts
-# with just one room, "Insulation" (down + synthetic-insulated jackets);
-# adding another (e.g. "Shell") later is one more entry in
-# JACKET_SUBCATEGORIES plus products tagged with that subcategory.
+# non-ski jacket actually lands on once it's added to PRODUCTS. Each room
+# is one entry in ALL_JACKET_ROOM_SUBCATEGORIES (defined further down)
+# plus products tagged with its subcategory value(s).
 # ---------------------------------------------------------------
 def jackets_subcategory_products(subcategory_value, gender=None):
     return [p for p in products_in("jackets", gender, exclude_ski=True) if p.get("subcategory") == subcategory_value]
@@ -4807,8 +4806,8 @@ def fill_type_badge(p):
 # don't set insulation_kind get an empty section (see TEMPLATE's
 # {insulation_section} placeholder) — this never appears on ski jackets,
 # pants, etc. The shorter side-by-side comparison on the Jackets >
-# Insulation category page (JACKET_SUBCATEGORIES' intro_html below) is
-# the browsing-level version of the same information.
+# Insulation room page (ALL_JACKET_ROOM_SUBCATEGORIES' intro_html below)
+# is the browsing-level version of the same information.
 # ---------------------------------------------------------------
 DOWN_EXPLAINER_INTRO = (
     "Down is prized for the best warmth-to-weight ratio of any insulation: natural down clusters trap a deep "
@@ -4884,96 +4883,66 @@ def down_vs_synthetic_compare_html(extra_note=None):
 '''
 
 DOWN_VS_SYNTHETIC_INTRO_HTML = down_vs_synthetic_compare_html()
-VESTS_LAYERS_INTRO_HTML = down_vs_synthetic_compare_html(
+
+# ---------------------------------------------------------------
+# Jackets top-level split (added 2026-11-30, flattened 2026-12-04):
+# 建部さん asked for a split between the Jackets category tile and its
+# rooms — "Insulation" and "Shell". An intermediate 3-tile hub (Insulation /
+# Vests & Layers / Casual) was tried first, but that fragmented the
+# "quick compare" table across 3 separate pages, which broke the idea of
+# one shelf QR code per section. Fixed by flattening: Insulation is now
+# ONE room, exactly like Shell — all 22 products (down/synthetic jackets,
+# vests, layers and casual pieces) with photos and a single quick-compare
+# table on one page. No more intermediate hub; Jackets → Insulation /
+# Shell is 2 tiles, each leading straight to one flat room.
+# ---------------------------------------------------------------
+INSULATION_ROOM_EXTRA_NOTE = (
     "This room also includes the Fram Mimic Jacket, a snap-button synthetic liner meant to be worn under a shell "
-    "rather than alone — see its own product page for how a liner differs from a standalone vest or jacket."
+    "rather than alone, and the Salix Proof Mimic Parka, whose PROOF 2L shell is fully waterproof rather than "
+    "just DWR-treated — see each product's own page for how they differ from the rest of the room."
 )
-PARKAS_INTRO_HTML = down_vs_synthetic_compare_html(
-    "The Salix Proof Mimic Parka adds a third consideration beyond insulation type: its PROOF 2L shell is fully "
-    "waterproof, not just DWR-treated, which the down pieces here are not — see each product's own page for "
-    "the full picture."
-)
+INSULATION_ROOM_INTRO_HTML = down_vs_synthetic_compare_html(INSULATION_ROOM_EXTRA_NOTE)
 
-JACKET_SUBCATEGORIES = [
+def jackets_all_insulation_products(gender=None):
+    return (
+        jackets_subcategory_products("insulated", gender)
+        + jackets_subcategory_products("vest-layer", gender)
+        + jackets_subcategory_products("parka", gender)
+    )
+
+ALL_JACKET_ROOM_SUBCATEGORIES = [
     {"slug": "jackets-insulation", "heading": "Insulation",
-     "blurb": "Down and synthetic-insulated jackets for warmth off the hill.",
+     "blurb": "Down and synthetic-insulated jackets, vests, layers and casual pieces for warmth off the hill — plus one fully waterproof parka for wet days.",
      "page_label": "Jackets · Insulation", "compare_category": "jackets",
-     "subcategory_value": "insulated",
-     "products_fn": lambda gender=None: jackets_subcategory_products("insulated", gender),
-     "intro_html": DOWN_VS_SYNTHETIC_INTRO_HTML},
-    {"slug": "jackets-vests-layers", "heading": "Vests & Layers",
-     "blurb": "Down and synthetic vests, plus a packable synthetic liner jacket for wearing under a shell.",
-     "page_label": "Jackets · Vests & Layers", "compare_category": "jackets",
-     "subcategory_value": "vest-layer",
-     "products_fn": lambda gender=None: jackets_subcategory_products("vest-layer", gender),
-     "intro_html": VESTS_LAYERS_INTRO_HTML},
-    {"slug": "jackets-parkas", "heading": "Casual",
-     "blurb": "Relaxed, everyday down and synthetic jackets for daily wear — plus one fully waterproof parka for wet days.",
-     "page_label": "Jackets · Casual", "compare_category": "jackets",
-     "subcategory_value": "parka",
-     "products_fn": lambda gender=None: jackets_subcategory_products("parka", gender),
-     "intro_html": PARKAS_INTRO_HTML},
-]
-
-# ---------------------------------------------------------------
-# Jackets top-level split (added 2026-11-30): 建部さん asked for an
-# intermediate tier between the Jackets category tile and the three rooms
-# above — "Insulation" and "Shell" — so clicking Jackets now shows those
-# two tiles first. "Insulation" keeps that same name one level in (her
-# explicit choice) and leads to the original 3-room hub, which has moved
-# from category/jackets.html to category/jackets-insulation-hub.html;
-# category/jackets.html is now the new outer 2-tile hub. "Shell" is a
-# single flat room (like Vests & Layers / Casual) rather than a further
-# hub, since 5 products per gender doesn't need another split.
-# ---------------------------------------------------------------
-JACKETS_SHELL_SUBCATEGORIES = [
+     "subcategory_values": {"insulated", "vest-layer", "parka"},
+     "products_fn": jackets_all_insulation_products,
+     "intro_html": INSULATION_ROOM_INTRO_HTML},
     {"slug": "jackets-shell", "heading": "Shell",
      "blurb": "Waterproof and windproof hardshells, from packable everyday rain shells to a top-tier mountaineering GORE-TEX PRO jacket.",
      "page_label": "Jackets · Shell", "compare_category": "jackets",
-     "subcategory_value": "shell",
+     "subcategory_values": {"shell"},
      "products_fn": lambda gender=None: jackets_subcategory_products("shell", gender),
      "intro_html": ""},
 ]
 
-ALL_JACKET_ROOM_SUBCATEGORIES = JACKET_SUBCATEGORIES + JACKETS_SHELL_SUBCATEGORIES
-
-JACKETS_INSULATION_HUB_CAT = {
-    "slug": "jackets-insulation-hub",
-    "label": "Insulation",
-    "blurb": "Down and synthetic-insulated jackets, vests, layers and casual pieces for warmth off the hill.",
-}
-
 JACKETS_TOP_LEVEL = [
-    {"slug": "jackets-insulation-hub", "heading": "Insulation",
+    {"slug": "jackets-insulation", "heading": "Insulation",
      "blurb": "Down and synthetic-insulated jackets, vests, layers and casual pieces for warmth off the hill.",
-     "products_fn": lambda gender=None: (
-         jackets_subcategory_products("insulated", gender)
-         + jackets_subcategory_products("vest-layer", gender)
-         + jackets_subcategory_products("parka", gender)
-     )},
+     "products_fn": jackets_all_insulation_products},
     {"slug": "jackets-shell", "heading": "Shell",
      "blurb": "Waterproof and windproof hardshells for wet, windy days on and off the mountain.",
      "products_fn": lambda gender=None: jackets_subcategory_products("shell", gender)},
 ]
 
 def build_jackets_hub_page(cat):
-    # Outer, top-level hub: 2 tiles, Insulation / Shell.
+    # Top-level hub: 2 tiles, Insulation / Shell — each a flat room, no
+    # further nesting.
     build_hub_page(
         cat, JACKETS_TOP_LEVEL,
         f"{cat['label']} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
     )
-    # Inner hub, one click deeper under "Insulation": the original 3-tile
-    # room (Insulation / Vests & Layers / Casual), now living one level in.
-    build_hub_page(
-        JACKETS_INSULATION_HUB_CAT, JACKET_SUBCATEGORIES,
-        "Insulation jackets, vests, layers and casual pieces available at Haglöfs Shibuya — specs, features and sizing for international customers.",
-        back_href="jackets.html", back_label="Jackets",
-    )
 
-def build_jacket_subpage(sub):
-    build_subpage(sub, hub_back_href="jackets-insulation-hub.html", hub_back_label="Insulation")
-
-def build_jackets_shell_subpage(sub):
+def build_jacket_room_subpage(sub):
     build_subpage(sub, hub_back_href="jackets.html", hub_back_label="Jackets")
 
 # ---------------------------------------------------------------
@@ -5029,10 +4998,8 @@ for category in CATEGORIES:
             build_ski_subpage(sub)
     elif category["slug"] == "jackets":
         build_jackets_hub_page(category)
-        for sub in JACKET_SUBCATEGORIES:
-            build_jacket_subpage(sub)
-        for sub in JACKETS_SHELL_SUBCATEGORIES:
-            build_jackets_shell_subpage(sub)
+        for sub in ALL_JACKET_ROOM_SUBCATEGORIES:
+            build_jacket_room_subpage(sub)
     else:
         build_category_page(category)
 
