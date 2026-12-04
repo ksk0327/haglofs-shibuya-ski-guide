@@ -97,6 +97,7 @@ NONSKI_AXIS_OVERRIDES = {
     ("jackets", "insulated"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
     ("jackets", "vest-layer"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
     ("jackets", "parka"): ["Warmth", "Packability", "Breathability", "Wind resistance", "Versatility"],
+    ("jackets", "shell"): ["Waterproofing", "Breathability", "Packability", "Wind resistance", "Mobility"],
 }
 
 # Quick-compare table column headers per category. Only categories listed
@@ -3474,6 +3475,737 @@ PRODUCTS = [
         compare=dict(shell_insulation="PERTEX QUANTUM / Down (600 FP) + Mimic SILVER at hood/shoulders", waterproof="— (DWR only, not waterproof — same as Rosson Down Hood Women)",
                      breathability="— (not rated)", weight="1,100g (women's size M)", best_for_short="Full-length version of the Rosson Down Hood Women"),
     ),
+    # -----------------------------------------------------------
+    # "Shell" jackets (added 2026-11-30) — the first products filed under
+    # Jackets > Shell, a new room alongside Insulation / Vests & Layers /
+    # Casual. These are waterproof/windproof hardshells rather than
+    # insulated pieces, so none set insulation_kind, and they use the new
+    # Waterproofing/Breathability/Packability/Wind resistance/Mobility axis
+    # set (NONSKI_AXIS_OVERRIDES[("jackets","shell")]) instead of the
+    # Warmth-led set the other three rooms use. Colors are deliberately
+    # limited to exactly what's in stock at Haglöfs Shibuya (confirmed
+    # against in-store photos), not the full online catalog range.
+    # -----------------------------------------------------------
+    dict(
+        slug="airak-gtx",
+        category="jackets", subcategory="shell", gender="mens",
+        activity_tags=["Shell"],
+        name_en="Airak GTX Jacket Men",
+        model_number="607609",
+        price="¥68,200",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Airak GTX Jacket — lightweight 3-layer GORE-TEX hardshell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "GORE-TEX 3L, ePE laminate"),
+            ("Weight", "290g (men's size L)"),
+            ("Waterproof", "28,000mm"),
+            ("Hood", "Yes, adjustable, helmet-compatible"),
+        ],
+        about=("A light, fast-and-light 3-layer GORE-TEX shell built for hiking, light alpine days and bike "
+               "commuting rather than heavy-duty mountaineering — the Airak Pro's everyday sibling. The tailored "
+               "cut and small pack size mean it's just as happy riding in the bottom of a day pack as insurance "
+               "against a passing shower as it is being worn through one."),
+        features=[
+            "GORE-TEX 3L shell with ePE laminate, GORE C-KNIT backer",
+            "100% recycled polyamide face fabric, 15D, PFC-free DWR",
+            "bluesign-approved fabric",
+            "Adjustable, helmet-compatible hood",
+            "Underarm ventilation zips",
+            "Velcro-adjustable cuffs, drawcord hem",
+            "Zippered hand pockets",
+            "2-way front zip",
+            "Reflective details",
+            "Packs down small",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, GORE-TEX 3L (ePE laminate), 15D, PFC-free DWR, bluesign-approved"),
+            ("Lining", "GORE C-KNIT backer; pocket lining 3L ePE laminate, 100% polyamide"),
+            ("Waterproofing", "28,000mm hydrostatic head"),
+            ("Breathability", "RET 13"),
+            ("Weight", "290g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "111.5", "107.5", "78.0", "86.0"],
+            ["M", "117.5", "113.5", "79.0", "87.5"],
+            ["L", "123.5", "119.5", "80.0", "89.0"],
+            ["XL", "129.5", "125.5", "81.0", "90.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XXL also available; chart not published for that size. Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black", "Chlorophyll Green"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="A light, packable GORE-TEX shell for hiking, light alpine days and everyday wear",
+        images=[
+            {"src": "../assets/img/airak-gtx-true-black-front.webp",
+             "alt": "Airak GTX Jacket, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/airak-gtx-true-black-back.webp",
+             "alt": "Airak GTX Jacket, True Black colorway, back",
+             "caption": "True Black — Back"},
+            {"src": "../assets/img/airak-gtx-chlorophyll-green-front.webp",
+             "alt": "Airak GTX Jacket, Chlorophyll Green colorway, front",
+             "caption": "Chlorophyll Green — Front"},
+            {"src": "../assets/img/airak-gtx-chlorophyll-green-back.webp",
+             "alt": "Airak GTX Jacket, Chlorophyll Green colorway, back",
+             "caption": "Chlorophyll Green — Back"},
+        ],
+        card_tag="GORE-TEX Shell",
+        card_name="Airak GTX Jacket",
+        mini_specs=["GORE-TEX 3L", "290g", "Packable"],
+        thumb_src="assets/img/airak-gtx-true-black-front.webp",
+        thumb_alt="Airak GTX Jacket",
+        radar_scores=[5, 4, 4, 5, 4],
+        radar_alt="Airak GTX Jacket fit chart: strong waterproofing and wind resistance, light and packable",
+        compare=dict(shell_insulation="GORE-TEX 3L / Shell only", waterproof="28,000mm",
+                     breathability="13", weight="290g (men's size L)", best_for_short="Light, packable everyday GORE-TEX shell"),
+    ),
+    dict(
+        slug="airak-gtx-women",
+        category="jackets", subcategory="shell", gender="womens",
+        activity_tags=["Shell"],
+        name_en="Airak GTX Jacket Women",
+        model_number="607614",
+        price="¥68,200",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Airak GTX Jacket Women — lightweight 3-layer GORE-TEX hardshell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "GORE-TEX 3L, ePE laminate"),
+            ("Weight", "280g (women's size M)"),
+            ("Waterproof", "28,000mm"),
+            ("Hood", "Yes, adjustable, helmet-compatible"),
+        ],
+        about=("The women's Airak GTX — a light, fast-and-light 3-layer GORE-TEX shell for hiking, light alpine "
+               "days and bike commuting rather than heavy-duty mountaineering. The tailored cut and small pack "
+               "size mean it's just as happy riding in the bottom of a day pack as insurance against a passing "
+               "shower as it is being worn through one."),
+        features=[
+            "GORE-TEX 3L shell with ePE laminate, GORE C-KNIT backer",
+            "100% recycled polyamide face fabric, 15D, PFC-free DWR",
+            "bluesign-approved fabric",
+            "Adjustable, helmet-compatible hood",
+            "Underarm ventilation zips",
+            "Velcro-adjustable cuffs, drawcord hem",
+            "Zippered hand pockets",
+            "2-way front zip",
+            "Reflective details",
+            "Packs down small",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyamide, GORE-TEX 3L (ePE laminate), 15D, PFC-free DWR, bluesign-approved"),
+            ("Lining", "GORE C-KNIT backer; pocket lining 3L ePE laminate, 100% polyamide"),
+            ("Waterproofing", "28,000mm hydrostatic head"),
+            ("Breathability", "RET 13"),
+            ("Weight", "280g (women's size M)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["XS", "99.0", "98.5", "69.5", "76.5"],
+            ["S", "105.0", "104.5", "70.5", "78.5"],
+            ["M", "111.0", "110.5", "71.5", "80.0"],
+            ["L", "117.0", "116.5", "72.5", "81.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="A light, packable GORE-TEX shell for hiking, light alpine days and everyday wear",
+        images=[
+            {"src": "../assets/img/airak-gtx-women-true-black-front.webp",
+             "alt": "Airak GTX Jacket Women, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/airak-gtx-women-true-black-back.webp",
+             "alt": "Airak GTX Jacket Women, True Black colorway, back",
+             "caption": "True Black — Back"},
+        ],
+        card_tag="GORE-TEX Shell",
+        card_name="Airak GTX Jacket Women",
+        mini_specs=["GORE-TEX 3L", "280g", "Packable"],
+        thumb_src="assets/img/airak-gtx-women-true-black-front.webp",
+        thumb_alt="Airak GTX Jacket Women",
+        radar_scores=[5, 4, 4, 5, 4],
+        radar_alt="Airak GTX Jacket Women fit chart: strong waterproofing and wind resistance, light and packable",
+        compare=dict(shell_insulation="GORE-TEX 3L / Shell only", waterproof="28,000mm",
+                     breathability="13", weight="280g (women's size M)", best_for_short="Light, packable everyday GORE-TEX shell"),
+    ),
+    dict(
+        slug="airak-2-5",
+        category="jackets", subcategory="shell", gender="mens",
+        activity_tags=["Shell"],
+        name_en="Airak 2.5L Jacket Men",
+        model_number="607610",
+        price="¥36,960",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Airak 2.5L Jacket — lightweight PERTEX Shield Revolve waterproof shell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Packed into pocket"],
+        kf_items=[
+            ("Shell", "PERTEX Shield Revolve, 2.5L"),
+            ("Weight", "350g (men's size L)"),
+            ("Waterproof", "20,000mm"),
+            ("Hood", "Yes, adjustable, brimmed"),
+        ],
+        about=("A lightweight, fully waterproof shell built from PERTEX Shield Revolve — an all-polyester "
+               "\"mono-material\" construction that's easier to recycle at end of life. Simpler and lighter than "
+               "the 3-layer Airak GTX, it's an easy jacket to keep in a day pack for whatever the forecast "
+               "brings, with hand pockets that double as extra ventilation and a hood with a stiffened brim."),
+        features=[
+            "PERTEX Shield Revolve 2.5-layer waterproof fabric, all-polyester mono-material build",
+            "bluesign-approved fabric",
+            "Adjustable hood with stiffened brim",
+            "Large Velcro-adjustable cuffs",
+            "Zippered hand pockets double as ventilation",
+            "Adjustable hem and waist",
+            "Full-length, water-repellent front zip",
+            "Reflective details",
+            "Stows into its own pocket",
+        ],
+        specs_rows=[
+            ("Shell", "100% polyester, PERTEX Shield Revolve, 2.5-layer laminate, bluesign-approved"),
+            ("Waterproofing", "20,000mm hydrostatic head"),
+            ("Breathability", "Highly breathable PERTEX Shield Revolve membrane (not RET-rated by Haglöfs)"),
+            ("Weight", "350g (men's size L)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Detailed cm measurements for this style weren't available online at publish time — please ask any staff member to bring out your size and try it on in store.",
+        colors=["True Black", "Tarn Blue", "Oak Brown", "Tech Red", "Chlorophyll Green", "Purple Fog"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="A simpler, lighter waterproof shell to always have on hand — day hikes, travel, everyday rain",
+        images=[
+            {"src": "../assets/img/airak-2-5-true-black-front.webp",
+             "alt": "Airak 2.5L Jacket, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/airak-2-5-true-black-back.webp",
+             "alt": "Airak 2.5L Jacket, True Black colorway, back",
+             "caption": "True Black — Back"},
+            {"src": "../assets/img/airak-2-5-tarn-blue-front.webp",
+             "alt": "Airak 2.5L Jacket, Tarn Blue colorway, front",
+             "caption": "Tarn Blue — Front"},
+            {"src": "../assets/img/airak-2-5-tarn-blue-back.webp",
+             "alt": "Airak 2.5L Jacket, Tarn Blue colorway, back",
+             "caption": "Tarn Blue — Back"},
+            {"src": "../assets/img/airak-2-5-oak-brown-front.webp",
+             "alt": "Airak 2.5L Jacket, Oak Brown colorway, front",
+             "caption": "Oak Brown — Front"},
+            {"src": "../assets/img/airak-2-5-oak-brown-back.webp",
+             "alt": "Airak 2.5L Jacket, Oak Brown colorway, back",
+             "caption": "Oak Brown — Back"},
+            {"src": "../assets/img/airak-2-5-red-front.webp",
+             "alt": "Airak 2.5L Jacket, Tech Red colorway, front",
+             "caption": "Tech Red — Front"},
+            {"src": "../assets/img/airak-2-5-red-back.webp",
+             "alt": "Airak 2.5L Jacket, Tech Red colorway, back",
+             "caption": "Tech Red — Back"},
+            {"src": "../assets/img/airak-2-5-chlorophyll-green-front.webp",
+             "alt": "Airak 2.5L Jacket, Chlorophyll Green colorway, front",
+             "caption": "Chlorophyll Green — Front"},
+            {"src": "../assets/img/airak-2-5-chlorophyll-green-back.webp",
+             "alt": "Airak 2.5L Jacket, Chlorophyll Green colorway, back",
+             "caption": "Chlorophyll Green — Back"},
+            {"src": "../assets/img/airak-2-5-purple-fog-front.webp",
+             "alt": "Airak 2.5L Jacket, Purple Fog colorway, front",
+             "caption": "Purple Fog — Front"},
+            {"src": "../assets/img/airak-2-5-purple-fog-back.webp",
+             "alt": "Airak 2.5L Jacket, Purple Fog colorway, back",
+             "caption": "Purple Fog — Back"},
+        ],
+        card_tag="2.5L Shell",
+        card_name="Airak 2.5L Jacket",
+        mini_specs=["PERTEX Shield Revolve", "350g", "6 colors in store"],
+        thumb_src="assets/img/airak-2-5-true-black-front.webp",
+        thumb_alt="Airak 2.5L Jacket",
+        radar_scores=[4, 4, 5, 4, 4],
+        radar_alt="Airak 2.5L Jacket fit chart: very packable, solidly waterproof and breathable",
+        compare=dict(shell_insulation="PERTEX Shield Revolve 2.5L / Shell only", waterproof="20,000mm",
+                     breathability="— (not RET-rated)", weight="350g (men's size L)", best_for_short="Lightest, most packable everyday shell"),
+    ),
+    dict(
+        slug="airak-2-5-women",
+        category="jackets", subcategory="shell", gender="womens",
+        activity_tags=["Shell"],
+        name_en="Airak 2.5L Jacket Women",
+        model_number="607615",
+        price="¥36,960",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Airak 2.5L Jacket Women — lightweight PERTEX Shield Revolve waterproof shell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Packed into pocket"],
+        kf_items=[
+            ("Shell", "PERTEX Shield Revolve, 2.5L"),
+            ("Weight", "310g (women's size M)"),
+            ("Waterproof", "20,000mm"),
+            ("Hood", "Yes, adjustable, with peak"),
+        ],
+        about=("The women's Airak 2.5L — a lightweight, fully waterproof shell built from PERTEX Shield Revolve, "
+               "an all-polyester \"mono-material\" construction that's easier to recycle at end of life. Simpler "
+               "and lighter than the 3-layer Airak GTX, it's an easy jacket to keep in a day pack for whatever "
+               "the forecast brings, with front pockets that double as extra ventilation."),
+        features=[
+            "PERTEX Shield Revolve 2.5-layer waterproof fabric, all-polyester mono-material build",
+            "bluesign-approved fabric",
+            "Adjustable hood with peak",
+            "Full-length front zip with water-repellent zips",
+            "2 zippered front pockets double as side ventilation",
+            "Adjustable sleeve cuffs, hem and waistband",
+            "Reflective details",
+            "Stows into its own pocket",
+        ],
+        specs_rows=[
+            ("Shell", "100% polyester, PERTEX Shield Revolve, 2.5-layer laminate, bluesign-approved"),
+            ("Waterproofing", "20,000mm hydrostatic head"),
+            ("Breathability", "Highly breathable PERTEX Shield Revolve membrane (not RET-rated by Haglöfs)"),
+            ("Weight", "310g (women's size M)"),
+        ],
+        size_headers=[],
+        size_rows=[],
+        size_note="Detailed cm measurements for this style weren't available online at publish time — please ask any staff member to bring out your size and try it on in store.",
+        colors=["True Black"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="A simpler, lighter waterproof shell to always have on hand — day hikes, travel, everyday rain",
+        images=[
+            {"src": "../assets/img/airak-2-5-women-true-black-front.webp",
+             "alt": "Airak 2.5L Jacket Women, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/airak-2-5-women-true-black-back.webp",
+             "alt": "Airak 2.5L Jacket Women, True Black colorway, back",
+             "caption": "True Black — Back"},
+        ],
+        card_tag="2.5L Shell",
+        card_name="Airak 2.5L Jacket Women",
+        mini_specs=["PERTEX Shield Revolve", "310g", "Packable"],
+        thumb_src="assets/img/airak-2-5-women-true-black-front.webp",
+        thumb_alt="Airak 2.5L Jacket Women",
+        radar_scores=[4, 4, 5, 4, 4],
+        radar_alt="Airak 2.5L Jacket Women fit chart: very packable, solidly waterproof and breathable",
+        compare=dict(shell_insulation="PERTEX Shield Revolve 2.5L / Shell only", waterproof="20,000mm",
+                     breathability="— (not RET-rated)", weight="310g (women's size M)", best_for_short="Lightest, most packable everyday shell"),
+    ),
+    dict(
+        slug="astral",
+        category="jackets", subcategory="shell", gender="mens",
+        activity_tags=["Shell"],
+        name_en="Astral Jacket Men",
+        model_number="607593",
+        price="¥64,900",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Astral Jacket — 2-layer GORE-TEX hardshell with a ski-pass pocket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "GORE-TEX 2L, ePE laminate"),
+            ("Weight", "590g (men's size L)"),
+            ("Waterproof", "28,000mm"),
+            ("Pockets", "Chest, hand, ski-pass pocket"),
+        ],
+        about=("A do-everything 2-layer GORE-TEX shell with the pocket layout of a ski jacket — a left-arm "
+               "ski-pass pocket, backpack-compatible hand pockets and a zippered chest pocket — but cut and "
+               "finished for everyday wear rather than the lift line. A reinforced, two-way adjustable hood and "
+               "water-repellent underarm zips round it out as a genuinely all-weather piece."),
+        features=[
+            "GORE-TEX 2L shell with ePE laminate, mesh lining",
+            "79% polyamide / 21% polyurethane face fabric, PFC-free DWR, bluesign-approved",
+            "Two-way adjustable hood with reinforced brim",
+            "Water-repellent underarm ventilation zips",
+            "2 zippered hand pockets, backpack-compatible",
+            "1 zippered chest pocket",
+            "Left-arm ski-pass pocket",
+            "Inside 1 zipped + 1 open pocket",
+            "Velcro-adjustable cuffs, sized to fit over gloves",
+        ],
+        specs_rows=[
+            ("Shell", "79% polyamide / 21% polyurethane, 134g/m², GORE-TEX 2L (ePE laminate), PFC-free DWR, bluesign-approved"),
+            ("Lining", "100% recycled polyester mesh, 75D"),
+            ("Waterproofing", "28,000mm hydrostatic head"),
+            ("Breathability", "RET 20"),
+            ("Weight", "590g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "118.0", "105.5", "78.0", "84.5"],
+            ["M", "124.0", "111.5", "79.0", "86.0"],
+            ["L", "130.0", "117.5", "80.0", "87.5"],
+            ["XL", "136.0", "123.5", "81.0", "89.0"],
+            ["XXL", "142.0", "129.5", "82.0", "90.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black", "Tarn Blue", "Teak Brown"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="An all-weather GORE-TEX shell with a ski-pass pocket, equally at home on the hill or around town",
+        images=[
+            {"src": "../assets/img/astral-true-black-front.webp",
+             "alt": "Astral Jacket, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/astral-true-black-back.webp",
+             "alt": "Astral Jacket, True Black colorway, back",
+             "caption": "True Black — Back"},
+            {"src": "../assets/img/astral-tarn-blue-front.webp",
+             "alt": "Astral Jacket, Tarn Blue colorway, front",
+             "caption": "Tarn Blue — Front"},
+            {"src": "../assets/img/astral-tarn-blue-back.webp",
+             "alt": "Astral Jacket, Tarn Blue colorway, back",
+             "caption": "Tarn Blue — Back"},
+            {"src": "../assets/img/astral-brown-front.webp",
+             "alt": "Astral Jacket, Teak Brown colorway, front",
+             "caption": "Teak Brown — Front"},
+            {"src": "../assets/img/astral-brown-back.webp",
+             "alt": "Astral Jacket, Teak Brown colorway, back",
+             "caption": "Teak Brown — Back"},
+        ],
+        card_tag="GORE-TEX Shell",
+        card_name="Astral Jacket",
+        mini_specs=["GORE-TEX 2L", "590g", "Ski-pass pocket"],
+        thumb_src="assets/img/astral-true-black-front.webp",
+        thumb_alt="Astral Jacket",
+        radar_scores=[5, 3, 3, 5, 3],
+        radar_alt="Astral Jacket fit chart: strongest for waterproofing and wind resistance, heavier and less packable",
+        compare=dict(shell_insulation="GORE-TEX 2L / Shell only", waterproof="28,000mm",
+                     breathability="20", weight="590g (men's size L)", best_for_short="All-weather shell with a ski-pass pocket"),
+    ),
+    dict(
+        slug="astral-women",
+        category="jackets", subcategory="shell", gender="womens",
+        activity_tags=["Shell"],
+        name_en="Astral Jacket Women",
+        model_number="607563",
+        price="¥64,900",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Astral Jacket Women — 2-layer GORE-TEX hardshell with a ski-pass pocket, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "GORE-TEX 2L, ePE laminate"),
+            ("Weight", "500g (women's size M)"),
+            ("Waterproof", "28,000mm"),
+            ("Pockets", "Chest, hand, ski-pass pocket"),
+        ],
+        about=("The women's Astral — a do-everything 2-layer GORE-TEX shell with the pocket layout of a ski "
+               "jacket (a ski-pass pocket, backpack-compatible hand pockets and a zippered chest pocket) but cut "
+               "and finished for everyday wear rather than the lift line. A reinforced, two-way adjustable hood "
+               "and water-repellent underarm zips round it out as a genuinely all-weather piece."),
+        features=[
+            "GORE-TEX 2L shell with ePE laminate, mesh lining",
+            "100% polyamide face fabric, 40D, PFC-free DWR, bluesign-approved",
+            "Two-way adjustable hood with reinforced peak",
+            "Water-repellent underarm ventilation zips",
+            "2 zippered hand pockets, designed for a backpack hip belt",
+            "1 zippered chest pocket",
+            "Ski-pass pocket",
+            "Inside 1 zipped + 1 open pocket",
+            "Velcro-adjustable cuffs",
+        ],
+        specs_rows=[
+            ("Shell", "100% polyamide, 40D, GORE-TEX 2L (ePE laminate), PFC-free DWR, bluesign-approved"),
+            ("Lining", "100% recycled polyester mesh"),
+            ("Waterproofing", "28,000mm hydrostatic head"),
+            ("Breathability", "Not separately rated for this size — see men's Astral for the fabric's RET figure"),
+            ("Weight", "500g (women's size M)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Hem width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "104.0", "96.0", "109.0", "69.0", "76.0"],
+            ["M", "110.0", "102.0", "115.0", "70.0", "77.5"],
+            ["L", "116.0", "108.0", "121.0", "71.0", "79.0"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XS and XL may also be available — please ask staff. Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="An all-weather GORE-TEX shell with a ski-pass pocket, equally at home on the hill or around town",
+        images=[
+            {"src": "../assets/img/astral-women-true-black-front.webp",
+             "alt": "Astral Jacket Women, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/astral-women-true-black-back.webp",
+             "alt": "Astral Jacket Women, True Black colorway, back",
+             "caption": "True Black — Back"},
+        ],
+        card_tag="GORE-TEX Shell",
+        card_name="Astral Jacket Women",
+        mini_specs=["GORE-TEX 2L", "500g", "Ski-pass pocket"],
+        thumb_src="assets/img/astral-women-true-black-front.webp",
+        thumb_alt="Astral Jacket Women",
+        radar_scores=[5, 3, 3, 5, 3],
+        radar_alt="Astral Jacket Women fit chart: strongest for waterproofing and wind resistance, heavier and less packable",
+        compare=dict(shell_insulation="GORE-TEX 2L / Shell only", waterproof="28,000mm",
+                     breathability="— (not separately rated)", weight="500g (women's size M)", best_for_short="All-weather shell with a ski-pass pocket"),
+    ),
+    dict(
+        slug="breeze",
+        category="jackets", subcategory="shell", gender="mens",
+        activity_tags=["Shell"],
+        name_en="Breeze Jacket Men",
+        model_number="607680",
+        price="¥31,900",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Breeze Jacket — relaxed, everyday waterproof rain shell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "PROOF 2L plain weave"),
+            ("Weight", "623g (men's size L)"),
+            ("Waterproof", "15,000mm"),
+            ("Fit", "Standard, relaxed"),
+        ],
+        about=("A relaxed, everyday waterproof shell for days when the forecast is wet but you're not headed "
+               "into the mountains — running errands, commuting, or just waiting at the bus stop. The PROOF 2L "
+               "fabric keeps the rain out, a fleece-lined chin guard keeps the zip from chafing, and the longer "
+               "hem and standard fit leave room to layer underneath."),
+        features=[
+            "PROOF 2L waterproof, breathable fabric",
+            "100% recycled polyester, bluesign-approved, PFAS-free DWR",
+            "Adjustable, full-cover hood with brim",
+            "Drawcord-adjustable hood and hem",
+            "Velcro-adjustable cuffs",
+            "2 zippered hand pockets",
+            "Fleece-lined chin guard",
+            "Standard, relaxed fit with a longer hem",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyester, PROOF 2L plain weave, 75D, 150g/m², PFAS-free DWR, bluesign-approved"),
+            ("Lining", "100% recycled polyester taffeta, 75D, 83g/m²"),
+            ("Waterproofing", "15,000mm hydrostatic head"),
+            ("Breathability", "15,000 g/m²/24h"),
+            ("Weight", "623g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "115.5", "109.5", "78.0", "85.0"],
+            ["M", "121.5", "115.5", "79.0", "86.5"],
+            ["L", "127.5", "121.5", "80.0", "88.0"],
+            ["XL", "133.5", "127.5", "81.0", "89.5"],
+            ["XXL", "139.5", "133.5", "82.0", "91.0"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black", "Tarn Blue"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="A relaxed, everyday waterproof shell for wet commutes and errands, not just the mountains",
+        images=[
+            {"src": "../assets/img/breeze-true-black-front.webp",
+             "alt": "Breeze Jacket, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/breeze-true-black-back.webp",
+             "alt": "Breeze Jacket, True Black colorway, back",
+             "caption": "True Black — Back"},
+            {"src": "../assets/img/breeze-tarn-blue-front.webp",
+             "alt": "Breeze Jacket, Tarn Blue colorway, front",
+             "caption": "Tarn Blue — Front"},
+            {"src": "../assets/img/breeze-tarn-blue-back.webp",
+             "alt": "Breeze Jacket, Tarn Blue colorway, back",
+             "caption": "Tarn Blue — Back"},
+        ],
+        card_tag="PROOF Shell",
+        card_name="Breeze Jacket",
+        mini_specs=["PROOF 2L", "623g", "Relaxed everyday fit"],
+        thumb_src="assets/img/breeze-true-black-front.webp",
+        thumb_alt="Breeze Jacket",
+        radar_scores=[3, 3, 2, 4, 4],
+        radar_alt="Breeze Jacket fit chart: a lighter-duty, everyday waterproof shell rather than a technical one",
+        compare=dict(shell_insulation="PROOF 2L / Shell only", waterproof="15,000mm",
+                     breathability="15,000 g/m²/24h", weight="623g (men's size L)", best_for_short="Relaxed everyday rain shell"),
+    ),
+    dict(
+        slug="breeze-women",
+        category="jackets", subcategory="shell", gender="womens",
+        activity_tags=["Shell"],
+        name_en="Breeze Jacket Women",
+        model_number="607681",
+        price="¥31,900",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Breeze Jacket Women — relaxed, everyday waterproof rain shell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "PROOF 2L plain weave"),
+            ("Weight", "529g (women's size M)"),
+            ("Waterproof", "15,000mm"),
+            ("Fit", "Standard"),
+        ],
+        about=("The women's Breeze — a relaxed, everyday waterproof shell for days when the forecast is wet but "
+               "you're not headed into the mountains. The PROOF 2L fabric keeps the rain out, a fleece-lined "
+               "chin guard keeps the zip from chafing, and a drawcord hem lets you dial in the fit over whatever "
+               "you're wearing underneath."),
+        features=[
+            "PROOF 2L waterproof, breathable fabric",
+            "100% recycled polyester, bluesign-approved, PFAS-free DWR",
+            "Adjustable, full-cover hood with brim",
+            "2 zippered hand pockets",
+            "Drawcord-adjustable hem",
+            "Velcro-adjustable cuffs",
+            "Fleece-lined chin guard",
+            "Standard fit",
+        ],
+        specs_rows=[
+            ("Shell", "100% recycled polyester, PROOF 2L plain weave, 75D, 150g/m², PFAS-free DWR, bluesign-approved"),
+            ("Lining", "100% recycled polyester taffeta, 75D, 83g/m²"),
+            ("Waterproofing", "15,000mm hydrostatic head"),
+            ("Breathability", "15,000 g/m²/24h"),
+            ("Weight", "529g (women's size M)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["XS", "97.0", "94.0", "68.5", "76.5"],
+            ["S", "103.0", "100.0", "69.5", "78.0"],
+            ["M", "109.0", "106.0", "70.5", "79.5"],
+            ["L", "115.0", "112.0", "71.5", "81.0"],
+            ["XL", "121.0", "118.0", "72.5", "83.0"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="A relaxed, everyday waterproof shell for wet commutes and errands, not just the mountains",
+        images=[
+            {"src": "../assets/img/breeze-women-true-black-front.webp",
+             "alt": "Breeze Jacket Women, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/breeze-women-true-black-back.webp",
+             "alt": "Breeze Jacket Women, True Black colorway, back",
+             "caption": "True Black — Back"},
+        ],
+        card_tag="PROOF Shell",
+        card_name="Breeze Jacket Women",
+        mini_specs=["PROOF 2L", "529g", "Relaxed everyday fit"],
+        thumb_src="assets/img/breeze-women-true-black-front.webp",
+        thumb_alt="Breeze Jacket Women",
+        radar_scores=[3, 3, 2, 4, 4],
+        radar_alt="Breeze Jacket Women fit chart: a lighter-duty, everyday waterproof shell rather than a technical one",
+        compare=dict(shell_insulation="PROOF 2L / Shell only", waterproof="15,000mm",
+                     breathability="15,000 g/m²/24h", weight="529g (women's size M)", best_for_short="Relaxed everyday rain shell"),
+    ),
+    dict(
+        slug="spitz-shell",
+        category="jackets", subcategory="shell", gender="mens",
+        activity_tags=["Shell"],
+        name_en="Spitz GTX Pro II Jacket Men",
+        model_number="608570",
+        price="¥110,000",
+        price_note=" (tax included, per uplnd.com JP listing — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Spitz GTX Pro II Jacket — 3-layer GORE-TEX PRO mountaineering shell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "GORE-TEX PRO 3L, ePE laminate"),
+            ("Weight", "520g (men's size L)"),
+            ("Waterproof", "28,000mm"),
+            ("Hood", "Yes, 3-way adjustable, helmet-compatible"),
+        ],
+        about=("Haglöfs' top-tier mountaineering shell, built on a 3-layer GORE-TEX PRO laminate for the most "
+               "demanding days out — ski touring, alpine climbing, or anything where the weather can turn fast. "
+               "A helmet-compatible hood, long underarm vents and reinforced shoulders and waist are all built "
+               "around a harness-friendly, articulated cut — not a jacket most people need for a city rain shower, "
+               "but the one to reach for when conditions get serious."),
+        features=[
+            "GORE-TEX PRO 3-layer shell, PFAS-free ePE laminate",
+            "70D 100% recycled polyamide face fabric",
+            "Soft brushed tricot collar lining",
+            "bluesign-approved fabric",
+            "3-way adjustable, helmet-compatible hood with laminated brim",
+            "Long, 2-way underarm ventilation zips",
+            "Inner zipped mesh pocket, 2 zippered chest pockets",
+            "Arm ski-pass pocket",
+            "Adjustable hem, Velcro-adjustable cuffs",
+            "2-way center front zip",
+            "Raglan sleeves; reinforced shoulders and waist for harness use",
+        ],
+        specs_rows=[
+            ("Shell", "70D 100% recycled polyamide, GORE-TEX PRO 3L (PFAS-free ePE laminate), bluesign-approved"),
+            ("Collar lining", "Soft brushed tricot"),
+            ("Waterproofing", "28,000mm hydrostatic head"),
+            ("Breathability", "RET 13.5"),
+            ("Weight", "520g (men's size L)"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Hem width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["S", "116.0", "109.5", "112.5", "78.5", "86.5"],
+            ["M", "122.0", "115.5", "118.5", "79.5", "88.0"],
+            ["L", "128.0", "121.5", "124.5", "80.5", "89.5"],
+            ["XL", "134.0", "127.5", "130.5", "81.5", "91.0"],
+            ["XXL", "140.0", "133.5", "136.5", "82.5", "92.5"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). Multiply by 0.39 for an approximate inch value.",
+        colors=["True Black", "Stone Brick/Magnetit"],
+        sizes=["S", "M", "L", "XL"],
+        best_for="Haglöfs' top-tier mountaineering shell — ski touring, alpine climbing, serious weather",
+        images=[
+            {"src": "../assets/img/spitz-shell-true-black-front.webp",
+             "alt": "Spitz GTX Pro II Jacket, True Black colorway, front",
+             "caption": "True Black — Front"},
+            {"src": "../assets/img/spitz-shell-true-black-back.webp",
+             "alt": "Spitz GTX Pro II Jacket, True Black colorway, back",
+             "caption": "True Black — Back"},
+            {"src": "../assets/img/spitz-shell-colorblock-front.webp",
+             "alt": "Spitz GTX Pro II Jacket, Stone Brick/Magnetit colorway, front",
+             "caption": "Stone Brick/Magnetit — Front"},
+            {"src": "../assets/img/spitz-shell-colorblock-back.webp",
+             "alt": "Spitz GTX Pro II Jacket, Stone Brick/Magnetit colorway, back",
+             "caption": "Stone Brick/Magnetit — Back"},
+        ],
+        card_tag="GORE-TEX Pro Shell",
+        card_name="Spitz GTX Pro II Jacket",
+        mini_specs=["GORE-TEX PRO 3L", "520g", "Helmet-compatible hood"],
+        thumb_src="assets/img/spitz-shell-true-black-front.webp",
+        thumb_alt="Spitz GTX Pro II Jacket",
+        radar_scores=[5, 4, 3, 5, 4],
+        radar_alt="Spitz GTX Pro II Jacket fit chart: top-tier waterproofing and wind resistance, built for serious conditions",
+        compare=dict(shell_insulation="GORE-TEX PRO 3L / Shell only", waterproof="28,000mm",
+                     breathability="13.5", weight="520g (men's size L)", best_for_short="Top-tier mountaineering shell"),
+    ),
+    dict(
+        slug="spitz-shell-women",
+        category="jackets", subcategory="shell", gender="womens",
+        activity_tags=["Shell"],
+        name_en="Spitz GTX Pro II Jacket Women",
+        model_number="608571",
+        price="¥110,000",
+        price_note=" (tax included; same listed price as the men's style at uplnd.com — confirm final total and current stock with staff)",
+        meta_desc="Haglöfs Spitz GTX Pro II Jacket Women — 3-layer GORE-TEX PRO mountaineering shell, specs and sizing for international customers.",
+        gallery_labels=["Front", "Back", "Hood up"],
+        kf_items=[
+            ("Shell", "GORE-TEX PRO 3L, ePE laminate"),
+            ("Weight", "460g"),
+            ("Waterproof", "GORE-TEX PRO 3L"),
+            ("Hood", "Yes, 3-way adjustable, helmet-compatible"),
+        ],
+        about=("The women's Spitz GTX Pro II — Haglöfs' top-tier mountaineering shell, built on a 3-layer "
+               "GORE-TEX PRO laminate for the most demanding days out. A helmet-compatible hood, long underarm "
+               "vents and a profiled cut for climbing-harness use make this the one to reach for when conditions "
+               "get serious, not an everyday city rain shell."),
+        features=[
+            "GORE-TEX PRO 3-layer shell, PFAS-free ePE laminate",
+            "bluesign-approved fabric",
+            "3-way adjustable, helmet-compatible hood",
+            "Long underarm ventilation zips",
+            "Easy-access pockets",
+            "Profiled cut for climbing-harness use",
+            "Reinforced shoulders and hips",
+        ],
+        specs_rows=[
+            ("Shell", "70D 100% recycled polyamide, GORE-TEX PRO 3L (PFAS-free ePE laminate), bluesign-approved"),
+            ("Waterproofing", "GORE-TEX PRO 3L — Haglöfs doesn't publish a separate mm figure for this style; see men's Spitz GTX Pro II (28,000mm) for the same laminate"),
+            ("Breathability", "Not separately published for this size"),
+            ("Weight", "460g"),
+        ],
+        size_headers=["Size", "Chest", "Waist width", "Hem width", "Body length", "Sleeve length"],
+        size_rows=[
+            ["XS", "104.0", "97.5", "105.5", "72.5", "76.5"],
+            ["S", "110.0", "103.5", "111.5", "73.5", "78.0"],
+            ["M", "116.0", "109.5", "117.5", "74.5", "79.5"],
+            ["L", "122.0", "115.5", "123.5", "75.5", "81.0"],
+        ],
+        size_note="All measurements in cm, garment laid flat (external measurements). XL may also be available — please ask staff. Multiply by 0.39 for an approximate inch value.",
+        colors=["Dew Green/Chlorophyll Green"],
+        sizes=["XS", "S", "M", "L"],
+        best_for="Haglöfs' top-tier mountaineering shell — ski touring, alpine climbing, serious weather",
+        images=[
+            {"src": "../assets/img/spitz-shell-women-colorblock-front.webp",
+             "alt": "Spitz GTX Pro II Jacket Women, Dew Green/Chlorophyll Green colorway, front",
+             "caption": "Dew Green/Chlorophyll Green — Front"},
+            {"src": "../assets/img/spitz-shell-women-colorblock-back.webp",
+             "alt": "Spitz GTX Pro II Jacket Women, Dew Green/Chlorophyll Green colorway, back",
+             "caption": "Dew Green/Chlorophyll Green — Back"},
+        ],
+        card_tag="GORE-TEX Pro Shell",
+        card_name="Spitz GTX Pro II Jacket Women",
+        mini_specs=["GORE-TEX PRO 3L", "460g", "Helmet-compatible hood"],
+        thumb_src="assets/img/spitz-shell-women-colorblock-front.webp",
+        thumb_alt="Spitz GTX Pro II Jacket Women",
+        radar_scores=[5, 4, 3, 5, 4],
+        radar_alt="Spitz GTX Pro II Jacket Women fit chart: top-tier waterproofing and wind resistance, built for serious conditions",
+        compare=dict(shell_insulation="GORE-TEX PRO 3L / Shell only", waterproof="28,000mm (men's style; same laminate)",
+                     breathability="— (not separately published)", weight="460g", best_for_short="Top-tier mountaineering shell"),
+    ),
 ]
 
 def products_in(category_slug, gender=None, exclude_ski=False):
@@ -3649,7 +4381,7 @@ def build_product_page(p):
     # Jackets "room" (e.g. Insulation) should scope to that room, not the
     # whole Jackets category (which would otherwise mix ski shells in with
     # down/synthetic-insulated jackets in the same compare list).
-    jacket_sub = next((s for s in JACKET_SUBCATEGORIES if s.get("subcategory_value") == p.get("subcategory")), None)
+    jacket_sub = next((s for s in ALL_JACKET_ROOM_SUBCATEGORIES if s.get("subcategory_value") == p.get("subcategory")), None)
     if "Ski" in (p.get("activity_tags") or []):
         back_href = f"../category/ski-{cat['slug']}.html"
         back_label = f"Ski {cat['label'].lower()}"
@@ -3898,7 +4630,7 @@ HUB_TEMPLATE = '''<!doctype html>
 
 <div class="wrap">
 
-  <a class="back-link" href="../index.html">&larr; All categories</a>
+  <a class="back-link" href="{back_href}">&larr; {back_label}</a>
 
   <section class="section-block" style="border-top:none; padding-top:0;">
     <h1>{label}</h1>
@@ -3937,10 +4669,11 @@ def hub_subtile_html(sub):
         <p class="category-tile-blurb">{sub['blurb']}</p>
       </a>'''
 
-def build_hub_page(cat, subcats, meta_desc):
+def build_hub_page(cat, subcats, meta_desc, back_href="../index.html", back_label="All categories"):
     subtiles = '\n'.join(hub_subtile_html(sub) for sub in subcats)
     html = HUB_TEMPLATE.format(
         label=cat["label"], blurb=cat["blurb"], meta_desc=meta_desc, subtiles=subtiles,
+        back_href=back_href, back_label=back_label,
     )
     out_path = os.path.join(CATEGORY_DIR, f"{cat['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
@@ -4182,13 +4915,65 @@ JACKET_SUBCATEGORIES = [
      "intro_html": PARKAS_INTRO_HTML},
 ]
 
+# ---------------------------------------------------------------
+# Jackets top-level split (added 2026-11-30): 建部さん asked for an
+# intermediate tier between the Jackets category tile and the three rooms
+# above — "Insulation" and "Shell" — so clicking Jackets now shows those
+# two tiles first. "Insulation" keeps that same name one level in (her
+# explicit choice) and leads to the original 3-room hub, which has moved
+# from category/jackets.html to category/jackets-insulation-hub.html;
+# category/jackets.html is now the new outer 2-tile hub. "Shell" is a
+# single flat room (like Vests & Layers / Casual) rather than a further
+# hub, since 5 products per gender doesn't need another split.
+# ---------------------------------------------------------------
+JACKETS_SHELL_SUBCATEGORIES = [
+    {"slug": "jackets-shell", "heading": "Shell",
+     "blurb": "Waterproof and windproof hardshells, from packable everyday rain shells to a top-tier mountaineering GORE-TEX PRO jacket.",
+     "page_label": "Jackets · Shell", "compare_category": "jackets",
+     "subcategory_value": "shell",
+     "products_fn": lambda gender=None: jackets_subcategory_products("shell", gender),
+     "intro_html": ""},
+]
+
+ALL_JACKET_ROOM_SUBCATEGORIES = JACKET_SUBCATEGORIES + JACKETS_SHELL_SUBCATEGORIES
+
+JACKETS_INSULATION_HUB_CAT = {
+    "slug": "jackets-insulation-hub",
+    "label": "Insulation",
+    "blurb": "Down and synthetic-insulated jackets, vests, layers and casual pieces for warmth off the hill.",
+}
+
+JACKETS_TOP_LEVEL = [
+    {"slug": "jackets-insulation-hub", "heading": "Insulation",
+     "blurb": "Down and synthetic-insulated jackets, vests, layers and casual pieces for warmth off the hill.",
+     "products_fn": lambda gender=None: (
+         jackets_subcategory_products("insulated", gender)
+         + jackets_subcategory_products("vest-layer", gender)
+         + jackets_subcategory_products("parka", gender)
+     )},
+    {"slug": "jackets-shell", "heading": "Shell",
+     "blurb": "Waterproof and windproof hardshells for wet, windy days on and off the mountain.",
+     "products_fn": lambda gender=None: jackets_subcategory_products("shell", gender)},
+]
+
 def build_jackets_hub_page(cat):
+    # Outer, top-level hub: 2 tiles, Insulation / Shell.
     build_hub_page(
-        cat, JACKET_SUBCATEGORIES,
+        cat, JACKETS_TOP_LEVEL,
         f"{cat['label']} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
+    )
+    # Inner hub, one click deeper under "Insulation": the original 3-tile
+    # room (Insulation / Vests & Layers / Casual), now living one level in.
+    build_hub_page(
+        JACKETS_INSULATION_HUB_CAT, JACKET_SUBCATEGORIES,
+        "Insulation jackets, vests, layers and casual pieces available at Haglöfs Shibuya — specs, features and sizing for international customers.",
+        back_href="jackets.html", back_label="Jackets",
     )
 
 def build_jacket_subpage(sub):
+    build_subpage(sub, hub_back_href="jackets-insulation-hub.html", hub_back_label="Insulation")
+
+def build_jackets_shell_subpage(sub):
     build_subpage(sub, hub_back_href="jackets.html", hub_back_label="Jackets")
 
 # ---------------------------------------------------------------
@@ -4246,6 +5031,8 @@ for category in CATEGORIES:
         build_jackets_hub_page(category)
         for sub in JACKET_SUBCATEGORIES:
             build_jacket_subpage(sub)
+        for sub in JACKETS_SHELL_SUBCATEGORIES:
+            build_jackets_shell_subpage(sub)
     else:
         build_category_page(category)
 

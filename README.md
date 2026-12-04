@@ -201,6 +201,49 @@ information addressed to her rather than retail copy for customers. Fixed:
   Hood, Rosson Down Hood (men's + women's), Salix Proof Mimic Parka Women,
   and Fram Mimic Jacket — all confirmed correct.
 
+**2026-11-30, later still — added a "Shell" room under Jackets, plus a new
+top-level split.** 建部さん asked for an intermediate tier between the
+Jackets tile and its rooms: clicking Jackets now shows 2 tiles, "Insulation"
+and "Shell" (her choice, confirmed via a question: keep the inner room also
+named "Insulation" rather than rename it). Clicking "Insulation" leads to
+the original 3-room page (Insulation / Vests & Layers / Casual), which moved
+from `category/jackets.html` to `category/jackets-insulation-hub.html`;
+`category/jackets.html` is now the new outer 2-tile hub. Clicking "Shell"
+leads to a new flat room, `category/jackets-shell.html`, with 10 new
+products (5 styles × men's/women's) — a new `shell` subcategory value and a
+new Waterproofing/Breathability/Packability/Wind resistance/Mobility fit-
+chart axis set, since these aren't insulated pieces. `build_hub_page()` and
+`HUB_TEMPLATE` were generalized to take a `back_href`/`back_label` (were
+hardcoded to "All categories"), and the product-page back-link/compare-
+scope lookup now checks `ALL_JACKET_ROOM_SUBCATEGORIES` (all 4 rooms)
+instead of just the original 3, so Shell products scope correctly too.
+
+The 10 new products — colors deliberately limited to exactly what's
+photographed in store, not the full online catalog:
+- **Airak GTX** (607609/607614, ¥68,200) — GORE-TEX 3L, 290g/280g, 28,000mm/RET13. Colors: True Black + Chlorophyll Green (men's); True Black (women's).
+- **Airak 2.5L** (607610/607615, ¥36,960) — PERTEX Shield Revolve 2.5L, 20,000mm. Colors: True Black, Tarn Blue, Oak Brown, Tech Red, Chlorophyll Green, Purple Fog (men's); True Black (women's).
+- **Astral** (607593/607563, ¥64,900) — GORE-TEX 2L with a ski-pass pocket, 590g/500g, 28,000mm/RET20 (men's). Colors: True Black, Tarn Blue, Teak Brown (men's); True Black (women's).
+- **Breeze** (607680/607681, ¥31,900) — PROOF 2L everyday rain shell, 623g/529g, 15,000mm. Colors: True Black + Tarn Blue (men's); True Black (women's).
+- **Spitz GTX Pro II** (608570/608571, ¥110,000) — top-tier GORE-TEX PRO 3L mountaineering shell, 520g/460g, 28,000mm/RET13.5 (men's). Colors: True Black + Stone Brick/Magnetit (men's); Dew Green/Chlorophyll Green (women's).
+
+- Verified via `ast.parse`, a full rebuild (no errors, 66 HTML files
+  written), a tag-balance + internal-link checker (0 errors), and
+  Playwright screenshots of the new Jackets hub, the Insulation sub-hub,
+  the Shell room (Men's + Women's tabs), and 4 of the 10 new product pages
+  — all confirmed correct, including back-links and the Shell-scoped
+  compare table.
+
+**2026-11-30, same day — 建部さん confirmed the 3 open items above:**
+- Astral's `4LA` = **Teak Brown**, confirmed correct as published.
+- Airak 2.5L men's weight = **350g** (size L), confirmed — the earlier
+  conflicting 250g figure was wrong.
+- Spitz GTX Pro II Women's (608571) real cm size chart supplied (from her
+  own uplnd.com screenshot, XS–L: chest/waist width/hem width/body
+  length/sleeve length) and built into the size table; also confirmed the
+  face fabric as 70D 100% recycled polyamide, matching the men's style.
+  Price (¥110,000, carried over from men's) is still unconfirmed for this
+  specific SKU — the only item still open from this round.
+
 ## Adding real product photos
 
 Every photo slot on every page is currently a dashed placeholder box (so it's obvious
