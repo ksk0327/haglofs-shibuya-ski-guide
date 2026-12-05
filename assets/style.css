@@ -250,7 +250,39 @@ a { color: inherit; }
   .category-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Gender tabs (category pages) — CSS-only, no JS ---------- */
+.gender-jump-mens, .gender-jump-womens {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+/* ---------- Gender tabs (category pages) — CSS-only, no JS ----------
+   Neither radio carries a hardcoded "checked" attribute in the HTML any
+   more (see build_products.py), so a QR code can deep-link straight to
+   the Women's tab via a URL fragment matching its id
+   (e.g. "#gender-ski-jackets-womens") and have THAT tab open first,
+   instead of always landing on Men's.
+
+   Priority, most to least specific:
+     1. :checked  — once the visitor taps a tab, that always wins, so the
+        tabs stay a normal, fully two-way toggle afterwards (the URL
+        fragment doesn't change on click, so :target alone can't be
+        allowed to keep overriding a manual tap — that's exactly why
+        :has(input:checked) switches the fallback tiers off below).
+     2. :target   — nothing tapped yet: whichever radio's id matches the
+        URL's #fragment opens first. This is what makes a shelf QR land
+        straight on the right gender.
+     3. default   — nothing tapped, no matching fragment: Men's (the
+        first radio) opens, same as before.
+
+   :has() is what makes tiers 2/3 possible without JS; it's been
+   supported in every current mobile/desktop browser since 2023, but the
+   @supports block below restores the old simple (Men's-default,
+   click-to-toggle, no deep link) behavior verbatim for anything older,
+   so there's no regression there — just no deep-linking. */
 .gender-tabs { margin-top: 18px; position: relative; }
 .gender-tabs input[type="radio"] {
   position: absolute;
@@ -277,6 +309,53 @@ a { color: inherit; }
 .gender-tabs input[type="radio"]:nth-of-type(2):checked ~ .gender-panel:nth-of-type(2) {
   display: block;
   margin-top: 18px;
+}
+
+@supports selector(:has(a)) {
+  /* The actual #fragment target is a tiny invisible anchor at the very
+     top of <body> (".gender-jump-mens" / ".gender-jump-womens"), NOT the
+     radio input itself — targeting the radio directly works, but makes
+     the browser auto-scroll the page down to the tab row, skipping past
+     the title on first view. Targeting a top-of-page anchor instead
+     keeps that auto-scroll a no-op, so a shelf QR lands at the normal
+     top of the page with the right tab already open. */
+
+  /* tier 2: nothing checked yet — follow the URL's #fragment target */
+  body:has(.gender-jump-mens:target) .gender-tabs:not(:has(input:checked)) input[type="radio"]:nth-of-type(1) + label,
+  body:has(.gender-jump-womens:target) .gender-tabs:not(:has(input:checked)) input[type="radio"]:nth-of-type(2) + label {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  body:has(.gender-jump-mens:target) .gender-tabs:not(:has(input:checked)) .gender-panel:nth-of-type(1),
+  body:has(.gender-jump-womens:target) .gender-tabs:not(:has(input:checked)) .gender-panel:nth-of-type(2) {
+    display: block;
+    margin-top: 18px;
+  }
+  /* tier 3: nothing checked AND no matching jump anchor — default to Men's */
+  body:not(:has(.gender-jump-mens:target)):not(:has(.gender-jump-womens:target)) .gender-tabs:not(:has(input:checked)) input[type="radio"]:nth-of-type(1) + label {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  body:not(:has(.gender-jump-mens:target)):not(:has(.gender-jump-womens:target)) .gender-tabs:not(:has(input:checked)) .gender-panel:nth-of-type(1) {
+    display: block;
+    margin-top: 18px;
+  }
+}
+@supports not selector(:has(a)) {
+  /* No :has() support (very old browsers only): no deep link, but the
+     page still works exactly as it did before this change — Men's shown
+     by default, a normal two-way click toggle via the unconditional
+     ":checked + label" / ":checked ~ .gender-panel" rules above. The one
+     thing this tier can't do without :has() is un-highlight the Men's
+     pill once Women's is clicked (CSS alone can't select an EARLIER
+     sibling from a later one's state) — a cosmetic-only gap; the actual
+     panel shown is still always correct. */
+  .gender-panel:nth-of-type(1) { display: block; margin-top: 18px; }
+  .gender-tabs input[type="radio"]:nth-of-type(2):checked ~ .gender-panel:nth-of-type(1) {
+    display: none;
+  }
 }
 .category-empty-note {
   font-size: 13.5px;

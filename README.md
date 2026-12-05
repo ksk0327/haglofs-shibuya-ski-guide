@@ -320,7 +320,96 @@ flat room). If that round's zip hasn't been extracted/committed/pushed
 to GitHub yet, that URL isn't live on GitHub Pages yet — confirm it's
 been pushed before printing/placing that card.
 
-**Still to do:** Shell's shelf QR card, once 建部さん asks for it.
+**2026-12-04, same day — added Shell's shelf card, split every shelf card
+by gender.** 建部さん asked to make Shell's shelf card after all, and to
+split every shelf card (not just Shell) into separate Men's / Women's
+versions, since each compare page's Men's/Women's switch is a CSS-only
+radio-button tab that always opens on Men's (no JS on this site, so there
+is no way to deep-link straight to the Women's tab). Now **18 cards**
+total:
+- 10 tag cards (unchanged).
+- **8 shelf cards** — one Men's + one Women's card for each of Ski ·
+  Jackets (5/5 styles), Ski · Pants (5/5), Jackets · Insulation (11/11),
+  and the new Jackets · Shell (5/5). Each card's style count is read from
+  that gender's own `<div class="gender-panel">` block in the built HTML
+  (counting `radar-row-card` only inside that panel), not a combined
+  total. The Women's card adds a line — "This guide opens on Men's — tap
+  'Women's' at the top" — since scanning it still lands on the Men's tab
+  by default; the Men's card instead says "This guide opens on the Men's
+  tab" (parallel wording, same card height, same font sizes).
+- Shelf card height grew from 150mm to 168mm to fit the title's gender
+  suffix (can wrap to 2 lines, e.g. "Jackets · Insulation — Women's") and
+  the extra tab-hint line without crowding.
+
+Delivered in 3 forms again: a 18-page print PDF, a zip of the 18 raster
+PNGs, and a zip of 18 vector SVGs + an 18-page vector PDF (for opening and
+editing in Illustrator — true `.ai` can only be saved by Illustrator
+itself, so SVG/PDF is what's handed over; "Save As" → Illustrator format
+from there keeps it fully editable). Every one of the 18 QR codes was
+re-verified pixel-for-pixel against its source module matrix (not just
+decoded) before delivery — 0 mismatches.
+
+Also fixed wording the same day: the shelf card's footer originally said
+"Ask any staff member for help **in English**" — 建部さん pointed out this
+promises English-speaking staff, which contradicts the reason this guide
+exists (most staff can't give an English explanation). Changed to "Any
+staff member can help you use this guide" (offering help operating the
+QR guide itself, not a promise of spoken English).
+
+**2026-12-04, same day — shelf QR codes now deep-link straight to the
+correct gender's tab.** 建部さん scanned the new Jackets · Insulation
+Women's shelf card and got the Men's view instead (screenshot attached)
+— the card said "Women's" but the compare page itself always opened on
+Men's, since the gender switch was a plain `checked` HTML attribute
+hardcoded onto the Men's radio, with no way for a URL to pick the other
+one.
+
+Fixed properly rather than just warning about it in the card text (the
+"tap 'Women's' at the top" line added earlier today is now removed —
+it's no longer needed):
+- `tools/build_products.py` — `CATEGORY_TEMPLATE` and `SUBPAGE_TEMPLATE`
+  no longer hardcode `checked` on the Men's radio. Two tiny invisible
+  anchors (`<span id="gender-jump-{slug}-mens">` /
+  `-womens">`) were added at the very top of `<body>`, before the
+  header — these, not the radio inputs themselves, are what a URL
+  `#fragment` targets.
+- `assets/style.css` — the gender-tabs CSS now has 3 priority tiers: (1)
+  `:checked` always wins once the visitor taps a tab — this is what
+  keeps the tabs a normal two-way toggle even after landing via a deep
+  link; (2) with nothing tapped yet, `:target` on the matching jump
+  anchor (via a `:has()` lookup, not a sibling selector, which is why the
+  anchors can sit up at the top of `<body>` instead of next to the
+  radios) opens that gender first; (3) nothing tapped and no matching
+  fragment — Men's, same as before. Targeting the invisible top-of-page
+  anchors (instead of the radio inputs, which sit further down next to
+  the tab pills) is what stops the browser's default "scroll to
+  `:target`" behavior from jumping the page down past the title on
+  first view — confirmed scrollY stays 0 in all cases. A
+  `@supports not selector(:has(a))` fallback keeps the exact old
+  behavior (Men's default, click-to-toggle, no deep link) for any
+  browser without `:has()` support — `:has()` itself has shipped in
+  every major browser since 2023, so this is a safety net, not the
+  expected path.
+- Every shelf QR's target URL now ends with
+  `#gender-jump-<slug>-mens` or `-womens` to match.
+
+Verified with Playwright across all 4 shelf pages (Ski · Jackets, Ski ·
+Pants, Jackets · Insulation, Jackets · Shell) × 3 load cases each (no
+fragment, `#...-mens`, `#...-womens`): correct panel shown, correct tab
+pill highlighted, `window.scrollY === 0` in every case, and — critically
+— tapping the *other* tab after landing via a deep link still switches
+normally (no stuck state). All 18 shelf-card QR codes were regenerated
+with the new URLs and re-verified pixel-for-pixel against their encoded
+module matrix (0 mismatches), in both the raster and vector/Illustrator
+deliverables.
+
+**This round's site zip must be deployed before printing/placing the
+women's shelf cards** — until it's live, those QR codes' `#...-womens`
+fragment has no matching anchor on the currently-live pages and will
+just silently land on Men's (today's exact bug, just without even the
+tap-to-switch hint, since that hint text was also removed from the
+cards). Deploy, then re-check a women's shelf card against the live
+site before printing.
 
 ## Adding real product photos
 

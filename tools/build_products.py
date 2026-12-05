@@ -4513,6 +4513,8 @@ CATEGORY_TEMPLATE = '''<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<span id="gender-jump-{slug}-mens" class="gender-jump-mens" aria-hidden="true"></span>
+<span id="gender-jump-{slug}-womens" class="gender-jump-womens" aria-hidden="true"></span>
 
 <header class="site-header">
   <div class="wrap">
@@ -4530,7 +4532,7 @@ CATEGORY_TEMPLATE = '''<!doctype html>
     <p class="radar-note">{blurb}</p>
 
     <div class="gender-tabs">
-      <input type="radio" name="gender-{slug}" id="gender-{slug}-mens" checked>
+      <input type="radio" name="gender-{slug}" id="gender-{slug}-mens">
       <label for="gender-{slug}-mens">Men's</label>
       <input type="radio" name="gender-{slug}" id="gender-{slug}-womens">
       <label for="gender-{slug}-womens">Women's</label>
@@ -4696,6 +4698,8 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<span id="gender-jump-{slug}-mens" class="gender-jump-mens" aria-hidden="true"></span>
+<span id="gender-jump-{slug}-womens" class="gender-jump-womens" aria-hidden="true"></span>
 
 <header class="site-header">
   <div class="wrap">
@@ -4713,7 +4717,7 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
     <p class="radar-note">{blurb}</p>
 {intro_block}
     <div class="gender-tabs">
-      <input type="radio" name="gender-{slug}" id="gender-{slug}-mens" checked>
+      <input type="radio" name="gender-{slug}" id="gender-{slug}-mens">
       <label for="gender-{slug}-mens">Men's</label>
       <input type="radio" name="gender-{slug}" id="gender-{slug}-womens">
       <label for="gender-{slug}-womens">Women's</label>
