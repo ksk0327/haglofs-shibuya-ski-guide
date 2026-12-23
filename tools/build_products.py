@@ -4458,7 +4458,9 @@ def compare_table_html(cat_slug, products):
             continue
         rows.append(
             f'          <tr>\n'
-            f'            <th class="row-label"><a href="../products/{p["slug"]}.html">{p["card_name"]}</a></th>\n'
+            f'            <th class="row-label"><a class="compare-name-link" href="../products/{p["slug"]}.html">'
+            f'<span class="compare-name-text">{p["card_name"]}</span>'
+            f'<span class="compare-view-details">View full details &rarr;</span></a></th>\n'
             f'            <td>{c["shell_insulation"]}</td>\n'
             f'            <td>{c["waterproof"]}</td>\n'
             f'            <td>{c["breathability"]}</td>\n'
@@ -4513,9 +4515,6 @@ CATEGORY_TEMPLATE = '''<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<span id="gender-jump-{slug}-mens" class="gender-jump-mens" aria-hidden="true"></span>
-<span id="gender-jump-{slug}-womens" class="gender-jump-womens" aria-hidden="true"></span>
-
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
@@ -4532,9 +4531,11 @@ CATEGORY_TEMPLATE = '''<!doctype html>
     <p class="radar-note">{blurb}</p>
 
     <div class="gender-tabs">
+      <span id="gender-jump-{slug}-mens" class="gender-jump-mens" aria-hidden="true"></span>
+      <span id="gender-jump-{slug}-womens" class="gender-jump-womens" aria-hidden="true"></span>
       <input type="radio" name="gender-{slug}" id="gender-{slug}-mens">
-      <label for="gender-{slug}-mens">Men's</label>
       <input type="radio" name="gender-{slug}" id="gender-{slug}-womens">
+      <label for="gender-{slug}-mens">Men's</label>
       <label for="gender-{slug}-womens">Women's</label>
 
       <div class="gender-panel">
@@ -4698,9 +4699,6 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<span id="gender-jump-{slug}-mens" class="gender-jump-mens" aria-hidden="true"></span>
-<span id="gender-jump-{slug}-womens" class="gender-jump-womens" aria-hidden="true"></span>
-
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
@@ -4717,9 +4715,11 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
     <p class="radar-note">{blurb}</p>
 {intro_block}
     <div class="gender-tabs">
+      <span id="gender-jump-{slug}-mens" class="gender-jump-mens" aria-hidden="true"></span>
+      <span id="gender-jump-{slug}-womens" class="gender-jump-womens" aria-hidden="true"></span>
       <input type="radio" name="gender-{slug}" id="gender-{slug}-mens">
-      <label for="gender-{slug}-mens">Men's</label>
       <input type="radio" name="gender-{slug}" id="gender-{slug}-womens">
+      <label for="gender-{slug}-mens">Men's</label>
       <label for="gender-{slug}-womens">Women's</label>
 
       <div class="gender-panel">

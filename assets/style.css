@@ -252,37 +252,49 @@ a { color: inherit; }
 
 .gender-jump-mens, .gender-jump-womens {
   display: block;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 0;
   height: 0;
+  pointer-events: none;
 }
 
 /* ---------- Gender tabs (category pages) — CSS-only, no JS ----------
-   Neither radio carries a hardcoded "checked" attribute in the HTML any
-   more (see build_products.py), so a QR code can deep-link straight to
-   the Women's tab via a URL fragment matching its id
+   Neither radio carries a hardcoded "checked" attribute in the HTML
+   (see build_products.py), so a QR code can deep-link straight to the
+   Women's tab via a URL fragment matching its id
    (e.g. "#gender-ski-jackets-womens") and have THAT tab open first,
    instead of always landing on Men's.
 
-   Priority, most to least specific:
+   Priority, most to least specific (later rules below win ties):
      1. :checked  — once the visitor taps a tab, that always wins, so the
-        tabs stay a normal, fully two-way toggle afterwards (the URL
-        fragment doesn't change on click, so :target alone can't be
-        allowed to keep overriding a manual tap — that's exactly why
-        :has(input:checked) switches the fallback tiers off below).
-     2. :target   — nothing tapped yet: whichever radio's id matches the
-        URL's #fragment opens first. This is what makes a shelf QR land
-        straight on the right gender.
+        tabs stay a normal, fully two-way toggle afterwards even if the
+        URL still carries a #fragment from the QR code that brought them
+        here.
+     2. :target   — nothing tapped yet: whichever jump-anchor id matches
+        the URL's #fragment opens first. This is what makes a shelf QR
+        land straight on the right gender.
      3. default   — nothing tapped, no matching fragment: Men's (the
-        first radio) opens, same as before.
+        first radio/panel) opens, same as before.
 
-   :has() is what makes tiers 2/3 possible without JS; it's been
-   supported in every current mobile/desktop browser since 2023, but the
-   @supports block below restores the old simple (Men's-default,
-   click-to-toggle, no deep link) behavior verbatim for anything older,
-   so there's no regression there — just no deep-linking. */
+   This uses only :target plus the plain CSS2 "~" general-sibling
+   combinator — the two invisible jump anchors are the first two children
+   of .gender-tabs, so they're true siblings of the radios/labels/panels
+   and "~" can reach them directly. No :has() anywhere, so this works in
+   effectively any browser that supports CSS fragment targeting at all —
+   universal for well over a decade, including older in-app/WebView
+   browsers that don't support :has() (the previous version's @supports
+   fallback for those browsers silently dropped the deep link; this
+   version doesn't need a fallback because there's nothing version-gated
+   left to fall back from).
+
+   The anchors are position:fixed (not absolute) rather than sitting at
+   the very top of <body>, specifically so that wherever they now sit in
+   the DOM, the browser's native "scroll the #fragment target into view"
+   behavior is a no-op — a shelf QR still lands at the normal top of the
+   page with the right tab already open, instead of jumping down to the
+   tab row. */
 .gender-tabs { margin-top: 18px; position: relative; }
 .gender-tabs input[type="radio"] {
   position: absolute;
@@ -299,63 +311,74 @@ a { color: inherit; }
   margin-right: 8px;
   cursor: pointer;
 }
-.gender-tabs input:checked + label {
+.gender-panel { display: none; }
+
+/* tier 3 (lowest): default — Men's. Written as ".gender-tabs
+   label[for$=...]" (not "input:nth-of-type(1) + label") to keep its
+   specificity LOWER than the tier-2 #target label rules below — both are
+   plain attribute selectors on label, so the one that's more specific by
+   component count, not writing style, decides ties correctly. */
+.gender-tabs .gender-panel:nth-of-type(1) { display: block; margin-top: 18px; }
+.gender-tabs label[for$="-mens"] {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
 }
-.gender-panel { display: none; }
+
+/* tier 2: URL #fragment overrides the default, whichever gender it names */
+.gender-jump-mens:target ~ .gender-panel:nth-of-type(1) { display: block; margin-top: 18px; }
+.gender-jump-mens:target ~ .gender-panel:nth-of-type(2) { display: none; }
+.gender-jump-mens:target ~ label[for$="-mens"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.gender-jump-mens:target ~ label[for$="-womens"] {
+  background: none;
+  border-color: var(--line);
+  color: var(--muted);
+}
+.gender-jump-womens:target ~ .gender-panel:nth-of-type(2) { display: block; margin-top: 18px; }
+.gender-jump-womens:target ~ .gender-panel:nth-of-type(1) { display: none; }
+.gender-jump-womens:target ~ label[for$="-womens"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.gender-jump-womens:target ~ label[for$="-mens"] {
+  background: none;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+/* tier 1 (highest): an explicit tap always wins, even over a lingering
+   #fragment in the URL from the QR code that brought the visitor here.
+   Both radios now come before both labels in the markup (see
+   build_products.py) specifically so that "~" can reach EITHER label from
+   EITHER radio's :checked state — a plain adjacent "input:checked + label"
+   rule can only ever reach the label immediately following that one
+   input, so it can style "my own tab active" but never "un-highlight the
+   OTHER tab", which is exactly the override tier 1 needs. */
+.gender-tabs input[type="radio"]:nth-of-type(1):checked ~ label[for$="-mens"],
+.gender-tabs input[type="radio"]:nth-of-type(2):checked ~ label[for$="-womens"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.gender-tabs input[type="radio"]:nth-of-type(1):checked ~ label[for$="-womens"],
+.gender-tabs input[type="radio"]:nth-of-type(2):checked ~ label[for$="-mens"] {
+  background: none;
+  border-color: var(--line);
+  color: var(--muted);
+}
 .gender-tabs input[type="radio"]:nth-of-type(1):checked ~ .gender-panel:nth-of-type(1),
 .gender-tabs input[type="radio"]:nth-of-type(2):checked ~ .gender-panel:nth-of-type(2) {
   display: block;
   margin-top: 18px;
 }
-
-@supports selector(:has(a)) {
-  /* The actual #fragment target is a tiny invisible anchor at the very
-     top of <body> (".gender-jump-mens" / ".gender-jump-womens"), NOT the
-     radio input itself — targeting the radio directly works, but makes
-     the browser auto-scroll the page down to the tab row, skipping past
-     the title on first view. Targeting a top-of-page anchor instead
-     keeps that auto-scroll a no-op, so a shelf QR lands at the normal
-     top of the page with the right tab already open. */
-
-  /* tier 2: nothing checked yet — follow the URL's #fragment target */
-  body:has(.gender-jump-mens:target) .gender-tabs:not(:has(input:checked)) input[type="radio"]:nth-of-type(1) + label,
-  body:has(.gender-jump-womens:target) .gender-tabs:not(:has(input:checked)) input[type="radio"]:nth-of-type(2) + label {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
-  body:has(.gender-jump-mens:target) .gender-tabs:not(:has(input:checked)) .gender-panel:nth-of-type(1),
-  body:has(.gender-jump-womens:target) .gender-tabs:not(:has(input:checked)) .gender-panel:nth-of-type(2) {
-    display: block;
-    margin-top: 18px;
-  }
-  /* tier 3: nothing checked AND no matching jump anchor — default to Men's */
-  body:not(:has(.gender-jump-mens:target)):not(:has(.gender-jump-womens:target)) .gender-tabs:not(:has(input:checked)) input[type="radio"]:nth-of-type(1) + label {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
-  body:not(:has(.gender-jump-mens:target)):not(:has(.gender-jump-womens:target)) .gender-tabs:not(:has(input:checked)) .gender-panel:nth-of-type(1) {
-    display: block;
-    margin-top: 18px;
-  }
-}
-@supports not selector(:has(a)) {
-  /* No :has() support (very old browsers only): no deep link, but the
-     page still works exactly as it did before this change — Men's shown
-     by default, a normal two-way click toggle via the unconditional
-     ":checked + label" / ":checked ~ .gender-panel" rules above. The one
-     thing this tier can't do without :has() is un-highlight the Men's
-     pill once Women's is clicked (CSS alone can't select an EARLIER
-     sibling from a later one's state) — a cosmetic-only gap; the actual
-     panel shown is still always correct. */
-  .gender-panel:nth-of-type(1) { display: block; margin-top: 18px; }
-  .gender-tabs input[type="radio"]:nth-of-type(2):checked ~ .gender-panel:nth-of-type(1) {
-    display: none;
-  }
+.gender-tabs input[type="radio"]:nth-of-type(1):checked ~ .gender-panel:nth-of-type(2),
+.gender-tabs input[type="radio"]:nth-of-type(2):checked ~ .gender-panel:nth-of-type(1) {
+  display: none;
 }
 .category-empty-note {
   font-size: 13.5px;
@@ -418,6 +441,36 @@ table.compare thead th {
 }
 table.compare th.row-label { background: var(--sand); font-weight: 600; white-space: nowrap; }
 table.compare td a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+/* The product-name cell is the only way out of this table to the actual
+   product page, but a bare global "a { color: inherit; }" (see top of this
+   file) made it render as plain, same-color header text with no visible
+   sign it was clickable — people were reading the compare table and never
+   realizing they could tap through. Give it real link color plus an
+   explicit "View full details" line so it reads as a button, not a label. */
+table.compare th.row-label a.compare-name-link {
+  display: block;
+  color: var(--accent);
+  text-decoration: none;
+}
+table.compare th.row-label .compare-name-text {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+table.compare th.row-label .compare-view-details {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+table.compare th.row-label a.compare-name-link:hover .compare-view-details,
+table.compare th.row-label a.compare-name-link:active .compare-view-details {
+  text-decoration: none;
+}
 
 /* ---------- Gallery (product page) ---------- */
 .gallery {
