@@ -4334,6 +4334,35 @@ TEMPLATE = '''<!doctype html>
 
 <div class="ask-staff-bar">Need help deciding? <strong>Ask any staff member</strong> — happy to help in English.</div>
 
+<script>
+(function(){{
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){{
+    try {{
+      var blob = new Blob([JSON.stringify(data)], {{type: "application/json"}});
+      if (navigator.sendBeacon) {{ navigator.sendBeacon(ENDPOINT, blob); }}
+      else if (window.fetch) {{ fetch(ENDPOINT, {{method:"POST", body: blob, keepalive:true, mode:"cors"}}); }}
+    }} catch (e) {{}}
+  }}
+  send({{type:"pageview", path: path}});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){{
+    if (sent) return;
+    sent = true;
+    send({{type:"duration", path: path, dur_ms: Date.now() - start}});
+  }}
+  document.addEventListener("visibilitychange", function(){{
+    if (document.visibilityState === "hidden") sendDuration();
+  }});
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){{
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({{type:"click", path: path, label: el.getAttribute("data-track")}});
+  }});
+}})();
+</script>
 </body>
 </html>
 '''
@@ -4458,7 +4487,7 @@ def compare_table_html(cat_slug, products):
             continue
         rows.append(
             f'          <tr>\n'
-            f'            <th class="row-label"><a class="compare-name-link" href="../products/{p["slug"]}.html">'
+            f'            <th class="row-label"><a class="compare-name-link" data-track="compare-view-details" href="../products/{p["slug"]}.html">'
             f'<span class="compare-name-text">{p["card_name"]}</span>'
             f'<span class="compare-view-details">View full details &rarr;</span></a></th>\n'
             f'            <td>{c["shell_insulation"]}</td>\n'
@@ -4556,6 +4585,35 @@ CATEGORY_TEMPLATE = '''<!doctype html>
   </div>
 </footer>
 
+<script>
+(function(){{
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){{
+    try {{
+      var blob = new Blob([JSON.stringify(data)], {{type: "application/json"}});
+      if (navigator.sendBeacon) {{ navigator.sendBeacon(ENDPOINT, blob); }}
+      else if (window.fetch) {{ fetch(ENDPOINT, {{method:"POST", body: blob, keepalive:true, mode:"cors"}}); }}
+    }} catch (e) {{}}
+  }}
+  send({{type:"pageview", path: path}});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){{
+    if (sent) return;
+    sent = true;
+    send({{type:"duration", path: path, dur_ms: Date.now() - start}});
+  }}
+  document.addEventListener("visibilitychange", function(){{
+    if (document.visibilityState === "hidden") sendDuration();
+  }});
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){{
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({{type:"click", path: path, label: el.getAttribute("data-track")}});
+  }});
+}})();
+</script>
 </body>
 </html>
 '''
@@ -4653,6 +4711,35 @@ HUB_TEMPLATE = '''<!doctype html>
   </div>
 </footer>
 
+<script>
+(function(){{
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){{
+    try {{
+      var blob = new Blob([JSON.stringify(data)], {{type: "application/json"}});
+      if (navigator.sendBeacon) {{ navigator.sendBeacon(ENDPOINT, blob); }}
+      else if (window.fetch) {{ fetch(ENDPOINT, {{method:"POST", body: blob, keepalive:true, mode:"cors"}}); }}
+    }} catch (e) {{}}
+  }}
+  send({{type:"pageview", path: path}});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){{
+    if (sent) return;
+    sent = true;
+    send({{type:"duration", path: path, dur_ms: Date.now() - start}});
+  }}
+  document.addEventListener("visibilitychange", function(){{
+    if (document.visibilityState === "hidden") sendDuration();
+  }});
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){{
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({{type:"click", path: path, label: el.getAttribute("data-track")}});
+  }});
+}})();
+</script>
 </body>
 </html>
 '''
@@ -4740,6 +4827,35 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
   </div>
 </footer>
 
+<script>
+(function(){{
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){{
+    try {{
+      var blob = new Blob([JSON.stringify(data)], {{type: "application/json"}});
+      if (navigator.sendBeacon) {{ navigator.sendBeacon(ENDPOINT, blob); }}
+      else if (window.fetch) {{ fetch(ENDPOINT, {{method:"POST", body: blob, keepalive:true, mode:"cors"}}); }}
+    }} catch (e) {{}}
+  }}
+  send({{type:"pageview", path: path}});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){{
+    if (sent) return;
+    sent = true;
+    send({{type:"duration", path: path, dur_ms: Date.now() - start}});
+  }}
+  document.addEventListener("visibilitychange", function(){{
+    if (document.visibilityState === "hidden") sendDuration();
+  }});
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){{
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({{type:"click", path: path, label: el.getAttribute("data-track")}});
+  }});
+}})();
+</script>
 </body>
 </html>
 '''

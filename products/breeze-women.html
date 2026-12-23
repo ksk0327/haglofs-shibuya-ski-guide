@@ -139,5 +139,34 @@
 
 <div class="ask-staff-bar">Need help deciding? <strong>Ask any staff member</strong> — happy to help in English.</div>
 
+<script>
+(function(){
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){
+    try {
+      var blob = new Blob([JSON.stringify(data)], {type: "application/json"});
+      if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, blob); }
+      else if (window.fetch) { fetch(ENDPOINT, {method:"POST", body: blob, keepalive:true, mode:"cors"}); }
+    } catch (e) {}
+  }
+  send({type:"pageview", path: path});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){
+    if (sent) return;
+    sent = true;
+    send({type:"duration", path: path, dur_ms: Date.now() - start});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") sendDuration();
+  });
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({type:"click", path: path, label: el.getAttribute("data-track")});
+  });
+})();
+</script>
 </body>
 </html>
