@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>褲款 — Haglöfs Shibuya</title>
+<meta name="description" content="Pants available at Haglöfs Shibuya — specs, features and sizing for international customers.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Haglöfs Shibuya<small>購物指南</small></a>
+    <div class="header-right">
+      <nav><a href="../index.html">所有商品</a></nav>
+      <div class="lang-switch"><a href="../../category/pants.html">EN</a><a class="lang-current" href="../../zh-tw/category/pants.html">繁</a><a href="../../zh-cn/category/pants.html">简</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; 所有分類</a>
+
+  <section class="section-block" style="border-top:none; padding-top:0;">
+    <h1>褲款</h1>
+    <p class="radar-note">滑雪與戶外褲款。</p>
+
+    <div class="gender-tabs">
+      <span id="gender-jump-pants-mens" class="gender-jump-mens" aria-hidden="true"></span>
+      <span id="gender-jump-pants-womens" class="gender-jump-womens" aria-hidden="true"></span>
+      <input type="radio" name="gender-pants" id="gender-pants-mens">
+      <input type="radio" name="gender-pants" id="gender-pants-womens">
+      <label for="gender-pants-mens">男款</label>
+      <label for="gender-pants-womens">女款</label>
+
+      <div class="gender-panel">
+    <p class="category-empty-note">本指南尚未提供男款商品資訊 — 請洽詢店內工作人員，或稍後再查看。</p>
+      </div>
+      <div class="gender-panel">
+    <p class="category-empty-note">本指南尚未提供女款商品資訊 — 請洽詢店內工作人員，或稍後再查看。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Haglöfs Shibuya · RCT Japan</span>
+    <span>歡迎隨時詢問店內工作人員，尺寸、顏色等問題我們都樂意協助。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){
+    try {
+      var blob = new Blob([JSON.stringify(data)], {type: "application/json"});
+      if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, blob); }
+      else if (window.fetch) { fetch(ENDPOINT, {method:"POST", body: blob, keepalive:true, mode:"cors"}); }
+    } catch (e) {}
+  }
+  send({type:"pageview", path: path});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){
+    if (sent) return;
+    sent = true;
+    send({type:"duration", path: path, dur_ms: Date.now() - start});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") sendDuration();
+  });
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({type:"click", path: path, label: el.getAttribute("data-track")});
+  });
+})();
+</script>
+</body>
+</html>

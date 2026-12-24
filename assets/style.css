@@ -28,6 +28,40 @@ html, body {
   line-height: 1.6;
 }
 
+/* Native-looking CJK glyph shapes per script, instead of falling back to the
+   Japanese font stack above (which renders many Han characters with
+   Japanese-style glyph variants rather than Chinese ones). */
+html[lang="zh-Hant"], html[lang="zh-Hant"] body {
+  font-family: "PingFang TC", "Microsoft JhengHei", "Heiti TC", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+}
+html[lang="zh-Hans"], html[lang="zh-Hans"] body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Heiti SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Persistent language switcher, top-right of the header */
+.lang-switch {
+  display: flex;
+  gap: 2px;
+  font-size: 12px;
+}
+.lang-switch a {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.lang-switch a.lang-current {
+  color: var(--ink);
+  font-weight: 700;
+  border-color: var(--line);
+  background: var(--sand);
+}
+.lang-switch a:not(.lang-current):hover {
+  color: var(--ink);
+  background: var(--sand);
+}
+
 img { max-width: 100%; display: block; }
 
 a { color: inherit; }
@@ -77,6 +111,20 @@ a { color: inherit; }
   border: 1px solid var(--line);
   padding: 7px 14px;
   border-radius: 999px;
+  white-space: nowrap;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+@media (max-width: 400px) {
+  .site-header nav a { padding: 6px 10px; font-size: 12px; }
+  .header-right { gap: 4px; }
+  .lang-switch { gap: 0; }
+  .lang-switch a { padding: 4px 5px; font-size: 11px; }
+  .brand { font-size: 13px; }
 }
 
 /* ---------- Breadcrumb / back link ---------- */

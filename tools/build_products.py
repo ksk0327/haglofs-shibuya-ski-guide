@@ -171,6 +171,30 @@ def write_radar_svg(slug, values, axes):
 
 PLACEHOLDER_ICON = '''<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg>'''
 
+# ---------------------------------------------------------------
+# Language switcher — a small persistent EN / 繁 / 简 control in the header
+# of every page, on every locale. QR codes keep pointing at the existing
+# English URLs; this lets a visitor opt into a Chinese version from any
+# page, and switch back, without ever needing new/reprinted QR tags.
+#
+# `rel_path` is the page's path relative to the site root WITHOUT any
+# locale prefix (e.g. "index.html", "category/ski.html",
+# "products/airak-gtx.html") — the same value for all three locales,
+# since the zh-tw/ and zh-cn/ trees mirror the English tree exactly, one
+# directory level deeper.
+# ---------------------------------------------------------------
+LOCALES = [("en", "EN", ""), ("zh-tw", "繁", "zh-tw/"), ("zh-cn", "简", "zh-cn/")]
+
+def lang_switch_html(current_locale, rel_path):
+    depth = rel_path.count("/") + (1 if current_locale != "en" else 0)
+    up = "../" * depth
+    parts = []
+    for code, label, prefix in LOCALES:
+        href = up + prefix + rel_path
+        cls = ' class="lang-current"' if code == current_locale else ""
+        parts.append(f'<a{cls} href="{href}">{label}</a>')
+    return '<div class="lang-switch">' + ''.join(parts) + '</div>'
+
 def fill_badge_html(badge):
     return f'<div class="fill-badge">{badge}</div>' if badge else ''
 
@@ -4242,7 +4266,10 @@ TEMPLATE = '''<!doctype html>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
-    <nav><a href="../index.html">All items</a></nav>
+    <div class="header-right">
+      <nav><a href="../index.html">All items</a></nav>
+      {lang_switch}
+    </div>
   </div>
 </header>
 
@@ -4438,6 +4465,7 @@ def build_product_page(p):
         axes_str=" / ".join(axes),
         related_heading=f"Compare with other {cat['label'].lower()} in this category",
         insulation_section=insulation_section_html(p),
+        lang_switch=lang_switch_html("en", f"products/{slug}.html"),
     )
     out_path = os.path.join(OUT_DIR, f"{slug}.html")
     with open(out_path, "w", encoding="utf-8") as f:
@@ -4547,7 +4575,10 @@ CATEGORY_TEMPLATE = '''<!doctype html>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
-    <nav><a href="../index.html">All items</a></nav>
+    <div class="header-right">
+      <nav><a href="../index.html">All items</a></nav>
+      {lang_switch}
+    </div>
   </div>
 </header>
 
@@ -4625,6 +4656,7 @@ def build_category_page(cat):
         slug=cat["slug"], label=cat["label"], blurb=cat["blurb"],
         meta_desc=f"{cat['label']} available at Haglöfs Shibuya — specs, features and sizing for international customers.",
         mens_panel=mens_panel, womens_panel=womens_panel,
+        lang_switch=lang_switch_html("en", f"category/{cat['slug']}.html"),
     )
     out_path = os.path.join(CATEGORY_DIR, f"{cat['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
@@ -4685,7 +4717,10 @@ HUB_TEMPLATE = '''<!doctype html>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
-    <nav><a href="../index.html">All items</a></nav>
+    <div class="header-right">
+      <nav><a href="../index.html">All items</a></nav>
+      {lang_switch}
+    </div>
   </div>
 </header>
 
@@ -4764,6 +4799,7 @@ def build_hub_page(cat, subcats, meta_desc, back_href="../index.html", back_labe
     html = HUB_TEMPLATE.format(
         label=cat["label"], blurb=cat["blurb"], meta_desc=meta_desc, subtiles=subtiles,
         back_href=back_href, back_label=back_label,
+        lang_switch=lang_switch_html("en", f"category/{cat['slug']}.html"),
     )
     out_path = os.path.join(CATEGORY_DIR, f"{cat['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
@@ -4789,7 +4825,10 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Haglöfs Shibuya<small>Shop Guide</small></a>
-    <nav><a href="../index.html">All items</a></nav>
+    <div class="header-right">
+      <nav><a href="../index.html">All items</a></nav>
+      {lang_switch}
+    </div>
   </div>
 </header>
 
@@ -4880,6 +4919,7 @@ def build_subpage(sub, hub_back_href, hub_back_label):
         mens_panel=mens_panel, womens_panel=womens_panel,
         hub_back_href=hub_back_href, hub_back_label=hub_back_label,
         intro_block=sub.get("intro_html", ""),
+        lang_switch=lang_switch_html("en", f"category/{sub['slug']}.html"),
     )
     out_path = os.path.join(CATEGORY_DIR, f"{sub['slug']}.html")
     with open(out_path, "w", encoding="utf-8") as f:

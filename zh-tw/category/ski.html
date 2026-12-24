@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑雪 — Haglöfs Shibuya</title>
+<meta name="description" content="Ski gear available at Haglöfs Shibuya — jackets and pants for resort, backcountry and touring, specs and sizing for international customers.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Haglöfs Shibuya<small>購物指南</small></a>
+    <div class="header-right">
+      <nav><a href="../index.html">所有商品</a></nav>
+      <div class="lang-switch"><a href="../../category/ski.html">EN</a><a class="lang-current" href="../../zh-tw/category/ski.html">繁</a><a href="../../zh-cn/category/ski.html">简</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; 所有分類</a>
+
+  <section class="section-block" style="border-top:none; padding-top:0;">
+    <h1>滑雪</h1>
+    <p class="radar-note">Haglöfs 最齊全的分類 — 滑雪外套與褲款，涵蓋雪場、後山與長途滑雪行程，一次齊備。</p>
+
+    <div class="category-grid">
+      <a class="category-tile" href="ski-jackets.html">
+        <div class="category-tile-label">外套</div>
+        <div class="category-tile-count">10 款</div>
+        <p class="category-tile-blurb">滑雪外套，適合雪場、後山與長途滑雪行程。</p>
+      </a>
+      <a class="category-tile" href="ski-pants.html">
+        <div class="category-tile-label">褲款</div>
+        <div class="category-tile-count">10 款</div>
+        <p class="category-tile-blurb">滑雪褲，適合雪場、後山與長途滑雪行程。</p>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Haglöfs Shibuya · RCT Japan</span>
+    <span>歡迎隨時詢問店內工作人員，尺寸、顏色等問題我們都樂意協助。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){
+    try {
+      var blob = new Blob([JSON.stringify(data)], {type: "application/json"});
+      if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, blob); }
+      else if (window.fetch) { fetch(ENDPOINT, {method:"POST", body: blob, keepalive:true, mode:"cors"}); }
+    } catch (e) {}
+  }
+  send({type:"pageview", path: path});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){
+    if (sent) return;
+    sent = true;
+    send({type:"duration", path: path, dur_ms: Date.now() - start});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") sendDuration();
+  });
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({type:"click", path: path, label: el.getAttribute("data-track")});
+  });
+})();
+</script>
+</body>
+</html>

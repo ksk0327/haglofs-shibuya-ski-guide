@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保暖中层 — Haglöfs Shibuya</title>
+<meta name="description" content="Mid Layers available at Haglöfs Shibuya — specs, features and sizing for international customers.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Haglöfs Shibuya<small>购物指南</small></a>
+    <div class="header-right">
+      <nav><a href="../index.html">所有商品</a></nav>
+      <div class="lang-switch"><a href="../../category/mid-layers.html">EN</a><a href="../../zh-tw/category/mid-layers.html">繁</a><a class="lang-current" href="../../zh-cn/category/mid-layers.html">简</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; 所有分类</a>
+
+  <section class="section-block" style="border-top:none; padding-top:0;">
+    <h1>保暖中层</h1>
+    <p class="radar-note">刷毛与保暖中层，提供额外保暖。</p>
+
+    <div class="gender-tabs">
+      <span id="gender-jump-mid-layers-mens" class="gender-jump-mens" aria-hidden="true"></span>
+      <span id="gender-jump-mid-layers-womens" class="gender-jump-womens" aria-hidden="true"></span>
+      <input type="radio" name="gender-mid-layers" id="gender-mid-layers-mens">
+      <input type="radio" name="gender-mid-layers" id="gender-mid-layers-womens">
+      <label for="gender-mid-layers-mens">男款</label>
+      <label for="gender-mid-layers-womens">女款</label>
+
+      <div class="gender-panel">
+    <p class="category-empty-note">本指南尚未提供男款商品信息 — 请洽询店内工作人员，或稍后再查看。</p>
+      </div>
+      <div class="gender-panel">
+    <p class="category-empty-note">本指南尚未提供女款商品信息 — 请洽询店内工作人员，或稍后再查看。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Haglöfs Shibuya · RCT Japan</span>
+    <span>欢迎随时询问店内工作人员，尺寸、颜色等问题我们都乐意协助。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ENDPOINT = "https://haglofs-shibuya-analytics.ktatebe.workers.dev/collect";
+  var path = location.pathname;
+  function send(data){
+    try {
+      var blob = new Blob([JSON.stringify(data)], {type: "application/json"});
+      if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, blob); }
+      else if (window.fetch) { fetch(ENDPOINT, {method:"POST", body: blob, keepalive:true, mode:"cors"}); }
+    } catch (e) {}
+  }
+  send({type:"pageview", path: path});
+  var start = Date.now();
+  var sent = false;
+  function sendDuration(){
+    if (sent) return;
+    sent = true;
+    send({type:"duration", path: path, dur_ms: Date.now() - start});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") sendDuration();
+  });
+  window.addEventListener("pagehide", sendDuration);
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("[data-track]") : null;
+    if (el) send({type:"click", path: path, label: el.getAttribute("data-track")});
+  });
+})();
+</script>
+</body>
+</html>
