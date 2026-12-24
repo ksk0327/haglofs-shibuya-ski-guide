@@ -4320,7 +4320,7 @@ TEMPLATE = '''<!doctype html>
   </div>
 
   <div class="staff-note">
-    Not sure which one fits your trip? Show this page to any Haglöfs Shibuya staff member — we're happy to help in English.
+    Not sure which one fits your trip? Feel free to show this page to any Haglöfs Shibuya staff member — we're happy to help.
   </div>
 
 </div>
@@ -4328,11 +4328,11 @@ TEMPLATE = '''<!doctype html>
 <footer class="site-footer">
   <div class="wrap">
     <span>Haglöfs Shibuya · RCT Japan</span>
-    <span>Ask any staff member if you'd like help in English.</span>
+    <span>Feel free to ask any staff member — we're happy to help with sizing, color or anything else.</span>
   </div>
 </footer>
 
-<div class="ask-staff-bar">Need help deciding? <strong>Ask any staff member</strong> — happy to help in English.</div>
+<div class="ask-staff-bar">Need help deciding? <strong>Ask any staff member</strong> — we're happy to help.</div>
 
 <script>
 (function(){{
@@ -4581,7 +4581,7 @@ CATEGORY_TEMPLATE = '''<!doctype html>
 <footer class="site-footer">
   <div class="wrap">
     <span>Haglöfs Shibuya · RCT Japan</span>
-    <span>Ask any staff member if you'd like help in English.</span>
+    <span>Feel free to ask any staff member — we're happy to help with sizing, color or anything else.</span>
   </div>
 </footer>
 
@@ -4707,7 +4707,7 @@ HUB_TEMPLATE = '''<!doctype html>
 <footer class="site-footer">
   <div class="wrap">
     <span>Haglöfs Shibuya · RCT Japan</span>
-    <span>Ask any staff member if you'd like help in English.</span>
+    <span>Feel free to ask any staff member — we're happy to help with sizing, color or anything else.</span>
   </div>
 </footer>
 
@@ -4823,7 +4823,7 @@ SUBPAGE_TEMPLATE = '''<!doctype html>
 <footer class="site-footer">
   <div class="wrap">
     <span>Haglöfs Shibuya · RCT Japan</span>
-    <span>Ask any staff member if you'd like help in English.</span>
+    <span>Feel free to ask any staff member — we're happy to help with sizing, color or anything else.</span>
   </div>
 </footer>
 
